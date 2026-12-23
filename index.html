@@ -32,6 +32,8 @@
   .hero a{pointer-events:auto}
   h1{position:absolute;left:var(--pad);bottom:clamp(60px,10vh,110px);font-weight:500;font-size:clamp(56px,10.4vw,172px);line-height:.85;letter-spacing:-.058em}
   h1 em{font-family:"Instrument Serif",serif;font-weight:400;letter-spacing:-.025em}
+  #title > *{white-space:nowrap}
+  @media (min-width:821px){h1{font-size:clamp(56px,calc((100vw - 470px) / 7.9),172px)}} /* first line never reaches the paragraph on the right */
   .gl-text h1{color:transparent} /* drawn in the canvas so the paint can pull it; still selectable and read by screen readers */
   .side{position:absolute;right:var(--pad);bottom:clamp(66px,10.6vh,118px);max-width:330px;display:flex;flex-direction:column;gap:22px}
   .side p{font-size:16px;line-height:1.55;color:var(--dim)}
@@ -528,7 +530,7 @@
 <section class="hero" id="top">
   <canvas id="gl" aria-hidden="true"></canvas>
   <div class="layer">
-  <h1 id="title"><span>I build and</span><br><span>fix </span><em>websites.</em></h1>
+  <h1 id="title"><span>Let&rsquo;s make</span> <span>your site</span><br><em>worth visiting.</em></h1>
   <div class="side">
     <p class="open"><i></i>Taking new orders</p>
     <p><span>Small fixes from $5, landing pages from $20.</span> I also make Discord and Telegram bots. It all happens over Fiverr messages, so there&rsquo;s no call.</p>
@@ -789,10 +791,15 @@ function drawText() {
   const h = canvas.getBoundingClientRect(); // positions are measured relative to the hero, not the window
   tctx.setTransform(dpr, 0, 0, dpr, 0, 0); tctx.fillStyle = '#fff';
   for (const el of document.querySelectorAll('#title > span, #title > em')) {
-    const cs = getComputedStyle(el), r = el.getBoundingClientRect(), txt = el.textContent.trim();
+    const cs = getComputedStyle(el), node = el.firstChild, rg = document.createRange();
     tctx.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
     tctx.letterSpacing = cs.letterSpacing;
-    tctx.fillText(txt, r.left - h.left, r.top - h.top + tctx.measureText(txt).fontBoundingBoxAscent);
+    // word by word, so the copy matches the HTML however the headline wraps
+    for (const m of node.textContent.matchAll(/\S+/g)) {
+      rg.setStart(node, m.index); rg.setEnd(node, m.index + m[0].length);
+      const r = rg.getBoundingClientRect();
+      tctx.fillText(m[0], r.left - h.left, r.top - h.top + tctx.measureText(m[0]).fontBoundingBoxAscent);
+    }
   }
   textTex.dispose(); textTex.needsUpdate = true; // size changed: re-create the GPU copy
   // hide the HTML headline only once the canvas copy has been drawn, so there is never a blank frame
