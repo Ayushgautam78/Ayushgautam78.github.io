@@ -412,6 +412,7 @@
   }
 
   /* ---- blank page to live site, in 3D layers */
+  .build{overflow-x:clip}
   .scene{--a:0;--b:0;--k:0;--mx:0;--my:0;position:relative;perspective:1700px;perspective-origin:50% 20%;padding:4% 0 8%}
   .scene::after{content:"";position:absolute;left:14%;right:10%;bottom:2%;height:12%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.75),transparent);filter:blur(10px);opacity:calc(.5 + var(--k) * .4);z-index:-1}
   .stack{position:relative;width:84%;margin:0 auto;aspect-ratio:16/10;container-type:inline-size;transform-style:preserve-3d;
