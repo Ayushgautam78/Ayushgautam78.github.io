@@ -439,7 +439,7 @@
   .w{position:absolute;border:1px dashed rgba(255,255,255,.5);border-radius:1cqw;background:rgba(255,255,255,.06)}
   .nav1{left:5cqw;top:3cqw;width:13cqw;height:3cqw}.nav2{right:5cqw;top:3cqw;width:26cqw;height:3cqw}
   .h1a{left:5cqw;top:11cqw;width:46cqw;height:7cqw}.h1b{left:5cqw;top:19.5cqw;width:34cqw;height:7cqw}
-  .pp{left:5cqw;top:29.5cqw;width:38cqw;height:5cqw}.btn{left:5cqw;top:37cqw;width:21cqw;height:5cqw}
+  .pp{left:5cqw;top:29.5cqw;width:38cqw;height:5cqw}.w.btn{left:5cqw;top:37cqw;width:21cqw;height:5cqw}
   .art{right:7cqw;top:9cqw;width:21cqw;height:21cqw;border-radius:50%}
   .t1,.t2,.t3{bottom:3cqw;height:9cqw;width:28.5cqw}.t1{left:5cqw}.t2{left:35.5cqw}.t3{left:66cqw}
   .words{top:6cqw;color:#fff}
@@ -522,8 +522,10 @@
   .split .wm{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .09em .14em 0;margin:0 -.09em -.14em 0}
   .split .wi{display:inline-block;transform:translate3d(0,112%,0) rotate(5deg);transform-origin:0 100%;transition:transform 1.15s cubic-bezier(.16,1,.3,1)}
   .split.in .wi{transform:none}
-  .proj,.fix,.chat,.scw{will-change:transform}
-  .shots .big,.shots .ph{will-change:transform}
+  .dz{transform-origin:50% 100%;will-change:translate,rotate,scale,opacity}
+  .shots .big,.shots .ph{will-change:translate}
+  .sec,.build-in,.band,.end{perspective:1600px;perspective-origin:50% 30%}
+  .shots .big{scale:1.04}
   .info h3{margin-bottom:22px}
   .bsteps{padding-bottom:0!important}
   .demos button{min-height:0}
@@ -963,8 +965,7 @@ if (!calm) new IntersectionObserver(([e]) => { if (e.isIntersecting) schedule(HO
 // ---- every section rises in as it scrolls into view
 if (!calm) {
   const groups = [
-    ['.band .track > *', ''], ['.bsteps li, .bprog', ''], ['.platw, .demos button', ''],
-    ['.pick, .offer', ''], ['.stops li', ''], ['.faq details', ''], ['.end footer', '']
+    ['.end footer', '']
   ];
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
@@ -1004,31 +1005,49 @@ if (!calm) {
   });
 }
 
-// ---- scroll-scrubbed motion: media opens up as it arrives, the hero sinks away
-const scrub = calm ? [] : [...document.querySelectorAll('.proj, .fix, .chat, .scw')];
+// ---- depth: every block rises in tilted back and stands up, then sinks away as it leaves the top.
+// Everything is tied to scroll position, so scrolling back up rewinds it. Uses translate/rotate/scale
+// (not transform) so hover effects keep working on top.
+const depthSets = [
+  ['.proj, .fix, .scw, .chat', 1], ['.head, #process > h2, .build-in h2, .bot-l h2, .qa h2, .end .big', .55],
+  ['.platw, .pick, .offer, .bprog', .4], ['.band .track > *, .bsteps li, .demos button, .stops li, .faq details', .4]
+];
+const depth = [];
+if (!calm) depthSets.forEach(([sel, amt]) => {
+  const n = new Map();
+  document.querySelectorAll(sel).forEach(el => { const k = n.get(el.parentNode) || 0; n.set(el.parentNode, k + 1); el.classList.add('dz'); depth.push({ el, amt, k: Math.min(k, 6), top: 0, h: 0 }); });
+});
+const docTop = el => { let y = 0; for (let n = el; n; n = n.offsetParent) y += n.offsetTop; return y; }; // ignores transforms, so no feedback
+const measure = () => { depth.forEach(d => { d.top = docTop(d.el); d.h = d.el.offsetHeight; }); depthFrame(); };
 const shotBig = $('.shots .big'), shotPh = $('.shots .ph'), heroEls = [...document.querySelectorAll('.hero > canvas, .hero > .layer')];
-const ease = t => 1 - Math.pow(1 - t, 3);
-let scrubQ = 0;
-function scrubFrame() {
-  scrubQ = 0; const vh = innerHeight;
-  for (const el of scrub) {
-    const r = el.getBoundingClientRect();
-    if (r.top > vh || r.bottom < 0) continue;
-    const e = ease(Math.max(0, Math.min(1, (vh - r.top) / (vh * .7))));
-    if (el.classList.contains('scw')) { el.style.transform = e > .999 ? '' : `translate3d(0,${(1 - e) * 110}px,0) scale(${.84 + e * .16})`; el.style.opacity = Math.min(1, e * 1.6); continue; }
-    el.style.clipPath = e > .999 ? '' : `inset(${(1 - e) * 9}% ${(1 - e) * 11}% round 28px)`;
-    el.style.transform = e > .999 ? '' : `translate3d(0,${(1 - e) * 90}px,0)`;
+const clamp01 = t => t < 0 ? 0 : t > 1 ? 1 : t, outC = t => 1 - Math.pow(1 - t, 3), inQ = t => t * t;
+let depthQ = 0;
+function depthFrame() {
+  depthQ = 0; const vh = innerHeight, y = scrollY, small = innerWidth < 821;
+  for (const d of depth) {
+    const top = d.top - y, bot = top + d.h;
+    if (top > vh + 40 || bot < -40) continue;
+    const e = outC(clamp01((vh - top) / (vh * .55) - d.k * .1));            // arriving from below
+    const x = inQ(clamp01((vh * .28 - bot) / (vh * .28)));                   // leaving past the top
+    const st = d.el.style;
+    if (e > .999 && x < .001) { if (st.opacity) { st.translate = st.rotate = st.scale = st.opacity = ''; } continue; }
+    const A = d.amt * (small ? .75 : 1);
+    st.translate = `0 ${((1 - e) * 150 - x * 60) * A}px`;
+    st.rotate = `x ${((1 - e) * 28 - x * 10) * A}deg`;
+    st.scale = `${1 - ((1 - e) * .16 + x * .1) * A}`;
+    st.opacity = (Math.min(1, .08 + e * 1.1) * (1 - x * .7)).toFixed(3);
   }
-  if (shotPh) { // the phone drifts faster than the laptop shot
-    const r = shotPh.closest('.proj').getBoundingClientRect(), c = (r.top + r.height / 2 - vh / 2) / vh;
-    if (Math.abs(c) < 1.2) { shotPh.style.transform = `translate3d(0,${c * 70}px,0)`; shotBig.style.transform = `translate3d(0,${c * -18}px,0) scale(1.04)`; }
+  if (shotPh && !calm) { // inside the work card the phone drifts faster than the laptop
+    const r = shotPh.closest('.proj'), c = (docTop(r) - y + r.offsetHeight / 2 - vh / 2) / vh;
+    if (Math.abs(c) < 1.3) { shotPh.style.translate = `0 ${c * 80}px`; shotBig.style.translate = `0 ${c * -20}px`; }
   }
-  const y = scrollY, hh = innerHeight;
-  if (y < hh * 1.2) heroEls.forEach(el => { el.style.transform = y > 0 ? `translate3d(0,${y * .32}px,0)` : ''; el.style.opacity = y > 0 ? Math.max(0, 1 - y / hh * .9).toFixed(3) : ''; });
+  if (!calm && y < vh * 1.2) heroEls.forEach(el => { el.style.transform = y > 0 ? `translate3d(0,${y * .32}px,0)` : ''; el.style.opacity = y > 0 ? Math.max(0, 1 - y / vh * .9).toFixed(3) : ''; });
 }
 if (!calm) {
-  addEventListener('scroll', () => { if (!scrubQ) scrubQ = requestAnimationFrame(scrubFrame); }, { passive: true });
-  addEventListener('resize', scrubFrame); scrubFrame();
+  addEventListener('scroll', () => { if (!depthQ) depthQ = requestAnimationFrame(depthFrame); }, { passive: true });
+  addEventListener('resize', measure);
+  new ResizeObserver(measure).observe($('main'));
+  measure();
 }
 
 // ---- smooth wheel scrolling (mouse and trackpad only; touch keeps the phone's own scrolling)
