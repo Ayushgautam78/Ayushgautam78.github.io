@@ -347,6 +347,111 @@
     .caps{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;font-size:15px;margin-top:22px}
     .chat{height:520px}.msgs{padding:14px 16px 6px}.chat-top{padding:16px}.opts{padding:12px 16px 16px}.tx{font-size:15px}
   }
+
+  /* ---- bot demos */
+  .bot{align-items:start}
+  .bot-l .lede{margin-top:22px}
+  .plat{display:inline-flex;margin-top:30px;padding:4px;border-radius:12px;background:#141417;box-shadow:inset 0 0 0 1px #232328}
+  .plat button{border:0;background:none;color:var(--dim);font:500 15px/1 "Inter Tight",sans-serif;padding:10px 18px;border-radius:9px;cursor:pointer;transition:background-color .3s,color .3s}
+  .plat button[aria-pressed=true]{background:#26262c;color:var(--fg)}
+  .demos{display:grid;gap:8px;margin-top:18px;max-width:440px}
+  .demos button{all:unset;cursor:pointer;display:grid;gap:4px;padding:16px 18px 16px 20px;border-radius:16px;position:relative;transition:background-color .3s,transform .35s cubic-bezier(.2,.7,.2,1)}
+  .demos button::before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:3px;border-radius:3px;background:var(--coral);transform:scaleY(0);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+  .demos button:hover{background:#121215;transform:translateX(4px)}
+  .demos button[aria-pressed=true]{background:#141417;box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+  .demos button[aria-pressed=true]::before{transform:none}
+  .demos b{font-weight:500;font-size:18px;color:var(--fg)}
+  .demos span{font-size:14px;color:var(--dim)}
+  .demos button:focus-visible,.plat button:focus-visible,.opts button:focus-visible{outline:2px solid var(--coral);outline-offset:3px}
+  .chat{height:560px;transition:background-color .4s}
+  .chat-top{align-items:center}
+  .chat-top .ct{display:flex;align-items:baseline;gap:10px;flex:1}
+  .chat-top .tav{display:none;width:38px;height:38px;border-radius:50%;background:var(--blue);place-items:center;font-family:"Instrument Serif",serif;font-style:italic;font-size:20px}
+  .sys{font-size:13px;color:#77757f;padding:8px 0 8px 54px}
+  .row.gone{opacity:0;transform:translateX(16px);transition:opacity .4s,transform .4s}
+  .embed.ok{border-left-color:#7fd1a8}.embed.ok b{color:#7fd1a8}
+  .embed.warn{border-left-color:#f0b54a}.embed.warn b{color:#f0b54a}
+  .embed.bad{border-left-color:var(--coral)}.embed.bad b{color:var(--coral)}
+  .embed{border-left-color:var(--blue)}.embed b{color:#b9c4ff}
+  .roll{display:inline-block;min-width:8ch;font-weight:500;color:var(--fg)}
+  .opts{flex-wrap:wrap;min-height:84px;align-content:center}
+  .opts .ol{width:100%;font-size:13px;color:var(--dim)}
+  .opts button.go{background:#2f5bff}.opts button.go:hover{background:#4a70ff}
+  .opts button[aria-pressed=true]{background:#3c8f6e}
+  .opts button:disabled{opacity:.4;cursor:default;background:#2a2a31}
+  /* telegram look */
+  .chat.tg{background:#17212b}
+  .chat.tg .chat-top{background:#1f2c39;border-color:#101921}
+  .chat.tg .hash{display:none}.chat.tg .tav{display:grid}
+  .chat.tg .chat-top .ct{flex-direction:column;gap:3px}
+  .chat.tg .chat-top small{margin-left:0;color:#6c8ba5}
+  .chat.tg .msgs{background:#0e1621}
+  .chat.tg .row{grid-template-columns:34px auto;justify-content:start}
+  .chat.tg .row .av{width:34px;height:34px;font-size:14px;align-self:end}
+  .chat.tg .row .mb{background:#182533;border-radius:14px 14px 14px 4px;padding:8px 12px 7px;max-width:min(380px,80%)}
+  .chat.tg .row.me{grid-template-columns:auto;justify-content:end}
+  .chat.tg .row.me .av{display:none}
+  .chat.tg .row.me .mb{background:#2b5278;border-radius:14px 14px 4px 14px}
+  .chat.tg .row.me .who b{display:none}
+  .chat.tg .who{font-size:13px}.chat.tg .who b{color:#71baf2}
+  .chat.tg .who i{background:#2b5278}
+  .chat.tg .who time{order:9;margin-left:auto;color:#6c8ba5;font-size:11px}
+  .chat.tg .embed{background:rgba(0,0,0,.18);border-left-width:3px}
+  .chat.tg .sys{padding-left:0;text-align:center}
+  .chat.tg .sys{color:#8aa4bb}
+  .chat.tg .opts{background:#17212b;border-color:#101921;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+  .chat.tg .opts .ol{grid-column:1/-1}
+  .chat.tg .opts button{background:#22313f;text-align:center}
+  .chat.tg .opts button:hover,.chat.tg .opts button.go{background:#2b5278}
+  @media (max-width:820px){
+    .demos{grid-template-columns:1fr 1fr;max-width:none}
+    .demos button{padding:14px}.demos span{display:none}.demos b{font-size:15px}
+    .demos button::before{top:12px;bottom:12px}
+    .chat{height:540px}.sys{padding-left:0}
+    .chat.tg .opts{grid-template-columns:1fr 1fr}
+  }
+
+  /* ---- blank page to live site, in 3D layers */
+  .scene{--a:0;--b:0;--k:0;--mx:0;--my:0;position:relative;perspective:1700px;perspective-origin:50% 20%;padding:4% 0 8%}
+  .scene::after{content:"";position:absolute;left:14%;right:10%;bottom:2%;height:12%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.75),transparent);filter:blur(10px);opacity:calc(.5 + var(--k) * .4);z-index:-1}
+  .stack{position:relative;width:84%;margin:0 auto;aspect-ratio:16/10;container-type:inline-size;transform-style:preserve-3d;
+    transform:rotateX(calc((1 - var(--k)) * 54deg + var(--my) * -6deg)) rotateZ(calc((1 - var(--k)) * -30deg)) rotateY(calc(var(--mx) * 8deg)) scale(calc(.8 + var(--k) * .2))}
+  .ly{position:absolute;inset:0;border-radius:2.4cqw;transform:translateZ(calc(var(--z) * (1 - var(--k)) * 9cqw));transform-style:preserve-3d}
+  .ly .tag{position:absolute;right:-17cqw;top:42%;font:500 3.2cqw/1 "Inter Tight",sans-serif;letter-spacing:-.02em;color:var(--fg);opacity:calc(1 - var(--k) * 1.6);white-space:nowrap}
+  .ly .tag::before{content:"";position:absolute;right:calc(100% + 1.2cqw);top:50%;width:5cqw;height:1px;background:#5b5a60}
+  .base{background:#151519;box-shadow:inset 0 0 0 1px #36363e,0 4cqw 8cqw -3cqw rgba(0,0,0,.8)}
+  .bar{position:absolute;left:0;right:0;top:0;height:6cqw;display:flex;align-items:center;gap:.9cqw;padding:0 2.4cqw;border-bottom:1px solid #26262c;font-size:1.7cqw}
+  .bar i{width:1.1cqw;height:1.1cqw;border-radius:50%;background:#3a3a41}
+  .url{position:relative;margin-left:2cqw;flex:1;height:2.2cqw}
+  .url em{position:absolute;left:0;top:0;font-style:normal;color:var(--dim)}
+  .u0{opacity:calc(1 - var(--k))}.u1{opacity:var(--k);color:var(--fg)!important}
+  .lv{display:flex;align-items:center;gap:.8cqw;color:#7fd1a8;opacity:var(--k)}
+  .lv::before{content:"";width:1.1cqw;height:1.1cqw;border-radius:50%;background:#7fd1a8;box-shadow:0 0 0 .5cqw rgba(127,209,168,.18)}
+  .color{top:6cqw;border-radius:0 0 2.4cqw 2.4cqw;overflow:hidden;background:rgba(47,91,255,var(--b));box-shadow:inset 0 0 0 1px rgba(255,255,255,calc(.18 * (1 - var(--b)))),0 3cqw 6cqw -3cqw rgba(0,0,0,calc(.7 * (1 - var(--k))))}
+  .sun{position:absolute;right:7cqw;top:9cqw;width:21cqw;aspect-ratio:1;border-radius:50%;background:var(--coral);opacity:var(--b);transform:scale(calc(.6 + var(--b) * .4))}
+  .band2{position:absolute;left:0;right:0;bottom:0;height:15cqw;background:rgba(10,10,12,calc(.28 * var(--b)))}
+  .grid{top:6cqw;border-radius:0 0 2.4cqw 2.4cqw;opacity:calc((1 - var(--k)) * (1 - var(--a) * .55));background:rgba(20,20,23,calc(.55 * (1 - var(--b))));box-shadow:inset 0 0 0 1px rgba(255,255,255,.26),0 3cqw 6cqw -3cqw rgba(0,0,0,.7)}
+  .w{position:absolute;border:1px dashed rgba(255,255,255,.5);border-radius:1cqw;background:rgba(255,255,255,.06)}
+  .nav1{left:5cqw;top:3cqw;width:13cqw;height:3cqw}.nav2{right:5cqw;top:3cqw;width:26cqw;height:3cqw}
+  .h1a{left:5cqw;top:11cqw;width:46cqw;height:7cqw}.h1b{left:5cqw;top:19.5cqw;width:34cqw;height:7cqw}
+  .pp{left:5cqw;top:29.5cqw;width:38cqw;height:5cqw}.btn{left:5cqw;top:37cqw;width:21cqw;height:5cqw}
+  .art{right:7cqw;top:9cqw;width:21cqw;height:21cqw;border-radius:50%}
+  .t1,.t2,.t3{bottom:3cqw;height:9cqw;width:28.5cqw}.t1{left:5cqw}.t2{left:35.5cqw}.t3{left:66cqw}
+  .words{top:6cqw;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,calc(.14 * (1 - var(--a)) * (1 - var(--k))))}
+  .words > :not(.tag){opacity:var(--a);transform:translateY(calc((1 - var(--a)) * 1.5cqw))}
+  .n-logo{position:absolute;left:5cqw;top:3.4cqw;font-size:2.6cqw;font-weight:500;letter-spacing:-.04em}
+  .n-links{position:absolute;right:5cqw;top:3.8cqw;font-size:1.7cqw;color:#e3e7ff}.n-links u{text-decoration:none;border-bottom:.25cqw solid var(--coral)}
+  .n-h{position:absolute;left:5cqw;top:10.4cqw;font-size:8cqw;line-height:1.04;letter-spacing:-.05em;font-weight:500}
+  .n-p{position:absolute;left:5cqw;top:30cqw;width:38cqw;font-size:1.8cqw;line-height:1.45;color:#dfe4ff}
+  .n-cta{position:absolute;left:5cqw;top:37cqw;padding:1.5cqw 2.6cqw;border-radius:1.2cqw;font-size:1.8cqw;font-weight:500;background:var(--coral);color:#140a07;box-shadow:0 1.2cqw 2.4cqw -1cqw rgba(0,0,0,.5)}
+  .n-tiles{position:absolute;left:5cqw;right:5cqw;bottom:3cqw;display:grid;grid-template-columns:repeat(3,1fr);gap:2cqw}
+  .n-tiles span{height:9cqw;padding:1.6cqw 2cqw;border-radius:1.2cqw;background:rgba(255,255,255,.1);font-size:1.6cqw;color:#dfe4ff}
+  .n-tiles b{display:block;font-size:2.3cqw;font-weight:500;color:#fff;letter-spacing:-.03em;margin-bottom:.4cqw}
+  @media (max-width:820px){
+    .stack{width:100%;margin-left:-2%}.ly .tag{right:auto;left:2cqw;top:-5cqw;font-size:3.8cqw}.ly .tag::before{display:none}
+    .scene{padding:20% 0 16%;transform:scale(1.12)}
+    .n-p{width:52cqw;font-size:2.4cqw}.n-links{font-size:2.2cqw}.n-tiles span{font-size:2cqw}
+  }
 </style>
 <noscript><style>.hero .layer{opacity:1}</style></noscript>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
@@ -407,31 +512,39 @@
         <li><b>Live</b><span>It goes up on your domain.</span></li>
       </ol>
     </div>
-    <div class="stage" id="stage" data-step="0" aria-label="A demo gym website building itself in four steps" role="img">
-      <div class="live"><b>northside-gym.com</b><i>Live</i></div>
-      <div class="g-nav"><b class="t"><span>Northside</span></b><span class="t"><span>Classes</span></span><span class="t"><span>Prices</span></span><span class="t g-btn"><span>Join</span></span></div>
-      <div class="g-hero">
-        <div>
-          <h3 class="t"><span>Stronger every week.</span></h3>
-          <p class="t"><span>Classes from 6am, coaches who learn your name and a free first week.</span></p>
-          <span class="g-cta">Start your free week</span>
+    <div class="scene" id="stage" data-step="0" role="img" aria-label="A gym website built in layers: layout, words and colour, which then come together as the live site">
+      <div class="stack">
+        <div class="ly base" style="--z:0"><div class="bar"><i></i><i></i><i></i><span class="url"><em class="u0">untitled page</em><em class="u1">northside-gym.com</em></span><span class="lv">Live</span></div></div>
+        <div class="ly color" style="--z:1"><span class="sun"></span><span class="band2"></span><b class="tag">Colour</b></div>
+        <div class="ly grid" style="--z:2"><span class="w nav1"></span><span class="w nav2"></span><span class="w h1a"></span><span class="w h1b"></span><span class="w pp"></span><span class="w btn"></span><span class="w art"></span><span class="w t1"></span><span class="w t2"></span><span class="w t3"></span><b class="tag">Layout</b></div>
+        <div class="ly words" style="--z:3">
+          <b class="n-logo">Northside</b><span class="n-links">Classes&nbsp;&nbsp;&nbsp;Prices&nbsp;&nbsp;&nbsp;<u>Join</u></span>
+          <h3 class="n-h">Stronger<br>every week.</h3>
+          <p class="n-p">Classes from 6am, coaches who learn your name and a free first week.</p>
+          <span class="n-cta">Start your free week</span>
+          <div class="n-tiles"><span><b>Strength</b>Mon, Wed, Fri</span><span><b>Cardio</b>Every morning</span><span><b>Mobility</b>Sunday reset</span></div>
+          <b class="tag">Words</b>
         </div>
-        <div class="g-art t"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round"><path d="M42 44a18 18 0 1 1 36 0" /><path d="M30 62c0-12 13-20 30-20s30 8 30 20c0 22-12 38-30 38S30 84 30 62Z" fill="currentColor" fill-opacity=".14"/><path d="M48 100h24"/></svg></div>
       </div>
-      <div class="g-tiles"><div class="t"><span><b>Strength</b>Mon, Wed, Fri</span></div><div class="t"><span><b>Cardio</b>Every morning</span></div><div class="t"><span><b>Mobility</b>Sunday reset</span></div></div>
     </div>
   </div>
 </section>
 
 <section class="sec" id="bots">
   <div class="bot">
-    <div>
+    <div class="bot-l">
       <h2>Bots for Discord <em>and Telegram.</em></h2>
-      <p class="lede" style="margin-top:22px">The one here takes bookings for a clinic. Pick a time and see what it does.</p>
-      <ul class="caps"><li>Bookings and reminders</li><li>Welcome messages and roles</li><li>Spam and link filters</li><li>Giveaways and polls</li></ul>
+      <p class="lede">Pick a job for the bot and try it. The buttons work like the real thing.</p>
+      <div class="plat" aria-label="Platform"><button type="button" data-p="dc" aria-pressed="true">Discord</button><button type="button" data-p="tg" aria-pressed="false">Telegram</button></div>
+      <div class="demos" aria-label="Bot demos">
+        <button type="button" data-d="book" aria-pressed="true"><b>Book an appointment</b><span>Service, day and time, then a reminder</span></button>
+        <button type="button" data-d="welcome" aria-pressed="false"><b>Welcome new members</b><span>Says hi and hands out roles</span></button>
+        <button type="button" data-d="spam" aria-pressed="false"><b>Catch spam</b><span>Deletes links, warns, then mutes</span></button>
+        <button type="button" data-d="give" aria-pressed="false"><b>Run a giveaway</b><span>Entries and a random draw</span></button>
+      </div>
     </div>
-    <div class="chat" id="chat">
-      <div class="chat-top"><span class="hash">#</span><b>bookings</b><small>Brightsmile Dental</small></div>
+    <div class="chat dc" id="chat">
+      <div class="chat-top"><span class="hash" aria-hidden="true">#</span><span class="tav" aria-hidden="true">B</span><div class="ct"><b id="chan">bookings</b><small id="chatSub">Brightsmile Dental</small></div></div>
       <div class="msgs" id="msgs" aria-live="polite"></div>
       <div class="opts" id="opts"></div>
     </div>
@@ -746,6 +859,8 @@ function onScroll() {
   const r = build.getBoundingClientRect();
   const p = Math.max(0, Math.min(.999, -r.top / (r.height - innerHeight)));
   const step = calm ? 3 : Math.floor(p * 4);
+  const seg = (x, y) => { const t = calm ? 1 : Math.max(0, Math.min(1, (p - x) / (y - x))); return t * t * (3 - 2 * t); };
+  stage.style.setProperty('--a', seg(.16, .36).toFixed(3)); stage.style.setProperty('--b', seg(.42, .62).toFixed(3)); stage.style.setProperty('--k', seg(.7, .9).toFixed(3));
   if (stage.dataset.step != step) { stage.dataset.step = step; bsteps.forEach((li, i) => li.classList.toggle('on', i === step)); }
   const q = road.getBoundingClientRect();
   const rp = calm ? 1 : Math.max(0, Math.min(1, (innerHeight * .8 - q.top) / (q.height + innerHeight * .25)));
@@ -754,33 +869,157 @@ function onScroll() {
 }
 addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); onScroll();
 
-// ---- booking bot: starts with a full conversation, moves only when you click
-const msgs = $('#msgs'), opts = $('#opts');
-const esc = t => t.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
-const row = (who, html, time) => {
-  const bot = who === 'bot', r = document.createElement('div');
-  r.className = 'row' + (bot ? ' bot' : '');
-  r.innerHTML = `<span class="av">${bot ? 'B' : 'M'}</span><div><p class="who"><b>${bot ? 'Brightsmile' : 'Maya'}</b>${bot ? '<i>BOT</i>' : ''}<time>Today at ${time}</time></p><div class="tx">${html}</div></div>`;
-  msgs.append(r); msgs.scrollTop = msgs.scrollHeight; return r;
-};
-const buttons = (list, fn) => { opts.innerHTML = ''; list.forEach(t => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.onclick = () => fn(t); opts.append(b); }); };
-function startChat() {
-  msgs.innerHTML = '';
-  row('me', 'Hi, can I book a cleaning this week?', '10:02');
-  row('bot', 'Sure. These times are free, tap one and I&rsquo;ll hold it for you.', '10:02');
-  buttons(['Tue 10:00', 'Wed 14:30', 'Fri 09:15'], book);
+// stack leans toward the mouse a little
+if (matchMedia('(pointer:fine)').matches && !calm) {
+  let tx = 0, ty = 0, cx = 0, cy = 0, on = false;
+  const bi = $('.build-in');
+  bi.addEventListener('pointermove', e => { const r = bi.getBoundingClientRect(); tx = (e.clientX - r.left) / r.width - .5; ty = (e.clientY - r.top) / r.height - .5; if (!on) { on = true; requestAnimationFrame(lean); } });
+  bi.addEventListener('pointerleave', () => { tx = ty = 0; });
+  function lean() { cx += (tx - cx) * .08; cy += (ty - cy) * .08; stage.style.setProperty('--mx', cx.toFixed(4)); stage.style.setProperty('--my', cy.toFixed(4));
+    if (Math.abs(tx - cx) + Math.abs(ty - cy) > .001) requestAnimationFrame(lean); else on = false; }
 }
-function book(t) {
+
+// ---- bot demos: four jobs, Discord or Telegram look, every step waits for a click
+const chatEl = $('#chat'), msgs = $('#msgs'), opts = $('#opts');
+let plat = 'dc', demo = 'book', run = 0, clock = 600;
+const esc = t => String(t).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+const later = (ms, fn) => { const r = run; setTimeout(() => { if (r === run) fn(); }, calm ? 0 : ms); };
+const stamp = () => { clock += 1; const h = Math.floor(clock / 60), m = clock % 60; return h + ':' + String(m).padStart(2, '0'); };
+const P = { you: { n: 'You', a: 'Y', c: '#c2593f' }, bot: { n: 'Brightsmile', a: 'B', c: '#2f5bff', bot: true }, alex: { n: 'Alex', a: 'A', c: '#3c8f6e' }, sam: { n: 'Sam', a: 'S', c: '#8a5cd6' } };
+const scrollEnd = () => { msgs.scrollTop = msgs.scrollHeight; };
+function row(who, html) {
+  const p = P[who], r = document.createElement('div');
+  r.className = 'row' + (p.bot ? ' bot' : '') + (who === 'you' ? ' me' : '');
+  r.innerHTML = '<span class="av" style="background:' + p.c + '">' + p.a + '</span><div class="mb"><p class="who"><b>' + p.n + '</b>' + (p.bot ? '<i>BOT</i>' : '') + '<time>' + (plat === 'dc' ? 'Today at ' : '') + stamp() + '</time></p><div class="tx">' + html + '</div></div>';
+  msgs.append(r); scrollEnd(); return r;
+}
+function sys(text) { const r = document.createElement('div'); r.className = 'sys'; r.textContent = text; msgs.append(r); scrollEnd(); return r; }
+function botSay(html, then) {
+  const r = row('bot', '<span class="dots"><i></i><i></i><i></i></span>');
+  later(650, () => { r.querySelector('.tx').innerHTML = html; scrollEnd(); then && then(r); });
+  return r;
+}
+const card = (title, lines, tone) => '<div class="embed' + (tone ? ' ' + tone : '') + '"><b>' + title + '</b>' + lines.map(l => '<span>' + l + '</span>').join('') + '</div>';
+function buttons(list, label) {
+  opts.innerHTML = label ? '<span class="ol">' + label + '</span>' : '';
+  list.forEach(o => {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = o.t;
+    if (o.kind) b.className = o.kind;
+    if (o.dis) b.disabled = true;
+    if (o.on != null) b.setAttribute('aria-pressed', o.on);
+    b.onclick = () => o.fn(b); opts.append(b);
+  });
+}
+const again = () => buttons([{ t: 'Try it again', fn: start }]);
+const user = (text, then) => { opts.innerHTML = ''; row('you', esc(text)); then && later(250, then); };
+
+// 1. booking: service, day, time, confirm, reminder
+const SVC = ['Check-up and clean', 'Tooth pain', 'Whitening'];
+const days = (() => { const out = [], d = new Date(); while (out.length < 3) { d.setDate(d.getDate() + 1); if (d.getDay() % 6) out.push(d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric' })); } return out; })();
+let bk = {};
+function book() {
+  bk = {};
+  row('you', 'Hi, can I book a visit?');
+  botSay('Sure. What do you need?', askSvc);
+}
+const askSvc = () => buttons(SVC.map(t => ({ t, fn: () => user(t, () => { bk.svc = t; botSay('Got it. Which day suits you?', askDay); }) })));
+const askDay = () => buttons(days.map(t => ({ t, fn: () => user(t, () => { bk.day = t; botSay('These times are free on ' + t + '.', askTime); }) })));
+const askTime = () => buttons(['9:00', '11:30', '13:00', '16:15'].map((t, i) => ({ t: i === 2 ? '13:00 taken' : t, dis: i === 2, fn: () => user(t, () => { bk.time = t; botSay(card('Check your booking', [esc(bk.svc), esc(bk.day) + ' at ' + t, 'Dr. Patel, 14 Linden Road']), askConfirm); }) })));
+const askConfirm = () => buttons([{ t: 'Confirm', kind: 'go', fn: () => user('Confirm', booked) }, { t: 'Change time', fn: () => user('Change time', () => botSay('No problem. Pick another day.', askDay)) }]);
+function booked() {
+  botSay(card('Booked', [esc(bk.svc) + ', ' + esc(bk.day) + ' at ' + bk.time, 'I&rsquo;ll remind you the day before.'], 'ok'), () => {
+    opts.innerHTML = '<span class="ol">Skipping ahead to the day before&hellip;</span>';
+    later(1500, () => { sys('The day before'); botSay('Reminder: ' + esc(bk.svc) + ' tomorrow at ' + bk.time + '. Still good?', () => buttons([
+      { t: 'I&rsquo;ll be there'.replace('&rsquo;', '\u2019'), kind: 'go', fn: () => user('I\u2019ll be there', () => botSay('Great, see you then.', again)) },
+      { t: 'Reschedule', fn: () => user('Reschedule', () => botSay('Sure. Pick a new day.', askDay)) }])); });
+  });
+}
+
+// 2. welcome: join, pick roles, save
+function welcome() {
+  sys((plat === 'dc' ? 'You joined the server.' : 'You joined the group.') + ' Members: 1,204');
+  botSay('Welcome! Pick the roles that fit you. You can change them later.', roleButtons);
+}
+const ROLES = ['Designer', 'Developer', 'Founder', 'Just looking'];
+let picked = new Set();
+function roleButtons() {
+  buttons([...ROLES.map(t => ({ t, on: picked.has(t), fn: b => { picked.has(t) ? picked.delete(t) : picked.add(t); b.setAttribute('aria-pressed', picked.has(t)); save.disabled = !picked.size; } })),
+    { t: 'Save roles', kind: 'go', dis: !picked.size, fn: saveRoles }], 'Tap to choose');
+  const save = opts.querySelector('.go');
+}
+function saveRoles() {
+  const list = [...picked]; picked = new Set();
+  user(list.join(', '), () => botSay('Done, you&rsquo;re now ' + list.map(esc).join(', ') + '. Say hi in ' + (plat === 'dc' ? '#general' : 'the chat') + '.', () => {
+    later(700, () => { row('sam', 'Welcome in!'); again(); });
+  }));
+}
+
+// 3. spam: post as you, links get removed, three strikes mutes
+let warns = 0;
+function spam() {
+  warns = 0;
+  row('alex', 'Anyone know a good place to get logo feedback?');
+  spamButtons();
+}
+function spamButtons() {
+  const link = plat === 'dc' ? 'discord.gg/x7k2' : 't.me/x7k2';
+  buttons([
+    { t: 'I can help, send it over', fn: () => post('I can help, send it over', false) },
+    { t: 'FREE gift cards: bit.ly/fr33', fn: () => post('FREE gift cards: bit.ly/fr33', true) },
+    { t: 'Join my group ' + link, fn: () => post('Join my group ' + link, true) }], 'Send a message as you');
+}
+function post(text, bad) {
   opts.innerHTML = '';
-  row('me', esc(t) + ' please', '10:03');
-  const r = row('bot', '<span class="dots"><i></i><i></i><i></i></span>', '10:03');
-  setTimeout(() => {
-    r.querySelector('.tx').innerHTML = `<div class="embed"><b>Booked</b><span>Cleaning, ${esc(t)} with Dr. Patel</span><span>I&rsquo;ll message you the day before.</span></div>`;
-    msgs.scrollTop = msgs.scrollHeight;
-    buttons(['Start over'], startChat);
-  }, calm ? 0 : 700);
+  const r = row('you', esc(text));
+  if (!bad) return later(800, () => { row('alex', 'Thanks! Sending it now.'); spamButtons(); });
+  later(700, () => {
+    r.classList.add('gone');
+    later(420, () => {
+      r.remove(); warns++;
+      if (warns < 3) botSay(card('Message removed', ['Links aren&rsquo;t allowed here.', 'Warning ' + warns + ' of 3'], 'warn'), spamButtons);
+      else botSay(card('Muted for 10 minutes', ['That was your third warning.'], 'bad'), again);
+    });
+  });
 }
-startChat();
+
+// 4. giveaway: enter, then draw with a short roll
+let entries = 0, entered = false;
+function give() {
+  entries = 37; entered = false;
+  botSay(card('Giveaway: one free landing page', ['Ends today at 18:00', '<span class="ent">' + entries + '</span> entries']), giveButtons);
+}
+function giveButtons() {
+  buttons([{ t: entered ? 'You&rsquo;re in'.replace('&rsquo;', '\u2019') : 'Enter giveaway', kind: 'go', dis: entered, fn: () => {
+    entered = true; entries++; msgs.querySelectorAll('.ent').forEach(e => e.textContent = entries); sys('You entered the giveaway.'); giveButtons(); } },
+    { t: 'Draw the winner', fn: draw }]);
+}
+function draw() {
+  opts.innerHTML = '';
+  const names = ['Priya', 'Leo', 'Marta', 'Jon', 'Aiko', 'Dev', 'Nina', 'Omar'];
+  if (entered) names.push('You');
+  const r = botSay(card('Drawing a winner', ['<span class="roll">&nbsp;</span>']), () => {
+    const el = r.querySelector('.roll'); let n = 0;
+    const win = names[Math.floor(Math.random() * names.length)];
+    const spin = () => { el.textContent = names[n++ % names.length]; if (n < 18) later(70 + n * 6, spin); else { el.textContent = win; r.querySelector('.embed').classList.add('ok');
+      later(500, () => { botSay(win === 'You' ? 'Congrats, you won! Check your messages.' : 'Congrats ' + win + '! Better luck next time, everyone else.', again); }); } };
+    spin();
+  });
+}
+
+const DEMOS = { book, welcome, spam, give };
+const CHAN = { book: 'bookings', welcome: 'welcome', spam: 'general', give: 'giveaways' };
+function start() {
+  run++; clock = 600; msgs.innerHTML = ''; opts.innerHTML = '';
+  chatEl.className = 'chat ' + plat;
+  $('#chan').textContent = plat === 'dc' ? CHAN[demo] : 'Brightsmile Bot';
+  $('#chatSub').textContent = plat === 'dc' ? 'Brightsmile Dental' : (demo === 'book' ? 'bot' : 'Brightsmile group, 1,204 members');
+  DEMOS[demo]();
+}
+const pick = (sel, attr, set) => document.querySelectorAll(sel).forEach(b => b.onclick = () => {
+  document.querySelectorAll(sel).forEach(x => x.setAttribute('aria-pressed', x === b)); set(b.dataset[attr]); start(); });
+pick('.plat button', 'p', v => plat = v);
+pick('.demos button', 'd', v => demo = v);
+start();
 
 // ---- price picker
 const PLANS = {
