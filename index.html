@@ -516,6 +516,21 @@
     .stops span,.stops li.on span{opacity:1}
     .sec{padding-top:120px}
   }
+
+  /* ---- flagship pass */
+  .hero{overflow:clip}
+  .split .wm{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .09em .14em 0;margin:0 -.09em -.14em 0}
+  .split .wi{display:inline-block;transform:translate3d(0,112%,0) rotate(5deg);transform-origin:0 100%;transition:transform 1.15s cubic-bezier(.16,1,.3,1)}
+  .split.in .wi{transform:none}
+  .proj,.fix,.chat,.scw{will-change:transform}
+  .shots .big,.shots .ph{will-change:transform}
+  .info h3{margin-bottom:22px}
+  .bsteps{padding-bottom:0!important}
+  .demos button{min-height:0}
+  @media (max-width:820px){
+    .hero{height:86svh;min-height:520px}
+    .hero .layer{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--pad) 64px}
+  }
 </style>
 <noscript><style>.hero .layer{opacity:1}</style></noscript>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
@@ -531,12 +546,6 @@
   <canvas id="gl" aria-hidden="true"></canvas>
   <div class="layer">
   <h1 id="title"><span>Let&rsquo;s make</span> <span>your site</span><br><em>worth visiting.</em></h1>
-  <div class="side">
-    <p class="open"><i></i>Taking new orders</p>
-    <p><span>Small fixes from $5, landing pages from $20.</span> I also make Discord and Telegram bots. It all happens over Fiverr messages, so there&rsquo;s no call.</p>
-    <div class="cta"><a class="go ul" href="#work">See my work <i>→</i></a><a class="ul" href="#pricing">Prices</a></div>
-  </div>
-  <div class="hint">Move your mouse around</div>
   </div>
 </section>
 
@@ -545,17 +554,15 @@
 </p></div>
 
 <section class="sec" id="work">
-  <div class="head"><h2>Recent <em>work.</em></h2><p>A full site I built for a dental clinic. It&rsquo;s a demo, so click around, nothing gets booked.</p></div>
+  <div class="head"><h2>Recent <em>work.</em></h2></div>
   <a class="proj" href="demos/linden/">
     <div class="shots"><img class="big" src="work/linden.jpg" alt="Linden Dental home page with a stack of treatment cards" width="1279" height="809" loading="lazy"><img class="ph" src="work/linden-phone.jpg" alt="Linden Dental on a phone" width="337" height="731" loading="lazy"></div>
     <div class="info">
-      <small>Dental clinic, full site</small>
       <h3>Linden Dental</h3>
-      <p>Online booking, a tooth map that tells you what your pain might be, whitening shades and plain prices. Built to work on phones first.</p>
       <span class="open-site">Open the live site <i>&#8599;</i></span>
     </div>
   </a>
-  <div class="head ba"><h2>Before and <em>after.</em></h2><p>A lot of my work is tidying up sites like this one. Drag the line to compare.</p></div>
+  <div class="head ba"><h2>Before and <em>after.</em></h2></div>
   <div class="fix" id="fix" style="--x:50%">
     <div class="site bad" aria-hidden="true"></div>
     <div class="site good" aria-hidden="true"></div>
@@ -570,10 +577,10 @@
     <div>
       <h2>Blank page to <em>live site.</em></h2>
       <ol class="bsteps" id="bsteps">
-        <li class="on"><b>Layout</b><span>I work out what goes where, starting with how it looks on a phone.</span></li>
-        <li><b>Words</b><span>Short and clear, about what you actually sell.</span></li>
-        <li><b>Colour</b><span>Your colours and fonts go on.</span></li>
-        <li><b>Live</b><span>It goes up on your domain.</span></li>
+        <li class="on"><b>Layout</b></li>
+        <li><b>Words</b></li>
+        <li><b>Colour</b></li>
+        <li><b>Live</b></li>
       </ol>
       <div class="bprog" aria-hidden="true"><i></i></div>
     </div>
@@ -599,13 +606,12 @@
   <div class="bot">
     <div class="bot-l">
       <h2>Bots for Discord <em>and Telegram.</em></h2>
-      <p class="lede">Pick a job for the bot and try it. The buttons work like the real thing.</p>
-      <div class="platw"><span class="pl">Show it in</span><div class="plat" aria-label="Platform"><button type="button" data-p="dc" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 3 6 17M14 3l-1.5 14M3.5 7.5h14M2.5 12.5h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Discord</button><button type="button" data-p="tg" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17.5 3 2.5 9.2l5.2 1.9L15 5.5l-5.6 6.6.3 4.9 2.8-3.3 3.4 2.6z" fill="currentColor"/></svg>Telegram</button></div></div>
+      <div class="platw"><div class="plat" aria-label="Platform"><button type="button" data-p="dc" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 3 6 17M14 3l-1.5 14M3.5 7.5h14M2.5 12.5h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Discord</button><button type="button" data-p="tg" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17.5 3 2.5 9.2l5.2 1.9L15 5.5l-5.6 6.6.3 4.9 2.8-3.3 3.4 2.6z" fill="currentColor"/></svg>Telegram</button></div></div>
       <div class="demos" aria-label="Bot demos">
-        <button type="button" data-d="book" aria-pressed="true"><b>Book an appointment</b><span>Service, day and time, then a reminder</span></button>
-        <button type="button" data-d="welcome" aria-pressed="false"><b>Welcome new members</b><span>Says hi and hands out roles</span></button>
-        <button type="button" data-d="spam" aria-pressed="false"><b>Catch spam</b><span>Deletes links, warns, then mutes</span></button>
-        <button type="button" data-d="give" aria-pressed="false"><b>Run a giveaway</b><span>Entries and a random draw</span></button>
+        <button type="button" data-d="book" aria-pressed="true"><b>Book an appointment</b></button>
+        <button type="button" data-d="welcome" aria-pressed="false"><b>Welcome new members</b></button>
+        <button type="button" data-d="spam" aria-pressed="false"><b>Catch spam</b></button>
+        <button type="button" data-d="give" aria-pressed="false"><b>Run a giveaway</b></button>
       </div>
     </div>
     <div class="chat dc" id="chat">
@@ -617,7 +623,7 @@
 </section>
 
 <section class="sec" id="pricing">
-  <div class="head"><h2>What it <em>costs.</em></h2><p>Same prices as my Fiverr gigs. Pick one to see what&rsquo;s included.</p></div>
+  <div class="head"><h2>What it <em>costs.</em></h2></div>
   <div class="pick" role="tablist" aria-label="Packages">
     <button role="tab" aria-selected="false" data-k="fix">A quick fix</button>
     <button role="tab" aria-selected="true" data-k="page">A landing page</button>
@@ -627,7 +633,6 @@
   <div class="offer" role="tabpanel">
     <div class="price" aria-live="polite"><small>$</small><span id="pv">20</span></div>
     <div class="meta">
-      <p id="pdesc"></p>
       <div class="days"><span>Delivered in</span><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b id="pdays"></b></div>
       <ul id="plist"></ul>
       <a class="order ul" href="#">Order on Fiverr ↗</a>
@@ -640,10 +645,10 @@
   <div class="road" id="road">
     <svg viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true"><path class="ghost" d="M10 150C190 30 330 190 520 110S860 20 1000 100 1150 130 1190 60" vector-effect="non-scaling-stroke"/><path class="stroke" pathLength="1" d="M10 150C190 30 330 190 520 110S860 20 1000 100 1150 130 1190 60" vector-effect="non-scaling-stroke"/></svg>
     <ol class="stops" id="stops">
-      <li><b>Order</b><span>You pick a package. Fiverr holds the money until you&rsquo;re happy.</span></li>
-      <li><b>Brief</b><span>You send your text, logo and a few sites you like.</span></li>
-      <li><b>First version</b><span>I send it over, usually within a few days.</span></li>
-      <li><b>Done</b><span>We tweak it, then all the files are yours.</span></li>
+      <li><b>Order</b><span>Pick a package.</span></li>
+      <li><b>Brief</b><span>Send your text and logo.</span></li>
+      <li><b>First version</b><span>Ready in days.</span></li>
+      <li><b>Done</b><span>It&rsquo;s all yours.</span></li>
     </ol>
   </div>
 </section>
@@ -652,11 +657,9 @@
   <div class="qa">
     <h2>Things people <em>ask.</em></h2>
     <div class="faq">
-      <details><summary>Do we have to get on a call?</summary><p>No. Everything goes through Fiverr messages, which also means everything we agree on is written down.</p></details>
-      <details><summary>How fast will I get it?</summary><p>A fix takes about two days, a landing page about three, a bigger site about five. You&rsquo;ll see the date before you order.</p></details>
-      <details><summary>What do I need to send?</summary><p>Text, logo and photos if you have them. If not, I&rsquo;ll write some starter text and you can change it later.</p></details>
-      <details><summary>Can you fix my existing website?</summary><p>Probably. Send me the link and tell me what&rsquo;s wrong. I&rsquo;ll tell you straight whether I can fix it before you pay anything.</p></details>
-      <details><summary>Who owns the website?</summary><p>You do. You get all the files, and I can put it on free hosting or on yours.</p></details>
+      <details><summary>Do we have to get on a call?</summary><p>No. It all happens in Fiverr messages.</p></details>
+      <details><summary>Can you fix my existing website?</summary><p>Send the link. You&rsquo;ll know before you pay.</p></details>
+      <details><summary>Who owns the website?</summary><p>You do. Every file.</p></details>
     </div>
   </div>
 </section>
@@ -960,10 +963,8 @@ if (!calm) new IntersectionObserver(([e]) => { if (e.isIntersecting) schedule(HO
 // ---- every section rises in as it scrolls into view
 if (!calm) {
   const groups = [
-    ['.head h2, #process > h2, .build-in h2, .bot-l h2, .qa h2', ''],
-    ['.head p', ''], ['.band .track > *', ''], ['.proj', 'zoom'], ['.fix', 'zoom'],
-    ['.bsteps li, .bprog', ''], ['.scw', 'zoom'], ['.bot-l .lede, .platw, .demos button', ''], ['.chat', 'zoom'],
-    ['.pick, .offer', ''], ['.stops li', ''], ['.faq details', ''], ['.end .big', 'zoom']
+    ['.band .track > *', ''], ['.bsteps li, .bprog', ''], ['.platw, .demos button', ''],
+    ['.pick, .offer', ''], ['.stops li', ''], ['.faq details', ''], ['.end footer', '']
   ];
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
@@ -979,6 +980,79 @@ if (!calm) {
       el.style.setProperty('--d', Math.min(n, 6) * 90 + 'ms'); io.observe(el);
     });
   });
+}
+
+// ---- headings: each word slides up out of its own mask
+if (!calm) {
+  const split = el => [...el.childNodes].forEach(n => {
+    if (n.nodeType === 3) {
+      const frag = document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach(w => {
+        if (!w) return;
+        if (/^\s+$/.test(w)) { frag.append(w); return; }
+        const m = document.createElement('span'), i = document.createElement('span');
+        m.className = 'wm'; i.className = 'wi'; i.textContent = w; m.append(i); frag.append(m);
+      });
+      n.replaceWith(frag);
+    } else if (n.nodeType === 1 && n.tagName !== 'BR' && n.tagName !== 'I') split(n);
+  });
+  const hio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); hio.unobserve(e.target); } }), { threshold: .3 });
+  document.querySelectorAll('.sec h2, .build-in h2, .info h3, .end .big').forEach(h => {
+    split(h); h.classList.add('split');
+    h.querySelectorAll('.wi').forEach((w, k) => w.style.transitionDelay = k * 70 + 'ms');
+    hio.observe(h);
+  });
+}
+
+// ---- scroll-scrubbed motion: media opens up as it arrives, the hero sinks away
+const scrub = calm ? [] : [...document.querySelectorAll('.proj, .fix, .chat, .scw')];
+const shotBig = $('.shots .big'), shotPh = $('.shots .ph'), heroEls = [...document.querySelectorAll('.hero > canvas, .hero > .layer')];
+const ease = t => 1 - Math.pow(1 - t, 3);
+let scrubQ = 0;
+function scrubFrame() {
+  scrubQ = 0; const vh = innerHeight;
+  for (const el of scrub) {
+    const r = el.getBoundingClientRect();
+    if (r.top > vh || r.bottom < 0) continue;
+    const e = ease(Math.max(0, Math.min(1, (vh - r.top) / (vh * .7))));
+    if (el.classList.contains('scw')) { el.style.transform = e > .999 ? '' : `translate3d(0,${(1 - e) * 110}px,0) scale(${.84 + e * .16})`; el.style.opacity = Math.min(1, e * 1.6); continue; }
+    el.style.clipPath = e > .999 ? '' : `inset(${(1 - e) * 9}% ${(1 - e) * 11}% round 28px)`;
+    el.style.transform = e > .999 ? '' : `translate3d(0,${(1 - e) * 90}px,0)`;
+  }
+  if (shotPh) { // the phone drifts faster than the laptop shot
+    const r = shotPh.closest('.proj').getBoundingClientRect(), c = (r.top + r.height / 2 - vh / 2) / vh;
+    if (Math.abs(c) < 1.2) { shotPh.style.transform = `translate3d(0,${c * 70}px,0)`; shotBig.style.transform = `translate3d(0,${c * -18}px,0) scale(1.04)`; }
+  }
+  const y = scrollY, hh = innerHeight;
+  if (y < hh * 1.2) heroEls.forEach(el => { el.style.transform = y > 0 ? `translate3d(0,${y * .32}px,0)` : ''; el.style.opacity = y > 0 ? Math.max(0, 1 - y / hh * .9).toFixed(3) : ''; });
+}
+if (!calm) {
+  addEventListener('scroll', () => { if (!scrubQ) scrubQ = requestAnimationFrame(scrubFrame); }, { passive: true });
+  addEventListener('resize', scrubFrame); scrubFrame();
+}
+
+// ---- smooth wheel scrolling (mouse and trackpad only; touch keeps the phone's own scrolling)
+if (!calm && matchMedia('(pointer:fine)').matches) {
+  let cur = scrollY, tgt = scrollY, run = 0;
+  const top = () => document.documentElement.scrollHeight - innerHeight;
+  const ownScroller = el => { for (let n = el; n && n !== document.body; n = n.parentElement) if (n.scrollHeight > n.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(n).overflowY)) return true; return false; };
+  const step = () => {
+    cur += (tgt - cur) * .095; if (Math.abs(tgt - cur) < .4) cur = tgt;
+    scrollTo({ top: cur, behavior: 'instant' });
+    run = cur === tgt ? 0 : requestAnimationFrame(step);
+  };
+  addEventListener('wheel', e => {
+    if (e.ctrlKey || e.shiftKey || ownScroller(e.target)) return;
+    e.preventDefault();
+    if (!run) cur = tgt = scrollY;
+    tgt = Math.max(0, Math.min(top(), tgt + e.deltaY * (e.deltaMode === 1 ? 36 : 1)));
+    if (!run) run = requestAnimationFrame(step);
+  }, { passive: false });
+  // anything else that moves the page (links, keys, scrollbar, scripts) wins straight away
+  addEventListener('scroll', () => { if (run && Math.abs(scrollY - cur) > 3) { cancelAnimationFrame(run); run = 0; } }, { passive: true });
+  addEventListener('keydown', () => { cancelAnimationFrame(run); run = 0; });
+  addEventListener('pointerdown', () => { cancelAnimationFrame(run); run = 0; });
+  document.addEventListener('click', e => { if (e.target.closest('a[href^="#"]')) { cancelAnimationFrame(run); run = 0; } });
 }
 
 // stack leans toward the mouse a little
@@ -1135,16 +1209,16 @@ start();
 
 // ---- price picker
 const PLANS = {
-  fix: { p: 5, d: 2, t: 'One small thing on a site you already have.', l: ['Like a broken layout or a form that stopped working', 'Checked on phone and desktop', 'One round of changes'] },
-  page: { p: 20, d: 3, t: 'One page that explains what you do and gets people to contact you.', l: ['Works properly on phones', 'Contact or booking form', 'One round of changes'] },
-  site: { p: 50, d: 5, t: 'For when one page isn’t enough.', l: ['Up to five sections or pages', 'Contact form and map', 'Two rounds of changes'] },
+  fix: { p: 5, d: 2, t: 'One small thing on a site you already have.', l: ['Layout or form fixes', 'Checked on phones', '1 revision'] },
+  page: { p: 20, d: 3, t: 'One page that explains what you do and gets people to contact you.', l: ['Built for phones', 'Contact form', '1 revision'] },
+  site: { p: 50, d: 5, t: 'For when one page isn’t enough.', l: ['Up to 5 pages', 'Form and map', '2 revisions'] },
 };
 const tabs = [...document.querySelectorAll('.pick button')], bar = $('.pick .bar'), pv = $('#pv');
 let shown = 20, raf;
 function select(k, focus) {
   const plan = PLANS[k];
   tabs.forEach(b => { const on = b.dataset.k === k; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; if (on) { bar.style.left = b.offsetLeft + 'px'; bar.style.width = b.offsetWidth + 'px'; bar.style.top = (b.offsetTop + b.offsetHeight + 8) + 'px'; if (focus) b.focus(); } });
-  $('#pdesc').textContent = plan.t; $('#pdays').textContent = plan.d + ' days';
+  $('#pdays').textContent = plan.d + ' days';
   document.querySelectorAll('.days .dots i').forEach((d, i) => d.classList.toggle('on', i < plan.d));
   $('#plist').innerHTML = plan.l.map((x, i) => `<li style="animation-delay:${i * 70}ms">${x}</li>`).join('');
   cancelAnimationFrame(raf);
