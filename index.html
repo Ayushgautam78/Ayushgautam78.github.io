@@ -574,17 +574,55 @@
   .end a.big{position:relative;z-index:1}
   .toys{position:absolute;left:0;right:0;top:0;bottom:clamp(90px,12vh,130px);overflow:hidden;z-index:2;pointer-events:none}
   .end footer{position:relative;z-index:3;margin-top:clamp(300px,42vh,420px)}
-  .toy{position:absolute;left:0;top:0;border-radius:50%;display:grid;place-content:center;text-align:center;pointer-events:auto;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 14px 30px -14px rgba(60,12,0,.55),inset 0 1px 0 rgba(255,255,255,.35);will-change:translate,rotate;line-height:1}
-  .toy.held{cursor:grabbing;box-shadow:0 26px 44px -18px rgba(60,12,0,.6)}
-  .toy em{font-family:"Instrument Serif",serif;font-style:normal;font-size:2.2em;letter-spacing:-.03em}
-  .toy small{display:block;font:500 15px/1.1 "Inter Tight",sans-serif;letter-spacing:-.01em}
-  .toy em + small{margin-top:2px;opacity:.7}
-  .t-cream{background:#f4efe6;color:#140a07}.t-ink{background:#140a07;color:#f4efe6}
-  .t-dc{background:#5865f2;color:#fff}.t-tg{background:#2a9fd8;color:#fff}
-  .t-img{overflow:hidden;background:#140a07}.t-img img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
-  @media (max-width:820px){.toy small{font-size:12px}.toy em{font-size:1.6em}.end footer{margin-top:300px}}
+  .toys{--vs:1}
+  .toy{position:absolute;left:0;top:0;font-size:calc(16px * var(--vs));width:19em;pointer-events:auto;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;filter:drop-shadow(0 .9em 1.2em rgba(70,14,0,.38));will-change:translate,rotate}
+  .toy.held{cursor:grabbing;filter:drop-shadow(0 1.8em 2em rgba(70,14,0,.42))}
+  .vch{--n:.7em;display:grid;grid-template-columns:1fr 6.2em;border-radius:.9em;line-height:1;
+    -webkit-mask:radial-gradient(circle var(--n) at calc(100% - 6.2em) 0,#0000 97%,#000) top/100% 51% no-repeat,radial-gradient(circle var(--n) at calc(100% - 6.2em) 100%,#0000 97%,#000) bottom/100% 51% no-repeat;
+    mask:radial-gradient(circle var(--n) at calc(100% - 6.2em) 0,#0000 97%,#000) top/100% 51% no-repeat,radial-gradient(circle var(--n) at calc(100% - 6.2em) 100%,#0000 97%,#000) bottom/100% 51% no-repeat}
+  .vm{padding:1.15em 1.2em 1.2em;display:grid;gap:.5em;min-width:0}
+  .vm small{font:500 .78em/1 "Inter Tight",sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.55}
+  .vm b{font-weight:500;font-size:1.55em;letter-spacing:-.04em}
+  .vm span{font-size:.82em;opacity:.7;line-height:1.25}
+  .vs{display:grid;place-items:center;border-left:2px dashed currentColor;border-left-color:color-mix(in srgb,currentColor 28%,transparent)}
+  .rare .vs em{font-size:1.9em}
+  .vs em{white-space:nowrap;font-family:"Instrument Serif",serif;font-style:normal;font-size:2.5em;letter-spacing:-.03em}
+  .v-cream{background:#f4efe6;color:#140a07}.v-cream .vs{background:#ebe3d4}
+  .v-ink{background:#140a07;color:#f4efe6}.v-ink .vs{background:#1f120d;color:#ff8a5c}
+  .v-rare{background:#2f5bff;color:#fff}.v-rare .vs{background:#2449d8;color:#fff}
+  .claim .clt{margin:14px 0 0;font-weight:500;font-size:16px}
+  .claim .clf{margin:18px 0 0;font-size:12px;line-height:1.4;opacity:.55}
+  .vcode{font:600 .8em/1 ui-monospace,Menlo,monospace!important;letter-spacing:.12em;opacity:1!important;border:1.5px dashed currentColor;border-radius:.45em;padding:.45em .6em;justify-self:start}
+  .toy:focus-visible{outline:3px solid #fff;outline-offset:6px;border-radius:1em}
+  .claim{margin:auto;border:0;padding:30px 28px 26px;width:min(360px,calc(100vw - 32px));border-radius:22px;background:#f4efe6;color:#140a07;font-family:"Inter Tight",sans-serif}
+  .claim::backdrop{background:rgba(10,10,12,.6);backdrop-filter:blur(4px)}
+  .claim[open]{animation:clin .45s cubic-bezier(.16,1,.3,1)}
+  @keyframes clin{from{opacity:0;translate:0 24px;scale:.96}}
+  .claim small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.55}
+  .claim h3{font-weight:500;font-size:30px;letter-spacing:-.04em;margin:8px 0 18px}
+  .claim h3 em{font-family:"Instrument Serif",serif;font-style:italic;color:var(--coral)}
+  .clc{all:unset;box-sizing:border-box;width:100%;display:flex;justify-content:space-between;align-items:center;cursor:pointer;border:2px dashed #140a07;border-radius:14px;padding:14px 16px;font:600 18px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em}
+  .clc i{font:500 13px/1 "Inter Tight",sans-serif;letter-spacing:0;font-style:normal;background:#140a07;color:#f4efe6;padding:8px 12px;border-radius:99px}
+  .clc:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+  .claim ol{margin:20px 0 0;padding-left:20px;display:grid;gap:8px;font-size:15px;line-height:1.35}
+  .clx{all:unset;position:absolute;top:12px;right:16px;font-size:26px;line-height:1;cursor:pointer;opacity:.5;padding:4px}
+  .clx:hover,.clx:focus-visible{opacity:1}
+  @media (max-width:820px){.end footer{margin-top:260px}.toys{bottom:150px}}
 </style>
 <noscript><style>.hero .layer{opacity:1}</style></noscript>
+<dialog class="claim" id="claim" aria-labelledby="clt">
+  <form method="dialog"><button class="clx" aria-label="Close">&times;</button></form>
+  <small>Voucher</small>
+  <h3 id="clt"><span id="cln"></span> <em id="clv"></em></h3>
+  <button class="clc" id="clc" type="button"><span id="clcode"></span><i id="clok">Copy</i></button>
+  <p class="clt" id="clterms"></p>
+  <ol>
+    <li>Finish your first order.</li>
+    <li>Send the code in Fiverr messages.</li>
+    <li>I send you an offer with it applied.</li>
+  </ol>
+  <p class="clf">One code per order, one use per client. Fiverr orders only, no cash value.</p>
+</dialog>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
 </head>
 <body>
@@ -685,7 +723,7 @@
     <span class="bar" aria-hidden="true"></span>
   </div>
   <div class="offer" role="tabpanel">
-    <div class="price"><small>$</small><span id="pv" aria-hidden="true"></span><span class="vh" id="pvs" aria-live="polite">$20</span></div>
+    <div class="price"><small>$</small><span id="pv" aria-hidden="true"></span><span class="vh" id="pvs" aria-live="polite">$10</span></div>
     <div class="meta">
       <div class="days"><span>Delivered in</span><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b id="pdays"></b></div>
       <ul id="plist"></ul>
@@ -720,17 +758,12 @@
 
 <section class="end">
   <svg class="arc" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path id="arcp" d="M0 100 Q50 -100 100 100Z"/></svg>
-  <div class="toys" id="toys" aria-hidden="true">
-    <b class="toy t-cream" data-r="74"><em>$5</em><small>fix</small></b>
-    <b class="toy t-ink" data-r="84"><em>$20</em><small>page</small></b>
-    <b class="toy t-cream" data-r="92"><em>$50</em><small>site</small></b>
-    <b class="toy t-img" data-r="62"><img src="work/alfred.svg" alt="" draggable="false"></b>
-    <b class="toy t-dc" data-r="70"><small># Discord</small></b>
-    <b class="toy t-tg" data-r="70"><small>Telegram</small></b>
-    <b class="toy t-img" data-r="78"><img src="work/linden.jpg" alt="" draggable="false"></b>
-    <b class="toy t-ink" data-r="66"><small>no calls</small></b>
-    <b class="toy t-cream" data-r="60"><small>3 days</small></b>
+  <div class="toys" id="toys">
+    <div class="toy" data-t="-5" data-code="BACK5" data-name="Next order" data-val="$5 off" data-terms="On any order of $10 or more." role="button" tabindex="0" aria-label="Next order voucher, $5 off, code BACK5. How to claim"><div class="vch v-cream"><div class="vm"><small>After 1st order</small><b>Next order</b><span class="vcode">BACK5</span></div><div class="vs"><em>$5 off</em></div></div></div>
+    <div class="toy" data-t="4" data-code="FIXFREE" data-name="Free fix" data-val="Free" data-terms="A $5 fix free with any $10+ order." role="button" tabindex="0" aria-label="Free fix voucher, Free, code FIXFREE. How to claim"><div class="vch v-ink"><div class="vm"><small>After 1st order</small><b>Free fix</b><span class="vcode">FIXFREE</span></div><div class="vs"><em>Free</em></div></div></div>
+    <div class="toy rare" data-t="6" data-code="LUCKY90" data-name="Lucky" data-val="90% off" data-terms="On any $10+ order, up to $9 off. You always pay at least $5, Fiverr's minimum." role="button" tabindex="0" aria-label="Lucky voucher, 90% off, code LUCKY90. How to claim"><div class="vch v-rare"><div class="vm"><small>Rare find</small><b>Lucky</b><span class="vcode">LUCKY90</span></div><div class="vs"><em>90% off</em></div></div></div>
   </div>
+
   <a class="big" href="#">Got something you need <em>built?</em> <i>↗</i></a>
   <footer><span>&copy; 2027 Ayush</span><nav aria-label="Footer"><a class="ul" href="#work">Work</a><a class="ul" href="#pricing">Prices</a><a class="ul" href="#">Fiverr</a></nav></footer>
 </section>
@@ -1159,33 +1192,42 @@ function arcFrame() {
 }
 addEventListener('scroll', () => requestAnimationFrame(arcFrame), { passive: true }); addEventListener('resize', arcFrame); arcFrame();
 
-// ---- ending: round stickers fall in with gravity; grab, throw and stack them
+// ---- ending: package vouchers fall in with gravity; grab, throw and stack them
 {
+  let lucky = null;
+  try { lucky = localStorage.getItem('lucky'); if (lucky === null) { lucky = Math.random() < .05 ? '1' : '0'; localStorage.setItem('lucky', lucky); } } catch { lucky = '0'; }
+  if (lucky !== '1' && !location.search.includes('lucky')) $('#toys .rare')?.remove();
   const box = $('#toys'), els = [...box.children];
-  let W = 0, H = 0, sc = 1, bodies = [], drag = null, raf = 0, still = 0, started = false;
-  const size = () => { W = box.clientWidth; H = box.clientHeight; sc = innerWidth < 821 ? .62 : 1; };
+  let W = 0, H = 0, sc = 1, drag = null, raf = 0, still = 0, started = false;
+  const size = () => { W = box.clientWidth; H = box.clientHeight; sc = innerWidth < 821 ? .55 : 1; box.style.setProperty('--vs', sc); };
   size();
-  bodies = els.map((el, i) => {
-    const r = +el.dataset.r * sc; el.style.width = el.style.height = r * 2 + 'px';
-    return { el, r, x: W * (.12 + .76 * ((i * .37) % 1)), y: -r - i * 90, vx: (i % 2 ? 1 : -1) * 60, vy: 0, a: (i * 1.3) % 6, va: 0 };
+  const bodies = els.map((el, i) => ({ el, w: 0, h: 0, x: W * (i % 2 ? .74 : .26), y: -160 - i * 170, vx: (i % 2 ? 1 : -1) * 40, vy: 0, t: +el.dataset.t * Math.PI / 180 }));
+  const dims = () => bodies.forEach(b => { b.w = b.el.offsetWidth; b.h = b.el.offsetHeight; });
+  dims();
+  const draw = () => bodies.forEach(b => {
+    const lean = b === drag?.b ? Math.max(-.35, Math.min(.35, b.vx * .0006)) : Math.max(-.2, Math.min(.2, b.vx * .0003));
+    b.el.style.translate = `${(b.x - b.w / 2).toFixed(1)}px ${(b.y - b.h / 2).toFixed(1)}px`; b.el.style.rotate = (b.t + lean).toFixed(3) + 'rad';
   });
-  const draw = () => bodies.forEach(b => { b.el.style.translate = `${(b.x - b.r).toFixed(1)}px ${(b.y - b.r).toFixed(1)}px`; b.el.style.rotate = b.a.toFixed(3) + 'rad'; });
   function step(dt) {
-    const g = 2200;
     for (const b of bodies) {
       if (b === drag?.b) continue;
-      b.vy += g * dt; b.x += b.vx * dt; b.y += b.vy * dt; b.a += b.va * dt;
-      if (b.y > H - b.r) { b.y = H - b.r; b.vy *= -.32; b.vx *= .92; b.va = b.vx / b.r * .35; b.a *= .96; if (Math.abs(b.vy) < 30) b.vy = 0; }
-      if (b.x < b.r) { b.x = b.r; b.vx *= -.5; } else if (b.x > W - b.r) { b.x = W - b.r; b.vx *= -.5; }
-      b.va *= .995;
+      b.vy += 2400 * dt; b.x += b.vx * dt; b.y += b.vy * dt;
+      if (b.y > H - b.h / 2) { b.y = H - b.h / 2; b.vy *= -.25; b.vx *= .88; if (Math.abs(b.vy) < 40) b.vy = 0; }
+      if (b.x < b.w / 2) { b.x = b.w / 2; b.vx *= -.4; } else if (b.x > W - b.w / 2) { b.x = W - b.w / 2; b.vx *= -.4; }
     }
-    for (let it = 0; it < 4; it++) for (let i = 0; i < bodies.length; i++) for (let j = i + 1; j < bodies.length; j++) {
-      const p = bodies[i], q = bodies[j], dx = q.x - p.x, dy = q.y - p.y, d = Math.hypot(dx, dy) || .01, o = p.r + q.r - d;
-      if (o <= 0) continue;
-      const nx = dx / d, ny = dy / d, pm = p === drag?.b ? 0 : 1, qm = q === drag?.b ? 0 : 1, sum = pm + qm || 1;
-      p.x -= nx * o * pm / sum; p.y -= ny * o * pm / sum; q.x += nx * o * qm / sum; q.y += ny * o * qm / sum;
-      const rv = (q.vx - p.vx) * nx + (q.vy - p.vy) * ny;
-      if (rv < 0) { const jv = -1.3 * rv / sum; p.vx -= jv * nx * pm; p.vy -= jv * ny * pm; q.vx += jv * nx * qm; q.vy += jv * ny * qm; p.va += (q.vx - p.vx) * .002 * pm; q.va -= (q.vx - p.vx) * .002 * qm; }
+    for (let it = 0; it < 6; it++) for (let i = 0; i < bodies.length; i++) for (let j = i + 1; j < bodies.length; j++) {
+      const p = bodies[i], q = bodies[j], dx = q.x - p.x, dy = q.y - p.y;
+      const ox = (p.w + q.w) / 2 - Math.abs(dx), oy = (p.h + q.h) / 2 - Math.abs(dy);
+      if (ox <= 0 || oy <= 0) continue;
+      const pm = p === drag?.b ? 0 : 1, qm = q === drag?.b ? 0 : 1, sum = pm + qm || 1;
+      if (oy < ox) { // stacked: push apart vertically, the top one rests on the bottom one
+        const sy = Math.sign(dy) || 1; p.y -= sy * oy * pm / sum; q.y += sy * oy * qm / sum;
+        const rv = (q.vy - p.vy) * sy; if (rv < 0) { const jv = -1.2 * rv / sum; p.vy -= jv * sy * pm; q.vy += jv * sy * qm; }
+        const fr = (q.vx - p.vx) * .15; p.vx += fr * pm; q.vx -= fr * qm;
+      } else {
+        const sx = Math.sign(dx) || 1; p.x -= sx * ox * pm / sum; q.x += sx * ox * qm / sum;
+        const rv = (q.vx - p.vx) * sx; if (rv < 0) { const jv = -1.3 * rv / sum; p.vx -= jv * sx * pm; q.vx += jv * sx * qm; }
+      }
     }
   }
   let last = 0;
@@ -1198,24 +1240,33 @@ addEventListener('scroll', () => requestAnimationFrame(arcFrame), { passive: tru
     if (!raf) last = 0;
   }
   const wake = () => { still = 0; if (!raf) raf = requestAnimationFrame(loop); };
+  const dlg = $('#claim');
+  const claim = el => {
+    $('#cln').textContent = el.dataset.name; $('#clv').textContent = el.dataset.val; $('#clcode').textContent = el.dataset.code; $('#clterms').textContent = el.dataset.terms; $('#clok').textContent = 'Copy';
+    dlg.showModal();
+  };
+  $('#clc').addEventListener('click', () => navigator.clipboard?.writeText($('#clcode').textContent).then(() => $('#clok').textContent = 'Copied'));
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  box.addEventListener('keydown', e => { const el = e.target.closest('.toy'); if (el && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); claim(el); } });
   box.addEventListener('pointerdown', e => {
     const el = e.target.closest('.toy'); if (!el) return;
     const b = bodies.find(x => x.el === el), r = box.getBoundingClientRect();
-    drag = { b, ox: e.clientX - r.left - b.x, oy: e.clientY - r.top - b.y, px: e.clientX, py: e.clientY, t: performance.now() };
+    drag = { b, sx: e.clientX, sy: e.clientY, t0: performance.now(), ox: e.clientX - r.left - b.x, oy: e.clientY - r.top - b.y, t: performance.now() };
+    box.append(el); // the one you hold sits on top
     el.setPointerCapture(e.pointerId); el.classList.add('held'); e.preventDefault(); wake();
   });
   box.addEventListener('pointermove', e => {
     if (!drag) return;
     const r = box.getBoundingClientRect(), b = drag.b, now = performance.now(), dt = Math.max(8, now - drag.t) / 1000;
-    const nx = Math.max(b.r, Math.min(W - b.r, e.clientX - r.left - drag.ox)), ny = Math.max(-b.r, Math.min(H - b.r, e.clientY - r.top - drag.oy));
-    b.vx = (nx - b.x) / dt * .6 + b.vx * .4; b.vy = (ny - b.y) / dt * .6 + b.vy * .4; b.x = nx; b.y = ny; b.va = b.vx / b.r * .5;
-    drag.t = now;
+    const nx = Math.max(b.w / 2, Math.min(W - b.w / 2, e.clientX - r.left - drag.ox)), ny = Math.max(b.h / 2, Math.min(H - b.h / 2, e.clientY - r.top - drag.oy));
+    b.vx = (nx - b.x) / dt * .6 + b.vx * .4; b.vy = (ny - b.y) / dt * .6 + b.vy * .4; b.x = nx; b.y = ny; drag.t = now;
   });
-  const drop = () => { if (!drag) return; drag.b.el.classList.remove('held'); drag = null; wake(); };
+  const drop = e => { if (!drag) return; const d = drag; d.b.el.classList.remove('held'); drag = null; wake();
+    if (e.type === 'pointerup' && Math.hypot(e.clientX - d.sx, e.clientY - d.sy) < 6 && performance.now() - d.t0 < 400) claim(d.b.el); };
   box.addEventListener('pointerup', drop); box.addEventListener('pointercancel', drop);
-  addEventListener('resize', () => { size(); bodies.forEach(b => { b.x = Math.min(W - b.r, Math.max(b.r, b.x)); b.y = Math.min(H - b.r, b.y); }); wake(); });
-  if (calm) { for (let i = 0; i < 900; i++) step(1 / 60); draw(); }
-  else { draw(); new IntersectionObserver(([e], o) => { if (e.isIntersecting && !started) { started = true; wake(); o.disconnect(); } }, { threshold: .15 }).observe(box); }
+  addEventListener('resize', () => { size(); dims(); bodies.forEach(b => { b.x = Math.min(W - b.w / 2, Math.max(b.w / 2, b.x)); b.y = Math.min(H - b.h / 2, b.y); }); wake(); });
+  document.fonts.ready.then(() => { dims(); if (calm) { for (let i = 0; i < 900; i++) step(1 / 60); } draw(); });
+  if (!calm) { draw(); new IntersectionObserver(([e], o) => { if (e.isIntersecting && !started) { started = true; wake(); o.disconnect(); } }, { threshold: .15 }).observe(box); }
 }
 
 // ---- smooth wheel scrolling (mouse and trackpad only; touch keeps the phone's own scrolling)
@@ -1397,11 +1448,11 @@ start();
 // ---- price picker
 const PLANS = {
   fix: { p: 5, d: 2, t: 'One small thing on a site you already have.', l: ['Layout or form fixes', 'Checked on phones', '1 revision'] },
-  page: { p: 20, d: 3, t: 'One page that explains what you do and gets people to contact you.', l: ['Built for phones', 'Contact form', '1 revision'] },
-  site: { p: 50, d: 5, t: 'For when one page isn’t enough.', l: ['Up to 5 pages', 'Form and map', '2 revisions'] },
+  page: { p: 10, d: 3, t: 'One page that explains what you do and gets people to contact you.', l: ['Built for phones', 'Contact form', '1 revision'] },
+  site: { p: 20, d: 5, t: 'For when one page isn’t enough.', l: ['Up to 3 pages', 'Form and map', '2 revisions'] },
 };
 const tabs = [...document.querySelectorAll('.pick button')], bar = $('.pick .bar'), pv = $('#pv');
-let shown = 20, priceSeen = calm;
+let shown = 10, priceSeen = calm;
 function roll(n) {
   const ds = String(n).split('');
   if (pv.children.length !== ds.length) {
@@ -1434,5 +1485,6 @@ addEventListener('pointermove', e => cur.style.transform = `translate(${e.client
 document.addEventListener('pointerover', e => cur.classList.toggle('big', !!e.target.closest('a, summary, button, .fix')));
 })();
 </script>
+
 </body>
 </html>
