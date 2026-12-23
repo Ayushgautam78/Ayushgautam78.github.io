@@ -474,6 +474,8 @@
     .hero h1{position:static}
     .hero .side{position:static;max-width:none}
   }
+  .row .av img,.chat-top .tav img{width:100%;height:100%;display:block;border-radius:50%}
+  .chat-top .tav{background:none}
 </style>
 <noscript><style>.hero .layer{opacity:1}</style></noscript>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
@@ -566,7 +568,7 @@
       </div>
     </div>
     <div class="chat dc" id="chat">
-      <div class="chat-top"><span class="hash" aria-hidden="true">#</span><span class="tav" aria-hidden="true">A</span><div class="ct"><b id="chan">bookings</b><small id="chatSub">Brightsmile Dental</small></div></div>
+      <div class="chat-top"><span class="hash" aria-hidden="true">#</span><span class="tav" aria-hidden="true"><img src="work/alfred.svg" alt=""></span><div class="ct"><b id="chan">bookings</b><small id="chatSub">Brightsmile Dental</small></div></div>
       <div class="msgs" id="msgs" aria-live="polite"></div>
       <div class="opts" id="opts"></div>
     </div>
@@ -914,7 +916,7 @@ let plat = 'dc', demo = 'book', run = 0, clock = 600;
 const esc = t => String(t).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
 const later = (ms, fn) => { const r = run; setTimeout(() => { if (r === run) fn(); }, calm ? 0 : ms); };
 const stamp = () => { clock += 1; const h = Math.floor(clock / 60), m = clock % 60; return h + ':' + String(m).padStart(2, '0'); };
-const P = { you: { n: 'You', a: 'Y', c: '#c2593f' }, bot: { n: 'Alfred', a: 'A', c: '#2f5bff', bot: true }, alex: { n: 'Jacob', a: 'J', c: '#3c8f6e' }, sam: { n: 'Sam', a: 'S', c: '#8a5cd6' } };
+const P = { you: { n: 'You', a: 'Y', c: '#c2593f' }, bot: { n: 'Alfred Pennyworth', a: '<img src="work/alfred.svg" alt="">', c: 'transparent', bot: true }, alex: { n: 'Jacob', a: 'J', c: '#3c8f6e' }, sam: { n: 'Sam', a: 'S', c: '#8a5cd6' } };
 const scrollEnd = () => { msgs.scrollTop = msgs.scrollHeight; };
 function row(who, html) {
   const p = P[who], r = document.createElement('div');
@@ -1040,7 +1042,7 @@ const CHAN = { book: 'bookings', welcome: 'welcome', spam: 'general', give: 'giv
 function start() {
   run++; clock = 600; msgs.innerHTML = ''; opts.innerHTML = '';
   chatEl.className = 'chat ' + plat;
-  $('#chan').textContent = plat === 'dc' ? CHAN[demo] : 'Alfred';
+  $('#chan').textContent = plat === 'dc' ? CHAN[demo] : 'Alfred Pennyworth';
   $('#chatSub').textContent = plat === 'dc' ? 'Brightsmile Dental' : (demo === 'book' ? 'bot' : 'Brightsmile group, 1,204 members');
   DEMOS[demo]();
 }
