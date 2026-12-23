@@ -414,7 +414,8 @@
   /* ---- blank page to live site, in 3D layers */
   .build{overflow-x:clip}
   .scene{--a:0;--b:0;--k:0;--mx:0;--my:0;position:relative;perspective:1700px;perspective-origin:50% 20%;padding:4% 0 8%}
-  .scene::after{content:"";position:absolute;left:14%;right:10%;bottom:2%;height:12%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.75),transparent);filter:blur(10px);opacity:calc(.5 + var(--k) * .4);z-index:-1}
+  .scene::after{content:"";position:absolute;left:14%;right:10%;bottom:2%;height:12%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.7),transparent);opacity:calc(.5 + var(--k) * .4);z-index:-1}
+  .stack,.ly{will-change:transform;backface-visibility:hidden}
   .stack{position:relative;width:84%;margin:0 auto;aspect-ratio:16/10;container-type:inline-size;transform-style:preserve-3d;
     transform:rotateX(calc((1 - var(--k)) * 54deg + var(--my) * -6deg)) rotateZ(calc((1 - var(--k)) * -30deg)) rotateY(calc(var(--mx) * 8deg)) scale(calc(.8 + var(--k) * .2))}
   .ly{position:absolute;inset:0;border-radius:2.4cqw;transform:translateZ(calc(var(--z) * (1 - var(--k)) * 9cqw));transform-style:preserve-3d}
@@ -428,17 +429,19 @@
   .u0{opacity:calc(1 - var(--k))}.u1{opacity:var(--k);color:var(--fg)!important}
   .lv{display:flex;align-items:center;gap:.8cqw;color:#7fd1a8;opacity:var(--k)}
   .lv::before{content:"";width:1.1cqw;height:1.1cqw;border-radius:50%;background:#7fd1a8;box-shadow:0 0 0 .5cqw rgba(127,209,168,.18)}
-  .color{top:6cqw;border-radius:0 0 2.4cqw 2.4cqw;overflow:hidden;background:rgba(47,91,255,var(--b));box-shadow:inset 0 0 0 1px rgba(255,255,255,calc(.18 * (1 - var(--b)))),0 3cqw 6cqw -3cqw rgba(0,0,0,calc(.7 * (1 - var(--k))))}
+  .color{top:6cqw;border-radius:0 0 2.4cqw 2.4cqw;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+  .color::before{content:"";position:absolute;inset:0;background:#2f5bff;opacity:var(--b)}
   .sun{position:absolute;right:7cqw;top:9cqw;width:21cqw;aspect-ratio:1;border-radius:50%;background:var(--coral);opacity:var(--b);transform:scale(calc(.6 + var(--b) * .4))}
-  .band2{position:absolute;left:0;right:0;bottom:0;height:15cqw;background:rgba(10,10,12,calc(.28 * var(--b)))}
-  .grid{top:6cqw;border-radius:0 0 2.4cqw 2.4cqw;opacity:calc((1 - var(--k)) * (1 - var(--a) * .55));background:rgba(20,20,23,calc(.55 * (1 - var(--b))));box-shadow:inset 0 0 0 1px rgba(255,255,255,.26),0 3cqw 6cqw -3cqw rgba(0,0,0,.7)}
+  .band2{position:absolute;left:0;right:0;bottom:0;height:15cqw;background:rgba(10,10,12,.28);opacity:var(--b)}
+  .grid{top:6cqw;border-radius:0 0 2.4cqw 2.4cqw;opacity:calc((1 - var(--k)) * (1 - var(--a) * .55));background:rgba(20,20,23,.5);box-shadow:inset 0 0 0 1px rgba(255,255,255,.26),0 3cqw 6cqw -3cqw rgba(0,0,0,.7)}
   .w{position:absolute;border:1px dashed rgba(255,255,255,.5);border-radius:1cqw;background:rgba(255,255,255,.06)}
   .nav1{left:5cqw;top:3cqw;width:13cqw;height:3cqw}.nav2{right:5cqw;top:3cqw;width:26cqw;height:3cqw}
   .h1a{left:5cqw;top:11cqw;width:46cqw;height:7cqw}.h1b{left:5cqw;top:19.5cqw;width:34cqw;height:7cqw}
   .pp{left:5cqw;top:29.5cqw;width:38cqw;height:5cqw}.btn{left:5cqw;top:37cqw;width:21cqw;height:5cqw}
   .art{right:7cqw;top:9cqw;width:21cqw;height:21cqw;border-radius:50%}
   .t1,.t2,.t3{bottom:3cqw;height:9cqw;width:28.5cqw}.t1{left:5cqw}.t2{left:35.5cqw}.t3{left:66cqw}
-  .words{top:6cqw;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,calc(.14 * (1 - var(--a)) * (1 - var(--k))))}
+  .words{top:6cqw;color:#fff}
+  .words::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);opacity:calc((1 - var(--a)) * (1 - var(--k)));pointer-events:none}
   .words > :not(.tag){opacity:var(--a);transform:translateY(calc((1 - var(--a)) * 1.5cqw))}
   .n-logo{position:absolute;left:5cqw;top:3.4cqw;font-size:2.6cqw;font-weight:500;letter-spacing:-.04em}
   .n-links{position:absolute;right:5cqw;top:3.8cqw;font-size:1.7cqw;color:#e3e7ff}.n-links u{text-decoration:none;border-bottom:.25cqw solid var(--coral)}
@@ -452,6 +455,24 @@
     .stack{width:100%;margin-left:-2%}.ly .tag{right:auto;left:2cqw;top:-5cqw;font-size:3.8cqw}.ly .tag::before{display:none}
     .scene{padding:20% 0 16%;transform:scale(1.12)}
     .n-p{width:52cqw;font-size:2.4cqw}.n-links{font-size:2.2cqw}.n-tiles span{font-size:2cqw}
+  }
+
+  /* ---- platform switch */
+  .platw{display:flex;align-items:center;gap:16px;margin-top:30px}
+  .pl{font-size:14px;color:var(--dim)}
+  .plat{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;margin:0;padding:5px;border-radius:14px;background:#0f0f12;box-shadow:inset 0 0 0 1px #25252b,inset 0 2px 8px rgba(0,0,0,.6)}
+  .plat::before{content:"";position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);border-radius:10px;background:#5865f2;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 8px 20px -8px #5865f2;transition:transform .5s cubic-bezier(.2,.8,.2,1),background-color .5s,box-shadow .5s}
+  .plat:has([data-p=tg][aria-pressed=true])::before{transform:translateX(100%);background:#2a9fd8;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 8px 20px -8px #2a9fd8}
+  .plat button{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:9px;min-width:128px;padding:12px 18px;border-radius:10px;background:none!important;color:#8f8c86;font:500 15px/1 "Inter Tight",sans-serif;transition:color .4s}
+  .plat button[aria-pressed=true]{color:#fff}
+  .plat button:not([aria-pressed=true]):hover{color:var(--fg)}
+  .plat svg{width:17px;height:17px;flex:none}
+  @media (max-width:820px){
+    .platw{margin-top:24px}.plat button{min-width:0;padding:11px 16px}
+    .hero{height:auto;min-height:0}
+    .hero .layer{position:relative;inset:auto;display:flex;flex-direction:column;gap:30px;padding:140px var(--pad) 56px}
+    .hero h1{position:static}
+    .hero .side{position:static;max-width:none}
   }
 </style>
 <noscript><style>.hero .layer{opacity:1}</style></noscript>
@@ -536,7 +557,7 @@
     <div class="bot-l">
       <h2>Bots for Discord <em>and Telegram.</em></h2>
       <p class="lede">Pick a job for the bot and try it. The buttons work like the real thing.</p>
-      <div class="plat" aria-label="Platform"><button type="button" data-p="dc" aria-pressed="true">Discord</button><button type="button" data-p="tg" aria-pressed="false">Telegram</button></div>
+      <div class="platw"><span class="pl">Show it in</span><div class="plat" aria-label="Platform"><button type="button" data-p="dc" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 3 6 17M14 3l-1.5 14M3.5 7.5h14M2.5 12.5h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Discord</button><button type="button" data-p="tg" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17.5 3 2.5 9.2l5.2 1.9L15 5.5l-5.6 6.6.3 4.9 2.8-3.3 3.4 2.6z" fill="currentColor"/></svg>Telegram</button></div></div>
       <div class="demos" aria-label="Bot demos">
         <button type="button" data-d="book" aria-pressed="true"><b>Book an appointment</b><span>Service, day and time, then a reminder</span></button>
         <button type="button" data-d="welcome" aria-pressed="false"><b>Welcome new members</b><span>Says hi and hands out roles</span></button>
@@ -856,12 +877,19 @@ seen(fix, () => {
 // ---- scroll-driven build: structure, words, colour, live
 const build = $('.build'), stage = $('#stage'), bsteps = [...document.querySelectorAll('#bsteps li')];
 const road = $('#road'), stroke = $('#road .stroke'), stops = $('#stops'), stopEls = [...stops.children];
+let buildT = 0, buildC = -1, buildRaf = 0;
+function buildTick() {
+  buildC = buildC < 0 ? buildT : buildC + (buildT - buildC) * .085;
+  if (Math.abs(buildT - buildC) < .0004) buildC = buildT;
+  const seg = (x, y) => { const t = Math.max(0, Math.min(1, (buildC - x) / (y - x))); return t * t * (3 - 2 * t); };
+  stage.style.setProperty('--a', seg(.16, .36).toFixed(4)); stage.style.setProperty('--b', seg(.42, .62).toFixed(4)); stage.style.setProperty('--k', seg(.7, .9).toFixed(4));
+  buildRaf = buildC === buildT ? 0 : requestAnimationFrame(buildTick);
+}
 function onScroll() {
   const r = build.getBoundingClientRect();
   const p = Math.max(0, Math.min(.999, -r.top / (r.height - innerHeight)));
   const step = calm ? 3 : Math.floor(p * 4);
-  const seg = (x, y) => { const t = calm ? 1 : Math.max(0, Math.min(1, (p - x) / (y - x))); return t * t * (3 - 2 * t); };
-  stage.style.setProperty('--a', seg(.16, .36).toFixed(3)); stage.style.setProperty('--b', seg(.42, .62).toFixed(3)); stage.style.setProperty('--k', seg(.7, .9).toFixed(3));
+  buildT = calm ? 1 : p; if (!buildRaf) buildRaf = requestAnimationFrame(buildTick);
   if (stage.dataset.step != step) { stage.dataset.step = step; bsteps.forEach((li, i) => li.classList.toggle('on', i === step)); }
   const q = road.getBoundingClientRect();
   const rp = calm ? 1 : Math.max(0, Math.min(1, (innerHeight * .8 - q.top) / (q.height + innerHeight * .25)));
