@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script>{let m;try{m=localStorage.motion}catch{}document.documentElement.className=m==='off'?'still':'moves'}</script>
 <title>Gulmohar Lehenga House, Indore</title><meta name="description" content="Lehengas and gowns to buy or rent in Indore, with jewellery on rent.">
 <meta property="og:type" content="website"><meta property="og:title" content="Gulmohar Lehenga House, Indore"><meta property="og:description" content="Lehengas and gowns to buy or rent in Indore, with jewellery on rent.">
 <meta property="og:url" content="https://builtbyayush.vercel.app/demos/gulmohar/"><meta property="og:image" content="https://builtbyayush.vercel.app/demos/gulmohar/preview.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
@@ -19,10 +20,23 @@ button{cursor:pointer}
 .stack{display:grid}.stack>*{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .4s ease,visibility 0s .4s}
 .stack>.on{opacity:1;visibility:visible;transition:opacity .4s ease}
 .wrap{width:min(100% - 40px,1180px);margin-inline:auto}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+.still *,.still *::before,.still *::after{transition:none!important;animation:none!important}.still{scroll-behavior:auto}
+.moves .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.mo{display:block;min-height:44px;padding:0;background:none;border:0;text-decoration:underline;text-underline-offset:.2em}
+canvas{display:block}.still canvas{display:none}
+.moves h1 .w{display:inline-block;overflow:clip;overflow-clip-margin:.18em;vertical-align:top}.moves h1 .w i{display:inline-block;font-style:normal;animation:rise .95s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i)*70ms + var(--wait,0ms))}
+@keyframes rise{from{transform:translateY(115%) rotate(5deg)}}
 .sample{padding:8px 20px;text-align:center;font-size:14px;font-weight:500;line-height:1.4;background:#17181b;color:#fff}
 
-:root{--blue:#0f4c81;--deep:#0a3458;--sun:#fbbf24;--paper:#fff;--ink:#0a2740;--mute:#40586c;--err:#b3261e}
+.pop{perspective:2600px;min-width:0}.sway,.lean{position:relative;transform-style:preserve-3d}.sway{animation:sway 9s ease-in-out infinite alternate}.lean{will-change:transform}
+.slab{position:absolute;inset:0}.cast{box-shadow:0 10px 18px -4px rgb(var(--sh)/.35),0 34px 50px -10px rgb(var(--sh)/.42),0 80px 110px -24px rgb(var(--sh)/.5)}
+@keyframes sway{from{transform:rotateY(-3.5deg) translateY(5px)}to{transform:rotateY(3.5deg) translateY(-5px)}}
+.pk{display:flex;flex-wrap:wrap;align-items:center;gap:0 2px}.pk>span{width:100%;font-weight:600}.pk button{background:none;border:0;padding:0;min-height:44px;color:inherit;transition:scale .35s cubic-bezier(.3,1.6,.5,1)}.pk button:active{scale:.88}
+.pk .dot{width:44px;display:grid;place-items:center}.pk .dot::before{content:"";width:28px;height:28px;border-radius:50%;background:var(--c);box-shadow:inset 0 -5px 8px rgb(0 0 0/.28),inset 0 4px 6px rgb(255 255 255/.35),0 4px 8px rgb(var(--sh)/.35);transition:scale .4s cubic-bezier(.3,1.6,.5,1),outline-color .2s;outline:2px solid transparent;outline-offset:3px}
+.pk .dot:hover::before{scale:1.16}.pk .dot[aria-pressed=true]::before{scale:1.08;outline-color:currentColor}.pk .word{padding-right:18px;font-weight:600;opacity:.75}.pk .word:hover,.pk .word[aria-pressed=true]{opacity:1}.pk .word[aria-pressed=true]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.35em}
+.moves .btn{transition:background .25s,color .25s,scale .3s cubic-bezier(.3,1.6,.5,1),rotate .4s cubic-bezier(.3,1.6,.5,1),background-size .45s cubic-bezier(.16,1,.3,1),background-position .7s cubic-bezier(.16,1,.3,1),outline-offset .3s,box-shadow .4s}.moves .btn:active{scale:.95}
+
+:root{--sh:8 20 40;--blue:#0f4c81;--deep:#0a3458;--sun:#fbbf24;--paper:#fff;--ink:#0a2740;--mute:#40586c;--err:#b3261e}
 body{background:var(--paper);color:var(--ink);font:500 18px/1.55 'Baloo 2',sans-serif}
 ::selection{background:var(--sun);color:var(--ink)}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
@@ -36,14 +50,21 @@ header b{font-size:1.5rem;font-weight:800;line-height:1.1}header a{display:inlin
 .hero>div:first-child{align-self:center;padding:32px 0 56px}
 .hero p{max-width:34ch;margin:20px 0 26px;font-size:1.2rem}
 .hero img{aspect-ratio:4/5;object-fit:cover;max-height:78svh;border-radius:14px 14px 0 0}
+.top{overflow:clip;position:relative}.top .wrap{position:relative;z-index:1}
+.sun{position:absolute;z-index:0;right:max(-14vw,calc(50% - 860px));bottom:-66%;width:min(1080px,76vw);aspect-ratio:1}
+.moves .hero img{animation:lift 1.2s .1s cubic-bezier(.16,1,.3,1) both}@keyframes lift{from{transform:translateY(90px) scale(.94)}}
 .btn{background:var(--sun);color:var(--ink);border-radius:10px;font-size:1.1rem;transition:background .2s}.btn:hover{background:#fdd35f}
-.colour{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;padding:clamp(64px,8vw,112px) 0}
-.stack img{aspect-ratio:4/5;object-fit:cover;border-radius:14px}
+.colour .head{text-align:center;padding-top:clamp(56px,7vw,96px)}.colour .head p{margin-inline:auto}.colour .name{max-width:none!important;margin:0!important;position:relative;z-index:1;text-align:center;font-weight:800;font-size:clamp(1.8rem,3.4vw,2.8rem);line-height:1.1}
+.still .turn{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;width:min(100% - 40px,1180px);margin:0 auto 72px}.still .spin,.still .turn canvas,.still .colour .name{display:none}.ring img{aspect-ratio:4/5;object-fit:cover;border-radius:14px}
+.moves .colour{height:330vh}.moves .colour .pin{background:#7d1420;color:#fff;transition:background .7s ease,color .5s;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(28px,5svh,52px) 0}.moves .colour .head{padding:0}.moves .colour.lit .pin{color:var(--ink)}.moves .colour p{color:inherit}
+.moves .ring{--w:min(32svh,300px,52vw);flex:1;display:grid;place-items:center;perspective:1500px;padding-bottom:13svh;touch-action:pan-y;cursor:grab;user-select:none;min-height:0}.moves .ring:active{cursor:grabbing}.turn{position:relative}
+.moves .turn{width:var(--w);aspect-ratio:4/5;transform-style:preserve-3d}.moves .turn figure{position:absolute;inset:0;border-radius:14px;background:#fff;box-shadow:0 0 0 5px #fff,0 26px 40px -8px rgb(8 20 40/.5)}.moves .turn figure::after{content:"";position:absolute;inset:-5px;border-radius:18px;background:#0a1626;opacity:var(--s,0)}.moves .turn img{height:100%;pointer-events:none}
+.turn canvas{position:absolute;left:50%;top:100%;width:calc(var(--w)*4.1);height:calc(var(--w)*4.1);margin:calc(var(--w)*-2.05 + 26px) 0 0 calc(var(--w)*-2.05)}
+.moves .hero img{filter:drop-shadow(0 6px 8px rgb(8 20 40/.35)) drop-shadow(-16px 22px 26px rgb(8 20 40/.55))}.moves .sun{filter:drop-shadow(0 0 26px rgb(4 26 50/.6))}
+.twirl{display:none}.moves .twirl{display:block;height:270vh}.moves .rent{position:relative;margin-top:-66vh}.twirl .pin{background:var(--paper)}
+.twirl canvas{position:absolute;left:50%;top:50%;width:150vmax;height:150vmax;margin:-75vmax 0 0 -75vmax;will-change:transform}
+.twirl .full{position:absolute;inset:0;background:var(--sun);opacity:0}
 .colour p{color:var(--mute);max-width:40ch;margin:14px 0 22px}
-.pick{display:grid;gap:8px}
-.pick button{display:flex;align-items:center;gap:16px;background:none;border:2px solid transparent;border-radius:10px;padding:8px 12px;text-align:left;font-weight:600;font-size:1.25rem;min-height:56px}
-.pick button:hover{border-color:#b9c8d4}.pick button[aria-pressed=true]{border-color:var(--ink)}
-.pick i{width:36px;height:36px;border-radius:50%;flex:none}
 .rent{background:var(--sun);color:var(--ink)}
 .rent>div{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:clamp(56px,7vw,96px) 0;align-items:start}
 .rent dl{margin-top:22px;max-width:42ch}.rent dt{font-weight:800;font-size:1.35rem;line-height:1.2}.rent dd{margin-bottom:18px}
@@ -56,22 +77,22 @@ input[aria-invalid=true]{border-color:var(--err)}
 .err{color:var(--err);font-weight:600;min-height:1.55em}
 form .btn{width:100%;margin-top:6px;background:var(--blue);color:#fff}form .btn:hover{background:var(--deep)}
 #done{min-height:1.55em;margin-top:10px;font-weight:600}
-#visit{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:clamp(56px,7vw,96px) 0}#visit p+p{margin-top:14px}.proof{color:var(--mute);margin-top:12px}
-.phone{font-size:clamp(1.8rem,3.6vw,2.7rem);font-weight:800;line-height:1.1;white-space:nowrap}
+#visit{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;padding:clamp(72px,9vw,120px) 0}.proof{color:var(--mute);margin-top:12px}
+#visit>div+div{position:relative;justify-self:center;width:min(100%,440px);padding:78px clamp(20px,3vw,36px) 32px;background:var(--sun);clip-path:polygon(22% 0,78% 0,100% 64px,100% 100%,0 100%,0 64px);transform-origin:50% 26px}#visit>div+div::before{content:"";position:absolute;left:50%;top:22px;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:var(--paper);box-shadow:0 0 0 4px var(--ink)}.moves #visit>div+div{animation:tag 4.5s ease-in-out infinite alternate}@keyframes tag{from{rotate:-2.2deg}to{rotate:2.2deg}}#visit p+p{margin-top:12px}
+.phone{font-size:clamp(1.7rem,3vw,2.3rem);font-weight:800;line-height:1.1;white-space:nowrap}.moves .btn:hover{rotate:-2.5deg;scale:1.05}.moves .btn:active{scale:.94}
 footer{padding:20px 0 32px;font-size:16px;color:var(--mute);border-top:2px solid #d5dee5}
-@media(max-width:760px){.hero,.colour,.rent>div,#visit{grid-template-columns:1fr}.hero>div:first-child{padding:20px 0 8px}.hero img{aspect-ratio:1}.stack img{aspect-ratio:1;object-position:50% 20%}.pick{grid-template-columns:1fr 1fr}.pick button{font-size:1.05rem;gap:10px}}
+@media(max-width:760px){.hero,.rent>div,#visit{grid-template-columns:1fr}.hero>div:first-child{padding:20px 0 8px}.hero img{aspect-ratio:1}.sun{width:150vw;right:-46vw;bottom:-22%}.still .turn{grid-template-columns:1fr 1fr}}
 </style></head><body>
-<div class="top"><div class="wrap"><header><b>Gulmohar Lehenga House</b><a href="#visit">Visit us</a></header>
-<div class="hero"><div><h1>Your lehenga is here</h1><p>Lehengas and gowns to buy or rent in Indore, with jewellery to match.</p><a class="btn" href="#dates">Ask about your date</a></div>
+<div class="top"><canvas class="sun" width="1100" height="1100" aria-hidden="true"></canvas><div class="wrap"><header><b>Gulmohar Lehenga House</b><a href="#visit">Visit us</a></header>
+<div class="hero"><div><h1 data-rise>Your lehenga is here</h1><p>Lehengas and gowns to buy or rent in Indore, with jewellery to match.</p><a class="btn" href="#dates">Ask about your date</a></div>
 <img src="https://images.unsplash.com/photo-1574847872646-abff244bbd87?w=960&h=1200&fit=crop&q=72&auto=format" srcset="https://images.unsplash.com/photo-1574847872646-abff244bbd87?w=480&h=600&fit=crop&q=72&auto=format 480w, https://images.unsplash.com/photo-1574847872646-abff244bbd87?w=960&h=1200&fit=crop&q=72&auto=format 960w, https://images.unsplash.com/photo-1574847872646-abff244bbd87?w=1600&h=2000&fit=crop&q=72&auto=format 1600w" sizes="(max-width:760px) 100vw, 580px" width="960" height="1200" alt="Woman in a yellow lehenga skirt and pink dupatta against a blue wall" fetchpriority="high"></div></div></div>
 <main>
-<section class="wrap colour"><div class="stack">
-<figure class="on" id="c0"><img src="https://images.unsplash.com/photo-1668371679302-a8ec781e876e?w=960&h=1200&fit=crop&q=72&auto=format" srcset="https://images.unsplash.com/photo-1668371679302-a8ec781e876e?w=480&h=600&fit=crop&q=72&auto=format 480w, https://images.unsplash.com/photo-1668371679302-a8ec781e876e?w=960&h=1200&fit=crop&q=72&auto=format 960w, https://images.unsplash.com/photo-1668371679302-a8ec781e876e?w=1600&h=2000&fit=crop&q=72&auto=format 1600w" sizes="(max-width:760px) 100vw, 580px" width="960" height="1200" alt="Woman in a deep red lehenga outdoors" loading="lazy"></figure>
-<figure id="c1"><img src="https://images.unsplash.com/photo-1794893552686-6dcb717f20df?w=960&h=1200&fit=crop&q=72&auto=format" srcset="https://images.unsplash.com/photo-1794893552686-6dcb717f20df?w=480&h=600&fit=crop&q=72&auto=format 480w, https://images.unsplash.com/photo-1794893552686-6dcb717f20df?w=960&h=1200&fit=crop&q=72&auto=format 960w, https://images.unsplash.com/photo-1794893552686-6dcb717f20df?w=1600&h=2000&fit=crop&q=72&auto=format 1600w" sizes="(max-width:760px) 100vw, 580px" width="960" height="1200" alt="Pink embroidered lehenga with a matching veil" loading="lazy"></figure>
-<figure id="c2"><img src="https://images.unsplash.com/photo-1767955694884-d4bf352c23c2?w=960&h=1200&fit=crop&q=72&auto=format" srcset="https://images.unsplash.com/photo-1767955694884-d4bf352c23c2?w=480&h=600&fit=crop&q=72&auto=format 480w, https://images.unsplash.com/photo-1767955694884-d4bf352c23c2?w=960&h=1200&fit=crop&q=72&auto=format 960w, https://images.unsplash.com/photo-1767955694884-d4bf352c23c2?w=1600&h=2000&fit=crop&q=72&auto=format 1600w" sizes="(max-width:760px) 100vw, 580px" width="960" height="1200" alt="Orange and maroon lehenga with heavy embroidery" loading="lazy"></figure>
-<figure id="c3"><img src="https://images.unsplash.com/photo-1649930055986-ca57250a7fd4?w=960&h=1200&fit=crop&q=72&auto=format" srcset="https://images.unsplash.com/photo-1649930055986-ca57250a7fd4?w=480&h=600&fit=crop&q=72&auto=format 480w, https://images.unsplash.com/photo-1649930055986-ca57250a7fd4?w=960&h=1200&fit=crop&q=72&auto=format 960w, https://images.unsplash.com/photo-1649930055986-ca57250a7fd4?w=1600&h=2000&fit=crop&q=72&auto=format 1600w" sizes="(max-width:760px) 100vw, 580px" width="960" height="1200" alt="Lilac lehenga in a garden" loading="lazy"></figure></div>
-<div><h2>Start with the colour</h2><p>Pick the one you have in mind. We will show you what we have in it when you come in.</p>
-<div class="pick"><button aria-pressed="true" data-show="c0"><i style="background:#7d1420"></i>Deep red</button><button aria-pressed="false" data-show="c1"><i style="background:#c98481"></i>Rose pink</button><button aria-pressed="false" data-show="c2"><i style="background:#c9772b"></i>Orange</button><button aria-pressed="false" data-show="c3"><i style="background:#b3a3c4"></i>Lilac</button></div></div></section>
+<section class="colour"><div class="pin"><div class="wrap head"><h2>Start with the colour</h2><p><span class="spin">Spin the stand and stop at the one you have in mind. </span>We will show you what we have in it when you come in.</p></div><div class="ring"><div class="turn">
+<figure data-n="Deep red"><img src="https://images.unsplash.com/photo-1668371679302-a8ec781e876e?w=960&h=1200&fit=crop&q=72&auto=format" srcset="https://images.unsplash.com/photo-1668371679302-a8ec781e876e?w=480&h=600&fit=crop&q=72&auto=format 480w, https://images.unsplash.com/photo-1668371679302-a8ec781e876e?w=960&h=1200&fit=crop&q=72&auto=format 960w, https://images.unsplash.com/photo-1668371679302-a8ec781e876e?w=1600&h=2000&fit=crop&q=72&auto=format 1600w" sizes="300px" width="960" height="1200" alt="Woman in a deep red lehenga outdoors" loading="lazy"></figure>
+<figure data-n="Rose pink"><img src="https://images.unsplash.com/photo-1794893552686-6dcb717f20df?w=960&h=1200&fit=crop&q=72&auto=format" srcset="https://images.unsplash.com/photo-1794893552686-6dcb717f20df?w=480&h=600&fit=crop&q=72&auto=format 480w, https://images.unsplash.com/photo-1794893552686-6dcb717f20df?w=960&h=1200&fit=crop&q=72&auto=format 960w, https://images.unsplash.com/photo-1794893552686-6dcb717f20df?w=1600&h=2000&fit=crop&q=72&auto=format 1600w" sizes="300px" width="960" height="1200" alt="Pink embroidered lehenga with a matching veil" loading="lazy"></figure>
+<figure data-n="Orange"><img src="https://images.unsplash.com/photo-1767955694884-d4bf352c23c2?w=960&h=1200&fit=crop&q=72&auto=format" srcset="https://images.unsplash.com/photo-1767955694884-d4bf352c23c2?w=480&h=600&fit=crop&q=72&auto=format 480w, https://images.unsplash.com/photo-1767955694884-d4bf352c23c2?w=960&h=1200&fit=crop&q=72&auto=format 960w, https://images.unsplash.com/photo-1767955694884-d4bf352c23c2?w=1600&h=2000&fit=crop&q=72&auto=format 1600w" sizes="300px" width="960" height="1200" alt="Orange and maroon lehenga with heavy embroidery" loading="lazy"></figure>
+<figure data-n="Lilac"><img src="https://images.unsplash.com/photo-1649930055986-ca57250a7fd4?w=960&h=1200&fit=crop&q=72&auto=format" srcset="https://images.unsplash.com/photo-1649930055986-ca57250a7fd4?w=480&h=600&fit=crop&q=72&auto=format 480w, https://images.unsplash.com/photo-1649930055986-ca57250a7fd4?w=960&h=1200&fit=crop&q=72&auto=format 960w, https://images.unsplash.com/photo-1649930055986-ca57250a7fd4?w=1600&h=2000&fit=crop&q=72&auto=format 1600w" sizes="300px" width="960" height="1200" alt="Lilac lehenga in a garden" loading="lazy"></figure></div></div><p class="name" aria-hidden="true">Deep red</p></div></section>
+<div class="twirl" aria-hidden="true"><div class="pin"><canvas width="1600" height="1600"></canvas><div class="full"></div></div></div>
 <section class="rent" id="dates"><div class="wrap"><div><h2>Buy it or rent it</h2><dl><dt>Rent</dt><dd>Take a bridal lehenga or gown for your function and return it after.</dd><dt>Buy</dt><dd>Choose one to keep, and we fit it to you.</dd><dt>Jewellery</dt><dd>Rent a set to go with the outfit.</dd></dl></div>
 <form id="f" novalidate data-wa=""><h2>Is it free on your date?</h2>
 <label for="n">Your name</label><input id="n" autocomplete="name" aria-describedby="ne"><p class="err" id="ne" role="alert"></p>
@@ -80,10 +101,66 @@ footer{padding:20px 0 32px;font-size:16px;color:var(--mute);border-top:2px solid
 <button class="btn" style="margin-top:20px">Ask on WhatsApp</button><p id="done" role="status"></p></form></div></section>
 <section class="wrap" id="visit"><div><h2>Come and try them on</h2></div><div><p><a class="phone num" href="#visit">+91 98XXX XXXXX</a></p><p><a href="#visit">Sitlamata Bazaar Road<br>Indore, Madhya Pradesh</a></p><p class="num">Every day, 11 am to 9 pm</p></div></section>
 </main><footer class="wrap">Sample project by <a href="https://builtbyayush.vercel.app/">Ayush</a>. The business, address and phone number are made up, and the photos are stock photos.</footer>
-<script>document.querySelectorAll('[data-show]').forEach(b=>b.onclick=()=>{
-b.parentElement.querySelectorAll('[data-show]').forEach(o=>o.setAttribute('aria-pressed',o===b));
-const t=document.getElementById(b.dataset.show);[...t.parentElement.children].forEach(f=>f.classList.toggle('on',f===t))});
+<script>const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ease=t=>t*t*(3-2*t),seg=(p,a,b)=>ease(clamp((p-a)/(b-a))),mix=(a,b,t)=>a+(b-a)*t;
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const still=document.documentElement.classList.contains('still'),tracks=[];let raf=0,last=0;
+// fn gets 0 to 1: how far a pinned section has been scrolled, or how far an ordinary one has crossed the screen. Eased, so wheel steps feel smooth
+function scrub(sel,fn,pinned=true){if(!still)$$(sel).forEach(el=>tracks.push({el,fn,pinned,cur:-1}))}
+function frame(t){const dt=clamp((t-last)/1000,.001,.05),k=1-Math.exp(-dt*10),vh=innerHeight;last=t;raf=0;
+const at=tracks.map(s=>{const r=s.el.getBoundingClientRect(),view=s.pinned?s.el.firstElementChild.offsetHeight:vh;
+return{to:clamp(s.pinned?-r.top/Math.max(1,r.height-view):(vh-r.top)/(r.height+vh)),far:r.bottom<-vh||r.top>vh*2}});
+let busy=false;tracks.forEach((s,i)=>{const{to,far}=at[i];s.cur=far||s.cur<0?to:s.cur+(to-s.cur)*k;if(Math.abs(to-s.cur)<.0004)s.cur=to;else busy=true;
+if(s.cur!==s.done){s.fn(s.cur,s.el);s.done=s.cur}});if(busy)wake()}
+function wake(){if(!raf)raf=requestAnimationFrame(frame)}
+addEventListener('scroll',wake,{passive:true});addEventListener('resize',()=>{tracks.forEach(s=>s.done=NaN);wake()});addEventListener('load',wake);
+// a pinned section with n stops. move(t) runs from 0 to n-1 and rests at each stop; its [data-show] buttons jump to a stop
+function walk(sel,n,move){const el=$(sel),b=$$('[data-show]',el),span=n-.6;let now=-1;if(still)return;
+b.forEach((x,i)=>x.onclick=()=>{const r=el.getBoundingClientRect();scrollTo({top:scrollY+r.top+(r.height-el.firstElementChild.offsetHeight)*(i+.2)/span,behavior:'smooth'})});
+scrub(sel,p=>{const x=p*span-.2,i=clamp(Math.floor(x),0,n-2),t=clamp(i+seg(x-i,.18,.82),0,n-1),j=Math.round(t);
+if(j!==now){now=j;el.dataset.at=j;b.forEach((x,i)=>x.setAttribute('aria-pressed',i===j));$$('[data-step]',el).forEach(s=>s.classList.toggle('on',+s.dataset.step===j))}move(t,el)})}
+// draws only while the canvas is on screen
+function loop(cv,draw){if(still)return;let on=false,id=0,then=0;const go=t=>{id=on?requestAnimationFrame(go):0;draw(t/1000,clamp((t-then)/1000,.001,.034));then=t};
+new IntersectionObserver(e=>{on=e.at(-1).isIntersecting;if(on&&!id)id=requestAnimationFrame(go)}).observe(cv)}
+function shader(cv,vs,fs,src,ready){const g=cv.getContext('webgl',{premultipliedAlpha:true,antialias:true});if(!g)return cv.remove();
+const p=g.createProgram();for(const[t,s]of[[g.VERTEX_SHADER,vs],[g.FRAGMENT_SHADER,fs]]){const o=g.createShader(t);g.shaderSource(o,'precision highp float;'+s);g.compileShader(o);if(!g.getShaderParameter(o,g.COMPILE_STATUS))throw Error(g.getShaderInfoLog(o));g.attachShader(p,o)}
+g.linkProgram(p);g.useProgram(p);const u=n=>g.getUniformLocation(p,n),im=new Image();im.crossOrigin='anonymous';im.onload=()=>{g.bindTexture(g.TEXTURE_2D,g.createTexture());g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL,1);
+g.texImage2D(g.TEXTURE_2D,0,g.RGB,g.RGB,g.UNSIGNED_BYTE,im);for(const[a,b]of[[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE],[g.TEXTURE_MIN_FILTER,g.LINEAR]])g.texParameteri(g.TEXTURE_2D,a,b);
+ready(g,u,im,p)};im.src=src;
+return{fit(){const d=Math.min(devicePixelRatio,1.5),w=Math.round(cv.clientWidth*d),h=Math.round(cv.clientHeight*d);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;g.viewport(0,0,w,h)}return w/h}}}
+{const f=$('footer'),b=document.createElement('button');b.className='mo';b.textContent=still?'Play motion':'Pause motion';b.onclick=()=>{try{localStorage.motion=still?'on':'off'}catch{}location.reload()};f.append(b)}
+if(!still)$$('h1[data-rise]').forEach(h=>{let i=0;const cut=n=>[...n.childNodes].forEach(c=>{if(c.nodeType===3)c.replaceWith(...c.textContent.split(/(\s+)/).filter(Boolean).map(w=>{if(!w.trim())return w;const s=document.createElement('span'),e=document.createElement('i');s.className='w';e.style.setProperty('--i',i++);e.textContent=w;s.append(e);return s}));else cut(c)});cut(h)});
+// turns a picture into a thick slab that floats: stacked slices give real edges, and it leans with the cursor and the scroll
+const lean={x:0,y:0,tx:0,ty:0,all:[]};
+function pop(sel,{side,base=-9,thick=14,step=3.2}){if(still)return;$$(sel).forEach(el=>{const box=['pop','sway','lean'].map(c=>{const d=document.createElement('div');d.className=c;return d}),r=getComputedStyle(el).borderRadius;
+el.before(box[0]);box[0].append(box[1]);box[1].append(box[2]);for(let i=thick;i>0;i--){const s=document.createElement('div');s.className='slab'+(i===thick?' cast':'');s.style.cssText=`background:${side};border-radius:${r};transform:translateZ(${-i*step}px)`;box[2].append(s)}box[2].append(el);
+const o={in:box[2],base,p:.5};lean.all.push(o);tracks.push({el:box[0],pinned:false,cur:-1,fn:p=>{o.p=p;leanTo()}})})}
+let leanId=0;function leanTo(){if(!leanId)leanId=requestAnimationFrame(leanStep)}
+function leanStep(){leanId=0;lean.x+=(lean.tx-lean.x)*.09;lean.y+=(lean.ty-lean.y)*.09;for(const o of lean.all)if(o.p>0&&o.p<1)o.in.style.transform=`rotateX(${((.5-o.p)*-16-lean.y*7).toFixed(2)}deg) rotateY(${(o.base+lean.x*11).toFixed(2)}deg)`;if(Math.abs(lean.tx-lean.x)+Math.abs(lean.ty-lean.y)>.002)leanTo()}
+if(!still)addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&lean.all.length){lean.tx=e.clientX/innerWidth*2-1;lean.ty=e.clientY/innerHeight*2-1;leanTo()}},{passive:true});
+// a row of choices: colours as dots, everything else as words. The chosen name is written after the label
+function picker(host,label,items,fn){host.className+=' pk';host.setAttribute('role','group');host.setAttribute('aria-label',label);const s=document.createElement('span'),say=n=>s.textContent=label+(items[0].c?': '+n:'');host.append(s);
+items.forEach((it,i)=>{const b=document.createElement('button');b.type='button';b.className=it.c?'dot':'word';if(it.c){b.style.setProperty('--c',it.c);b.setAttribute('aria-label',it.n)}else b.textContent=it.n;b.setAttribute('aria-pressed',!i);b.onclick=()=>{$$('button',host).forEach(o=>o.setAttribute('aria-pressed',o===b));say(it.n);fn(it)};host.append(b)});say(items[0].n)}
 
+// a lehenga seen from above: pleats, a printed border and a wavy hem, drawn once and then only turned
+function skirt(cv){const c=cv.getContext('2d'),R=cv.width/2,N=52,S=N*16,wave=(a,r)=>r*(1-.014*(1+Math.cos(a*N)));c.translate(R,R);
+const disc=(r0,r1,col)=>{for(let i=0;i<S;i++){const a=i/S*6.28319,b=(i+1.6)/S*6.28319,l=.5+.5*Math.sin(a*N);c.fillStyle=col(l);c.beginPath();c.moveTo(Math.cos(a)*r0,Math.sin(a)*r0);for(const[x,r]of[[a,r1],[b,r1]])c.lineTo(Math.cos(x)*wave(x,r),Math.sin(x)*wave(x,r));c.lineTo(Math.cos(b)*r0,Math.sin(b)*r0);c.fill()}};
+const tone=(h,s,a,b)=>l=>`hsl(${h} ${s}% ${mix(a,b,l)}%)`,sun=tone(43,96,43,60),blue=tone(208,79,19,33),r=x=>R*.985*x;disc(0,r(1),sun);disc(r(.86),r(.985),blue);disc(r(.62),r(.67),blue);disc(0,r(.12),blue);
+const ring=(rad,n,size,col)=>{c.fillStyle=col;for(let i=0;i<n;i++){c.save();c.rotate(i/n*6.28319);c.translate(rad,0);for(let k=0;k<6;k++){c.rotate(1.0472);c.beginPath();c.ellipse(size*.62,0,size*.5,size*.24,0,0,7);c.fill()}c.restore()}};
+ring(r(.922),52,R*.042,'#fbbf24');ring(r(.645),52,R*.017,'#fff');ring(r(.76),26,R*.032,'#0f4c81');ring(r(.45),26,R*.03,'#0f4c81');ring(r(.28),13,R*.03,'#0f4c81')}
+let liked='';
+if(!still){$$('canvas').forEach(skirt);
+// eight cards on a turning stand. Drag to spin it; it always settles with one card facing you
+{const el=$('.colour'),ring=$('.ring'),turn=$('.turn'),pin=$('.colour .pin'),nm=$('.colour .name'),first=$$('figure',turn),bg=['#7d1420','#c98481','#d98a3d','#b3a3c4'];first.forEach(f=>{const c=f.cloneNode(true);c.setAttribute('aria-hidden','true');turn.append(c)});const F=$$('figure',turn);
+const floor=document.createElement('canvas');floor.width=floor.height=900;floor.getContext('2d').drawImage($('.sun'),0,0,900,900);floor.style.transform='rotateX(90deg)';turn.prepend(floor);
+let off=0,cur=0,vel=0,down=null,from=0,sc=0,face=-1,hand=false,moved=0;scrub('.colour',p=>sc=-p*180);
+ring.onpointerdown=e=>{down=e.clientX;from=e.clientX;moved=0;hand=true;ring.setPointerCapture(e.pointerId)};ring.onpointermove=e=>{if(down===null)return;const d=(e.clientX-down)/ring.clientWidth*(innerWidth<760?230:300);down=e.clientX;off+=d;vel=mix(vel,d*60,.4);moved+=Math.abs(d)};
+ring.onpointerup=ring.onpointercancel=e=>{if(down===null)return;down=null;if(moved<2&&e.type==='pointerup'){const x=(e.clientX-innerWidth/2)/turn.offsetWidth;if(Math.abs(x)>.6)off-=45*Math.sign(x)}};
+loop(ring,(t,dt)=>{if(down===null){off+=vel*dt;vel*=Math.exp(-dt*2.2)}const raw=sc+off,free=down!==null||Math.abs(vel)>50,to=free?raw:Math.round(raw/45)*45;cur+=(to-cur)*(1-Math.exp(-dt*(free?16:5)));
+const R=turn.offsetWidth*1.42,sp=clamp((to-cur)*.35+vel*.02,-12,12);turn.style.transform=`translateZ(${-R}px) rotateX(-9deg) rotateY(${cur}deg)`;
+F.forEach((f,i)=>{const a=(i*45+cur)*Math.PI/180;f.style.transform=`rotateY(${i*45}deg) translateZ(${R}px) rotateX(${Math.abs(sp)*1.1}deg)`;f.style.setProperty('--s',(clamp(.5-.5*Math.cos(a))*.72).toFixed(3))});
+const q=((Math.round(-cur/45)%4)+4)%4;if(q!==face){face=q;nm.textContent=first[q].dataset.n;pin.style.background=bg[q];el.classList.toggle('lit',q>0)}if(hand&&!free)liked=first[q].dataset.n.toLowerCase()})}
+const sun=$('.sun');let y=0,a=0;scrub('.top',p=>y=p*150,false);let v=5,px=null;const top0=$('.top');top0.onpointermove=e=>{if(px!==null)v=clamp(v+(e.clientX-px)*.9,-520,520);px=e.clientX};top0.onpointerleave=top0.onpointerup=()=>px=null;loop(sun,(t,dt)=>{v+=(5-v)*(1-Math.exp(-dt*.9));a+=dt*v;sun.style.transform=`rotate(${a+y}deg)`});
+scrub('.twirl',p=>{p=clamp(p/.6);const k=p*p;$('.twirl canvas').style.transform=`rotate(${p*430}deg) scale(${mix(.16,1.25,k)})`;$('.twirl .full').style.opacity=seg(p,.8,.97)})}
 const el=id=>document.getElementById(id),val=id=>el(id).value.trim();
 const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
 function ask(rules,text){const f=el('f');f.onsubmit=e=>{e.preventDefault();let bad;
@@ -93,4 +170,4 @@ if(f.dataset.wa){window.open('https://wa.me/'+f.dataset.wa+'?text='+encodeURICom
 else el('done').textContent='This is a sample site, so nothing was sent.'}}
 
 ask([['n','ne',v=>v?'':'Please write your name.'],['d','de',v=>!v?'Please choose the date of your function.':v<today()?'That date has passed. Please choose a later one.':'']],
-()=>`Hello, I am ${val('n')}. My function is on ${val('d')}. I want to: ${val('w').toLowerCase()}. Is something available?`)</script></body></html>
+()=>`Hello, I am ${val('n')}. My function is on ${val('d')}. I want to: ${val('w').toLowerCase()}. ${liked?`I like the ${liked} colour. `:''}Is something available?`)</script></body></html>

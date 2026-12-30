@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script>{let m;try{m=localStorage.motion}catch{}document.documentElement.className=m==='off'?'still':'moves'}</script>
 <title>Saanjhbari, wedding venue in Bhopal</title><meta name="description" content="A wedding and banquet venue in Bhopal for every function, from mehendi to reception.">
 <meta property="og:type" content="website"><meta property="og:title" content="Saanjhbari, wedding venue in Bhopal"><meta property="og:description" content="A wedding and banquet venue in Bhopal for every function, from mehendi to reception.">
 <meta property="og:url" content="https://builtbyayush.vercel.app/demos/saanjhbari/"><meta property="og:image" content="https://builtbyayush.vercel.app/demos/saanjhbari/preview.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
@@ -19,23 +20,39 @@ button{cursor:pointer}
 .stack{display:grid}.stack>*{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .4s ease,visibility 0s .4s}
 .stack>.on{opacity:1;visibility:visible;transition:opacity .4s ease}
 .wrap{width:min(100% - 40px,1180px);margin-inline:auto}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+.still *,.still *::before,.still *::after{transition:none!important;animation:none!important}.still{scroll-behavior:auto}
+.moves .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.mo{display:block;min-height:44px;padding:0;background:none;border:0;text-decoration:underline;text-underline-offset:.2em}
+canvas{display:block}.still canvas{display:none}
+.moves h1 .w{display:inline-block;overflow:clip;overflow-clip-margin:.18em;vertical-align:top}.moves h1 .w i{display:inline-block;font-style:normal;animation:rise .95s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i)*70ms + var(--wait,0ms))}
+@keyframes rise{from{transform:translateY(115%) rotate(5deg)}}
 .sample{padding:8px 20px;text-align:center;font-size:14px;font-weight:500;line-height:1.4;background:#17181b;color:#fff}
 
-:root{--bg:#fbeceb;--ink:#35102e;--mute:#6b4360;--line:#dfc0c6;--pink:#a11d55;--err:#b3261e}
+.pop{perspective:2600px;min-width:0}.sway,.lean{position:relative;transform-style:preserve-3d}.sway{animation:sway 9s ease-in-out infinite alternate}.lean{will-change:transform}
+.slab{position:absolute;inset:0}.cast{box-shadow:0 10px 18px -4px rgb(var(--sh)/.35),0 34px 50px -10px rgb(var(--sh)/.42),0 80px 110px -24px rgb(var(--sh)/.5)}
+@keyframes sway{from{transform:rotateY(-3.5deg) translateY(5px)}to{transform:rotateY(3.5deg) translateY(-5px)}}
+.pk{display:flex;flex-wrap:wrap;align-items:center;gap:0 2px}.pk>span{width:100%;font-weight:600}.pk button{background:none;border:0;padding:0;min-height:44px;color:inherit;transition:scale .35s cubic-bezier(.3,1.6,.5,1)}.pk button:active{scale:.88}
+.pk .dot{width:44px;display:grid;place-items:center}.pk .dot::before{content:"";width:28px;height:28px;border-radius:50%;background:var(--c);box-shadow:inset 0 -5px 8px rgb(0 0 0/.28),inset 0 4px 6px rgb(255 255 255/.35),0 4px 8px rgb(var(--sh)/.35);transition:scale .4s cubic-bezier(.3,1.6,.5,1),outline-color .2s;outline:2px solid transparent;outline-offset:3px}
+.pk .dot:hover::before{scale:1.16}.pk .dot[aria-pressed=true]::before{scale:1.08;outline-color:currentColor}.pk .word{padding-right:18px;font-weight:600;opacity:.75}.pk .word:hover,.pk .word[aria-pressed=true]{opacity:1}.pk .word[aria-pressed=true]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.35em}
+.moves .btn{transition:background .25s,color .25s,scale .3s cubic-bezier(.3,1.6,.5,1),rotate .4s cubic-bezier(.3,1.6,.5,1),background-size .45s cubic-bezier(.16,1,.3,1),background-position .7s cubic-bezier(.16,1,.3,1),outline-offset .3s,box-shadow .4s}.moves .btn:active{scale:.95}
+
+:root{--sh:40 8 32;--bg:#fbeceb;--ink:#35102e;--mute:#6b4360;--line:#dfc0c6;--pink:#a11d55;--err:#b3261e}
 body{background:var(--bg);color:var(--ink);font:500 18px/1.6 Hind,sans-serif}
 ::selection{background:var(--pink);color:#fff}
 :focus-visible{outline:3px solid var(--pink);outline-offset:3px}
 h1,h2{font-family:Kalnia,serif;font-weight:500;line-height:1.06;letter-spacing:-.02em}
 h1{font-size:clamp(3rem,13vw,9.5rem);line-height:.95;white-space:nowrap}h2{font-size:clamp(2rem,4.4vw,3.6rem)}
 .pic img{height:min(66svh,680px);object-fit:cover;object-position:50% 55%}
+.pic{position:relative;overflow:clip}.moves .pic img{height:min(72svh,740px);will-change:transform}
+.pic canvas{position:absolute;inset:0;width:100%;height:100%}
 .name{display:grid;grid-template-columns:8fr 4fr;gap:24px;align-items:end;padding:clamp(24px,3.5vw,48px) 0 clamp(56px,7vw,96px)}
 .name p{margin-bottom:18px;max-width:34ch}
 .btn{background:var(--pink);color:#fff;border-radius:6px;transition:background .2s}.btn:hover{background:var(--ink)}
-.day{display:grid;grid-template-columns:4fr 8fr;gap:24px;align-items:center}
-.pick button{display:block;width:100%;text-align:left;background:none;border:0;font:500 clamp(1.7rem,3.2vw,2.7rem)/1.15 Kalnia,serif;padding:10px 0;color:var(--mute);min-height:52px}
-.pick button[aria-pressed=true],.pick button:hover{color:var(--pink)}.pick button[aria-pressed=true]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.18em}
-.stack img{aspect-ratio:3/2;object-fit:cover;border-radius:6px}.stack figcaption{padding-top:12px;color:var(--mute)}
+.still .day{display:grid;grid-template-columns:1fr 1fr;gap:32px 24px;width:min(100% - 40px,1180px);margin-inline:auto}.still .day .pin{display:contents}.day img{aspect-ratio:3/2;object-fit:cover}.day h2{margin:14px 0 4px}
+.moves .day{height:560vh}.moves .day .pin{background:var(--ink)}.moves .day figure,.moves .day .win{position:absolute;inset:0}.moves .day .win{will-change:clip-path}.moves .day .win img{height:100%;aspect-ratio:auto;will-change:transform;transform-origin:50% 54%}
+.moves .day .win::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgb(40 8 32/.94),rgb(40 8 32/.78) 20%,rgb(40 8 32/.34) 42%,transparent 62%)}
+.moves .day figcaption{position:absolute;z-index:5;left:20px;right:20px;bottom:clamp(28px,6svh,64px);text-align:center;color:#fff;opacity:0;visibility:hidden;scale:.86;transition:opacity .3s,scale .7s cubic-bezier(.16,1,.3,1),visibility 0s .3s}.moves .day figcaption.on{opacity:1;visibility:visible;scale:1;transition:opacity .45s,scale .7s cubic-bezier(.16,1,.3,1)}.moves .day h2{font-size:clamp(3rem,10vw,8rem);line-height:1.15;margin:0 0 6px}
+.gate{position:absolute;z-index:3;left:0;top:0;transform-origin:0 0;pointer-events:none;visibility:hidden;will-change:transform}
 .has{padding:clamp(72px,9vw,128px) 0;display:grid;grid-template-columns:4fr 8fr;gap:24px}
 .has dl{display:grid;grid-template-columns:1fr 1fr;gap:28px 24px}.has dt{font-weight:600;font-size:1.3rem;line-height:1.3}.has dd{color:var(--mute);max-width:34ch}
 .ask{background:var(--ink);color:var(--bg)}.ask :focus-visible{outline-color:#fff}
@@ -46,22 +63,21 @@ input,select{width:100%;min-height:52px;font-size:18px;border:0;border-radius:6p
 select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%2335102e' stroke-width='2.5'%3E%3Cpath d='M1 1l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:44px}
 .err{color:#ff9d94;font-weight:600;min-height:1.6em}
 input[aria-invalid=true]{outline:3px solid #ff9d94}
-.ask .btn:hover{background:var(--bg);color:var(--ink)}#done{margin-top:12px;min-height:1.6em}
-#visit{display:grid;grid-template-columns:4fr 8fr;gap:24px;padding:clamp(56px,7vw,104px) 0}#visit p+p{margin-top:14px}.proof{color:var(--mute);margin-top:12px}
-.phone{font:500 clamp(1.7rem,3.8vw,3rem)/1.1 Hind,sans-serif;white-space:nowrap}
+#done{margin-top:12px;min-height:1.6em}
+#visit{width:min(100% - 40px,620px);margin:clamp(64px,8vw,112px) auto;padding:clamp(150px,24vw,210px) clamp(20px,5vw,56px) 56px;text-align:center;background:#fff8f6;border-radius:50vw 50vw 8px 8px;box-shadow:inset 0 0 0 10px #fff8f6,inset 0 0 0 12px #c98a9f,0 30px 60px -18px rgb(var(--sh)/.4)}#visit h2{font-size:clamp(1.9rem,4vw,2.9rem)}#visit>div+div{margin-top:22px}#visit p+p{margin-top:12px}.proof{color:var(--mute);margin-top:12px}
+.phone{font:500 clamp(1.6rem,4vw,2.5rem)/1.1 Hind,sans-serif;white-space:nowrap}
+.btn{background:radial-gradient(circle at 50% 120%,var(--ink) 50%,transparent 51%) 50% 100%/0 0 no-repeat var(--pink)}.btn:hover{background-color:var(--pink);background-size:260% 260%}
 footer{padding:20px 0 32px;font-size:16px;color:var(--mute);border-top:1px solid var(--line)}
-@media(max-width:800px){.name,.day,.has,.ask>div,#visit{grid-template-columns:1fr}.pic img{height:52svh}.day .stack{order:-1}.pick{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}.pick button{font-size:1.6rem}}
+@media(max-width:800px){.name,.has,.ask>div{grid-template-columns:1fr}.pic img,.moves .pic img{height:56svh}}
 @media(max-width:520px){.has dl,form{grid-template-columns:1fr}}
 </style></head><body>
-<div class="pic"><img src="https://images.unsplash.com/photo-1708606811579-23b18fc48007?w=960&h=540&fit=crop&q=72&auto=format" srcset="https://images.unsplash.com/photo-1708606811579-23b18fc48007?w=480&h=270&fit=crop&q=72&auto=format 480w, https://images.unsplash.com/photo-1708606811579-23b18fc48007?w=960&h=540&fit=crop&q=72&auto=format 960w, https://images.unsplash.com/photo-1708606811579-23b18fc48007?w=1600&h=900&fit=crop&q=72&auto=format 1600w" sizes="100vw" width="1600" height="900" alt="Hall set for a wedding with red drapes, a flower mandap and a chandelier" fetchpriority="high"></div>
-<main><section class="wrap name"><h1>Saanjhbari</h1><div><p>A wedding and banquet venue in Bhopal, for every function from mehendi to reception.</p><a class="btn" href="#dates">Check your date</a></div></section>
-<section class="wrap day" aria-label="Functions">
-<div class="pick"><button aria-pressed="true" data-show="d0">Mehendi</button><button aria-pressed="false" data-show="d1">Sangeet</button><button aria-pressed="false" data-show="d2">Pheras</button><button aria-pressed="false" data-show="d3">Reception</button></div>
-<div class="stack">
-<figure class="on" id="d0"><img src="https://images.unsplash.com/photo-1745573674471-e057af420757?w=960&h=640&fit=crop&q=72&auto=format" srcset="https://images.unsplash.com/photo-1745573674471-e057af420757?w=480&h=320&fit=crop&q=72&auto=format 480w, https://images.unsplash.com/photo-1745573674471-e057af420757?w=960&h=640&fit=crop&q=72&auto=format 960w, https://images.unsplash.com/photo-1745573674471-e057af420757?w=1600&h=1067&fit=crop&q=72&auto=format 1600w" sizes="(max-width:800px) 100vw, 780px" width="1200" height="800" alt="Stage with white drapes, red curtains and flowers" loading="lazy"><figcaption>Low seating, flowers and music for the afternoon.</figcaption></figure>
-<figure id="d1"><img src="https://images.unsplash.com/photo-1601482441062-b9f13131f33a?w=960&h=640&fit=crop&q=72&auto=format" srcset="https://images.unsplash.com/photo-1601482441062-b9f13131f33a?w=480&h=320&fit=crop&q=72&auto=format 480w, https://images.unsplash.com/photo-1601482441062-b9f13131f33a?w=960&h=640&fit=crop&q=72&auto=format 960w, https://images.unsplash.com/photo-1601482441062-b9f13131f33a?w=1600&h=1067&fit=crop&q=72&auto=format 1600w" sizes="(max-width:800px) 100vw, 780px" width="1200" height="800" alt="Stage lit in pink and violet with a flower border" loading="lazy"><figcaption>A stage, lights and room to dance.</figcaption></figure>
-<figure id="d2"><img src="https://images.unsplash.com/photo-1587271407850-8d438ca9fdf2?w=960&h=640&fit=crop&q=72&auto=format" srcset="https://images.unsplash.com/photo-1587271407850-8d438ca9fdf2?w=480&h=320&fit=crop&q=72&auto=format 480w, https://images.unsplash.com/photo-1587271407850-8d438ca9fdf2?w=960&h=640&fit=crop&q=72&auto=format 960w, https://images.unsplash.com/photo-1587271407850-8d438ca9fdf2?w=1600&h=1067&fit=crop&q=72&auto=format 1600w" sizes="(max-width:800px) 100vw, 780px" width="1200" height="800" alt="Couple under a flower canopy in a chandelier-lit hall" loading="lazy"><figcaption>The mandap at the centre, with family close by.</figcaption></figure>
-<figure id="d3"><img src="https://images.unsplash.com/photo-1605553426886-c0a99033fda0?w=960&h=640&fit=crop&q=72&auto=format" srcset="https://images.unsplash.com/photo-1605553426886-c0a99033fda0?w=480&h=320&fit=crop&q=72&auto=format 480w, https://images.unsplash.com/photo-1605553426886-c0a99033fda0?w=960&h=640&fit=crop&q=72&auto=format 960w, https://images.unsplash.com/photo-1605553426886-c0a99033fda0?w=1600&h=1067&fit=crop&q=72&auto=format 1600w" sizes="(max-width:800px) 100vw, 780px" width="1200" height="800" alt="White and gold sofa under hanging flowers" loading="lazy"><figcaption>A couple's stage, dinner and time for photographs.</figcaption></figure></div></section>
+<div class="pic"><img src="https://images.unsplash.com/photo-1708606811579-23b18fc48007?w=960&h=540&fit=crop&q=72&auto=format" srcset="https://images.unsplash.com/photo-1708606811579-23b18fc48007?w=480&h=270&fit=crop&q=72&auto=format 480w, https://images.unsplash.com/photo-1708606811579-23b18fc48007?w=960&h=540&fit=crop&q=72&auto=format 960w, https://images.unsplash.com/photo-1708606811579-23b18fc48007?w=1600&h=900&fit=crop&q=72&auto=format 1600w" sizes="100vw" width="1600" height="900" alt="Hall set for a wedding with red drapes, a flower mandap and a chandelier" fetchpriority="high"><canvas aria-hidden="true"></canvas></div>
+<main><section class="wrap name"><h1 data-rise>Saanjhbari</h1><div><p>A wedding and banquet venue in Bhopal, for every function from mehendi to reception.</p><a class="btn" href="#dates">Check your date</a></div></section>
+<section class="day" aria-label="Functions"><div class="pin">
+<figure><div class="win"><img src="https://images.unsplash.com/photo-1745573674471-e057af420757?w=960&h=600&fit=crop&q=72&auto=format" srcset="https://images.unsplash.com/photo-1745573674471-e057af420757?w=480&h=300&fit=crop&q=72&auto=format 480w, https://images.unsplash.com/photo-1745573674471-e057af420757?w=960&h=600&fit=crop&q=72&auto=format 960w, https://images.unsplash.com/photo-1745573674471-e057af420757?w=1600&h=1000&fit=crop&q=72&auto=format 1600w" sizes="max(100vw,160vh)" width="1600" height="1000" alt="Stage with white drapes, red curtains and flowers" loading="lazy"></div><figcaption data-step="0" class="on"><h2>Mehendi</h2><p>Low seating, flowers and music for the afternoon.</p></figcaption></figure>
+<figure><div class="win"><img src="https://images.unsplash.com/photo-1601482441062-b9f13131f33a?w=960&h=600&fit=crop&q=72&auto=format" srcset="https://images.unsplash.com/photo-1601482441062-b9f13131f33a?w=480&h=300&fit=crop&q=72&auto=format 480w, https://images.unsplash.com/photo-1601482441062-b9f13131f33a?w=960&h=600&fit=crop&q=72&auto=format 960w, https://images.unsplash.com/photo-1601482441062-b9f13131f33a?w=1600&h=1000&fit=crop&q=72&auto=format 1600w" sizes="max(100vw,160vh)" width="1600" height="1000" alt="Stage lit in pink and violet with a flower border" loading="lazy"></div><figcaption data-step="1"><h2>Sangeet</h2><p>A stage, lights and room to dance.</p></figcaption></figure>
+<figure><div class="win"><img src="https://images.unsplash.com/photo-1587271407850-8d438ca9fdf2?w=960&h=600&fit=crop&q=72&auto=format" srcset="https://images.unsplash.com/photo-1587271407850-8d438ca9fdf2?w=480&h=300&fit=crop&q=72&auto=format 480w, https://images.unsplash.com/photo-1587271407850-8d438ca9fdf2?w=960&h=600&fit=crop&q=72&auto=format 960w, https://images.unsplash.com/photo-1587271407850-8d438ca9fdf2?w=1600&h=1000&fit=crop&q=72&auto=format 1600w" sizes="max(100vw,160vh)" width="1600" height="1000" alt="Couple under a flower canopy in a chandelier-lit hall" loading="lazy"></div><figcaption data-step="2"><h2>Pheras</h2><p>The mandap at the centre, with family close by.</p></figcaption></figure>
+<figure><div class="win"><img src="https://images.unsplash.com/photo-1605553426886-c0a99033fda0?w=960&h=600&fit=crop&q=72&auto=format" srcset="https://images.unsplash.com/photo-1605553426886-c0a99033fda0?w=480&h=300&fit=crop&q=72&auto=format 480w, https://images.unsplash.com/photo-1605553426886-c0a99033fda0?w=960&h=600&fit=crop&q=72&auto=format 960w, https://images.unsplash.com/photo-1605553426886-c0a99033fda0?w=1600&h=1000&fit=crop&q=72&auto=format 1600w" sizes="max(100vw,160vh)" width="1600" height="1000" alt="White and gold sofa under hanging flowers" loading="lazy"></div><figcaption data-step="3"><h2>Reception</h2><p>A couple's stage, dinner and time for photographs.</p></figcaption></figure></div></section>
 <section class="wrap has"><h2>All in one place</h2><dl><div><dt>The hall</dt><dd>Set up for your function and your guest list.</dd></div><div><dt>Food</dt><dd>A menu planned with your family.</dd></div><div><dt>Decoration</dt><dd>Stage, flowers and lighting to suit each function.</dd></div><div><dt>Rooms</dt><dd>Rooms for family and guests who are staying.</dd></div></dl></section>
 <section class="ask" id="dates"><div class="wrap"><h2>Is your date free?</h2>
 <form id="f" novalidate data-wa="">
@@ -72,10 +88,70 @@ footer{padding:20px 0 32px;font-size:16px;color:var(--mute);border-top:1px solid
 <div class="full"><button class="btn">Ask on WhatsApp</button><p id="done" role="status"></p></div></form></div></section>
 <section class="wrap" id="visit"><div><h2>Come and see it</h2></div><div><p><a class="phone num" href="#visit">+91 98XXX XXXXX</a></p><p><a href="#visit">Kolar Road<br>Bhopal, Madhya Pradesh</a></p><p class="num">Visits every day, 10 am to 8 pm</p></div></section>
 </main><footer class="wrap">Sample project by <a href="https://builtbyayush.vercel.app/">Ayush</a>. The business, address and phone number are made up, and the photos are stock photos.</footer>
-<script>document.querySelectorAll('[data-show]').forEach(b=>b.onclick=()=>{
-b.parentElement.querySelectorAll('[data-show]').forEach(o=>o.setAttribute('aria-pressed',o===b));
-const t=document.getElementById(b.dataset.show);[...t.parentElement.children].forEach(f=>f.classList.toggle('on',f===t))});
+<script>const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ease=t=>t*t*(3-2*t),seg=(p,a,b)=>ease(clamp((p-a)/(b-a))),mix=(a,b,t)=>a+(b-a)*t;
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const still=document.documentElement.classList.contains('still'),tracks=[];let raf=0,last=0;
+// fn gets 0 to 1: how far a pinned section has been scrolled, or how far an ordinary one has crossed the screen. Eased, so wheel steps feel smooth
+function scrub(sel,fn,pinned=true){if(!still)$$(sel).forEach(el=>tracks.push({el,fn,pinned,cur:-1}))}
+function frame(t){const dt=clamp((t-last)/1000,.001,.05),k=1-Math.exp(-dt*10),vh=innerHeight;last=t;raf=0;
+const at=tracks.map(s=>{const r=s.el.getBoundingClientRect(),view=s.pinned?s.el.firstElementChild.offsetHeight:vh;
+return{to:clamp(s.pinned?-r.top/Math.max(1,r.height-view):(vh-r.top)/(r.height+vh)),far:r.bottom<-vh||r.top>vh*2}});
+let busy=false;tracks.forEach((s,i)=>{const{to,far}=at[i];s.cur=far||s.cur<0?to:s.cur+(to-s.cur)*k;if(Math.abs(to-s.cur)<.0004)s.cur=to;else busy=true;
+if(s.cur!==s.done){s.fn(s.cur,s.el);s.done=s.cur}});if(busy)wake()}
+function wake(){if(!raf)raf=requestAnimationFrame(frame)}
+addEventListener('scroll',wake,{passive:true});addEventListener('resize',()=>{tracks.forEach(s=>s.done=NaN);wake()});addEventListener('load',wake);
+// a pinned section with n stops. move(t) runs from 0 to n-1 and rests at each stop; its [data-show] buttons jump to a stop
+function walk(sel,n,move){const el=$(sel),b=$$('[data-show]',el),span=n-.6;let now=-1;if(still)return;
+b.forEach((x,i)=>x.onclick=()=>{const r=el.getBoundingClientRect();scrollTo({top:scrollY+r.top+(r.height-el.firstElementChild.offsetHeight)*(i+.2)/span,behavior:'smooth'})});
+scrub(sel,p=>{const x=p*span-.2,i=clamp(Math.floor(x),0,n-2),t=clamp(i+seg(x-i,.18,.82),0,n-1),j=Math.round(t);
+if(j!==now){now=j;el.dataset.at=j;b.forEach((x,i)=>x.setAttribute('aria-pressed',i===j));$$('[data-step]',el).forEach(s=>s.classList.toggle('on',+s.dataset.step===j))}move(t,el)})}
+// draws only while the canvas is on screen
+function loop(cv,draw){if(still)return;let on=false,id=0,then=0;const go=t=>{id=on?requestAnimationFrame(go):0;draw(t/1000,clamp((t-then)/1000,.001,.034));then=t};
+new IntersectionObserver(e=>{on=e.at(-1).isIntersecting;if(on&&!id)id=requestAnimationFrame(go)}).observe(cv)}
+function shader(cv,vs,fs,src,ready){const g=cv.getContext('webgl',{premultipliedAlpha:true,antialias:true});if(!g)return cv.remove();
+const p=g.createProgram();for(const[t,s]of[[g.VERTEX_SHADER,vs],[g.FRAGMENT_SHADER,fs]]){const o=g.createShader(t);g.shaderSource(o,'precision highp float;'+s);g.compileShader(o);if(!g.getShaderParameter(o,g.COMPILE_STATUS))throw Error(g.getShaderInfoLog(o));g.attachShader(p,o)}
+g.linkProgram(p);g.useProgram(p);const u=n=>g.getUniformLocation(p,n),im=new Image();im.crossOrigin='anonymous';im.onload=()=>{g.bindTexture(g.TEXTURE_2D,g.createTexture());g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL,1);
+g.texImage2D(g.TEXTURE_2D,0,g.RGB,g.RGB,g.UNSIGNED_BYTE,im);for(const[a,b]of[[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE],[g.TEXTURE_MIN_FILTER,g.LINEAR]])g.texParameteri(g.TEXTURE_2D,a,b);
+ready(g,u,im,p)};im.src=src;
+return{fit(){const d=Math.min(devicePixelRatio,1.5),w=Math.round(cv.clientWidth*d),h=Math.round(cv.clientHeight*d);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;g.viewport(0,0,w,h)}return w/h}}}
+{const f=$('footer'),b=document.createElement('button');b.className='mo';b.textContent=still?'Play motion':'Pause motion';b.onclick=()=>{try{localStorage.motion=still?'on':'off'}catch{}location.reload()};f.append(b)}
+if(!still)$$('h1[data-rise]').forEach(h=>{let i=0;const cut=n=>[...n.childNodes].forEach(c=>{if(c.nodeType===3)c.replaceWith(...c.textContent.split(/(\s+)/).filter(Boolean).map(w=>{if(!w.trim())return w;const s=document.createElement('span'),e=document.createElement('i');s.className='w';e.style.setProperty('--i',i++);e.textContent=w;s.append(e);return s}));else cut(c)});cut(h)});
+// turns a picture into a thick slab that floats: stacked slices give real edges, and it leans with the cursor and the scroll
+const lean={x:0,y:0,tx:0,ty:0,all:[]};
+function pop(sel,{side,base=-9,thick=14,step=3.2}){if(still)return;$$(sel).forEach(el=>{const box=['pop','sway','lean'].map(c=>{const d=document.createElement('div');d.className=c;return d}),r=getComputedStyle(el).borderRadius;
+el.before(box[0]);box[0].append(box[1]);box[1].append(box[2]);for(let i=thick;i>0;i--){const s=document.createElement('div');s.className='slab'+(i===thick?' cast':'');s.style.cssText=`background:${side};border-radius:${r};transform:translateZ(${-i*step}px)`;box[2].append(s)}box[2].append(el);
+const o={in:box[2],base,p:.5};lean.all.push(o);tracks.push({el:box[0],pinned:false,cur:-1,fn:p=>{o.p=p;leanTo()}})})}
+let leanId=0;function leanTo(){if(!leanId)leanId=requestAnimationFrame(leanStep)}
+function leanStep(){leanId=0;lean.x+=(lean.tx-lean.x)*.09;lean.y+=(lean.ty-lean.y)*.09;for(const o of lean.all)if(o.p>0&&o.p<1)o.in.style.transform=`rotateX(${((.5-o.p)*-16-lean.y*7).toFixed(2)}deg) rotateY(${(o.base+lean.x*11).toFixed(2)}deg)`;if(Math.abs(lean.tx-lean.x)+Math.abs(lean.ty-lean.y)>.002)leanTo()}
+if(!still)addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&lean.all.length){lean.tx=e.clientX/innerWidth*2-1;lean.ty=e.clientY/innerHeight*2-1;leanTo()}},{passive:true});
+// a row of choices: colours as dots, everything else as words. The chosen name is written after the label
+function picker(host,label,items,fn){host.className+=' pk';host.setAttribute('role','group');host.setAttribute('aria-label',label);const s=document.createElement('span'),say=n=>s.textContent=label+(items[0].c?': '+n:'');host.append(s);
+items.forEach((it,i)=>{const b=document.createElement('button');b.type='button';b.className=it.c?'dot':'word';if(it.c){b.style.setProperty('--c',it.c);b.setAttribute('aria-label',it.n)}else b.textContent=it.n;b.setAttribute('aria-pressed',!i);b.onclick=()=>{$$('button',host).forEach(o=>o.setAttribute('aria-pressed',o===b));say(it.n);fn(it)};host.append(b)});say(items[0].n)}
 
+scrub('.pic',p=>$('.pic img').style.transform=`scale(${1+.16*clamp((p-.5)*2)}) translateY(${7*clamp((p-.5)*2)}%)`,false);
+// marigold strings hung across the hall. Each flower is a weight on a thread, so they swing, follow the scroll and move aside for the cursor
+if(!still){const cv=$('.pic canvas'),c=cv.getContext('2d');let S=[],W=0,H=0,D=1,sz=0,mx=-999,my=-999,vx=0,ly=scrollY;
+const bloom=(h,s,l)=>{const o=document.createElement('canvas');o.width=o.height=96;const g=o.getContext('2d');g.translate(48,48);for(let r=5;r>=0;r--){const n=8+r*4,R=10+r*6.6;for(let i=0;i<n;i++){g.save();g.rotate(i/n*6.283+r*.7);g.translate(R*.62,0);g.fillStyle=`hsl(${h+(5-r)*-1.5} ${s}% ${l-14+r*-1+((i*7+r*5)%5)*3+(5-r)*2.2}%)`;g.beginPath();g.ellipse(R*.18,0,R*.42+2,4.4+R*.13,0,0,7);g.fill();g.restore()}}return o};
+const shade=document.createElement('canvas');shade.width=shade.height=64;{const g=shade.getContext('2d'),q=g.createRadialGradient(32,32,4,32,32,32);q.addColorStop(0,'rgb(40 4 16/.5)');q.addColorStop(1,'rgb(40 4 16/0)');g.fillStyle=q;g.fillRect(0,0,64,64)}
+const set=(a,w)=>({k:a.map(x=>bloom(...x)),w:bloom(...w)}),G={Marigold:set([[30,96,52],[44,97,55],[24,92,47]],[48,30,92]),Rose:set([[350,74,44],[342,72,62],[356,80,36]],[340,50,90]),Jasmine:set([[58,28,93],[72,24,89],[48,34,95]],[36,96,54])};let P=[];
+// four functions, one walk: a flower gate opens in the middle of each room and you pass through it into the next
+{const win=$$('.day .win'),pin=$('.day .pin'),AW=520,AH=760,PAD=70,gates=[G.Rose,G.Marigold,G.Jasmine].map((k,n)=>{const o=document.createElement('canvas');o.className='gate';o.width=AW+PAD*2;o.height=AH+PAD*2;const g=o.getContext('2d'),R=AW/2,pt=[];for(let y=AH;y>R;y-=30)pt.push([0,y]);for(let a=0;a<=22;a++){const q=Math.PI*(1+a/22);pt.push([R+Math.cos(q)*R,R+Math.sin(q)*R])}for(let y=R+30;y<=AH;y+=30)pt.push([AW,y]);
+const all=[];for(const[d,s,m]of[[26,44,1],[-16,40,0],[6,52,2],[16,36,3],[-6,38,4]])pt.forEach((q,i)=>all.push([q,i,d,s*(.86+.3*Math.abs(Math.sin(i*2.7+m))),m,Math.sin(i*91.7+m*37.3)]));all.sort((a,b)=>a[5]-b[5]);
+g.fillStyle='#3f6b3a';for(const[[x,y],i,d]of all){const cx=x-R,cy=Math.min(0,y-R),l=Math.hypot(cx,cy)||1;for(const e of[-1,1]){g.save();g.translate(PAD+x+cx/l*(d+e*17),PAD+y+cy/l*(d+e*17));g.rotate(i*1.9+e);g.beginPath();g.ellipse(0,0,24,8,0,0,7);g.fill();g.restore()}}
+all.forEach(([[x,y],i,d,s,m,j0])=>{const cx=x-R,cy=Math.min(0,y-R),l=Math.hypot(cx,cy)||1,j=j0*7,X=PAD+x+cx/l*(d+j),Y=PAD+y+cy/l*(d+j)+j0*12;g.drawImage(shade,X-s*.62,Y-s*.5,s*1.24,s*1.24);g.save();g.translate(X,Y);g.rotate(i*1.3);g.drawImage((i+m*3)%7===2?k.w:k.k[(i+m)%3],-s/2,-s/2,s,s);g.restore()});pin.append(o);return o});
+walk('.day',4,t=>{const W=pin.clientWidth,H=pin.clientHeight,w0=Math.min(W*.42,H*.36),h0=w0*AH/AW,top=Math.max(2.3*W/w0,2.9*H/h0),cy=H*.54;win.forEach((x,i)=>{const im=$('img',x),on=clamp(t-i);if(!i){im.style.transform=`scale(${1+on*on*1.1})`;return}
+const k=clamp(t-i+1),s=Math.pow(top,k)*ease(clamp(k*5)),w=w0*s,h=h0*s,o=gates[i-1],z=s*w0/AW;x.style.visibility=k>0?'visible':'hidden';x.style.clipPath=k>=1?'none':`inset(${cy-h/2}px ${(W-w)/2}px ${H-cy-h/2}px round ${w/2}px ${w/2}px 0 0)`;im.style.transform=`scale(${Math.min(1,Math.max(w/W,h/H)*1.32)*(1+on*on*1.1)})`;
+o.style.visibility=k>0&&k<1?'visible':'hidden';o.style.transform=`translate(${W/2-(AW/2+PAD)*z}px,${cy-(AH/2+PAD)*z}px) scale(${z})`})})}
+const toss=(x,y,n)=>{for(let i=0;i<n;i++){const a=Math.random()*6.28,v=60+Math.random()*260;P.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-190,r:a,s:sz*(.35+Math.random()*.4),w:Math.random()*6})}if(P.length>400)P.splice(0,P.length-400)};
+$('.pic').addEventListener('click',e=>{const r=cv.getBoundingClientRect();toss(e.clientX-r.left,e.clientY-r.top,34)});
+function hang(){W=cv.clientWidth;H=cv.clientHeight;D=Math.min(devicePixelRatio,2);cv.width=W*D;cv.height=H*D;sz=clamp(W/46,17,28);const gap=sz*1.75,n=Math.ceil(W/gap)+1;S=[];
+for(let i=0;i<n;i++){const x=(i-.5*(n-1))*gap+W/2,u=Math.abs(x/W*2-1),len=H*(.1+.66*Math.pow(u,1.9))+(i%2)*sz*1.1,m=Math.max(3,Math.round(len/(sz*.8)));S.push({k:i%3,p:Array.from({length:m},(_,j)=>({x:x+Math.sin(i*1.7)*j*3.5,y:j*sz*.8*.6,ox:x,oy:j*sz*.8*.6-1})),x,d:sz*.8})}}
+hang();addEventListener('resize',()=>{if(cv.clientWidth!==W)hang()});
+addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left;vx=x-mx>300?0:x-mx;mx=x;my=e.clientY-r.top},{passive:true});
+let acc=0;loop(cv,(t,dt)=>{const sy=scrollY,sv=clamp(sy-ly,-40,40);ly=sy;acc=Math.min(acc+dt,.05);while(acc>=1/60){acc-=1/60;for(const s of S){s.p.forEach((q,j)=>{if(!j){q.x=s.x;q.y=-sz*.3;return}const wind=Math.sin(t*.9+s.x*.006)*.018+Math.sin(t*2.1+s.x*.02)*.008;let nx=q.x+(q.x-q.ox)*.985+wind,ny=q.y+(q.y-q.oy)*.985+.42-sv*.012*j/s.p.length;const dx=nx-mx,dy=ny-my,R=sz*3.4,dd=dx*dx+dy*dy;if(dd<R*R){const f=(1-Math.sqrt(dd)/R);if(Math.abs(vx)>5&&Math.random()<.012)toss(nx,ny,2);nx+=Math.sign(dx||1)*f*2.6+clamp(vx,-14,14)*f*.12}q.ox=q.x;q.oy=q.y;q.x=nx;q.y=ny});
+for(let r=0;r<5;r++)for(let j=1;j<s.p.length;j++){const a=s.p[j-1],b=s.p[j],dx=b.x-a.x,dy=b.y-a.y,l=Math.hypot(dx,dy)||1,e=(l-s.d)/l;if(j===1){b.x-=dx*e;b.y-=dy*e}else{a.x+=dx*e*.5;a.y+=dy*e*.5;b.x-=dx*e*.5;b.y-=dy*e*.5}}}vx*=.9}
+c.setTransform(D,0,0,D,0,0);c.clearRect(0,0,W,H);for(const s of S)s.p.forEach(q=>c.drawImage(shade,q.x-sz*.25,q.y-sz*.05,sz*1.5,sz*1.5));for(const s of S){const last=s.p.length-1;s.p.forEach((q,j)=>{const w=j===last?sz*1.45:j%7===5?sz*.92:sz*1.18;const f=G.Marigold;c.drawImage(j%7===5?f.w:f.k[(s.k+(j>last-2?2:0))%3],q.x-w/2,q.y-w/2,w,w)})}
+const f0=G.Marigold.k[1];P=P.filter(q=>q.y<H+40);for(const q of P){q.vy+=(150-q.vy)*dt*1.5;q.vx+=(Math.sin(t*3+q.w)*70-q.vx)*dt*1.6;q.x+=q.vx*dt;q.y+=q.vy*dt;q.r+=dt*3;c.save();c.translate(q.x,q.y);c.rotate(q.r);c.scale(1,.35+.65*Math.abs(Math.sin(t*4+q.w)));c.drawImage(f0,30,8,36,26,-q.s*.7,-q.s*.5,q.s*1.4,q.s);c.restore()}})}
 const el=id=>document.getElementById(id),val=id=>el(id).value.trim();
 const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
 function ask(rules,text){const f=el('f');f.onsubmit=e=>{e.preventDefault();let bad;

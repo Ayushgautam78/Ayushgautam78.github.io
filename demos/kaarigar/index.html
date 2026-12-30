@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script>{let m;try{m=localStorage.motion}catch{}document.documentElement.className=m==='off'?'still':'moves'}</script>
 <title>Kaarigar Auto Studio, car detailing in Pune</title><meta name="description" content="Paint protection film, ceramic coating and detailing in Pune, plus pre-owned luxury cars.">
 <meta property="og:type" content="website"><meta property="og:title" content="Kaarigar Auto Studio, car detailing in Pune"><meta property="og:description" content="Paint protection film, ceramic coating and detailing in Pune, plus pre-owned luxury cars.">
 <meta property="og:url" content="https://builtbyayush.vercel.app/demos/kaarigar/"><meta property="og:image" content="https://builtbyayush.vercel.app/demos/kaarigar/preview.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
@@ -19,10 +20,23 @@ button{cursor:pointer}
 .stack{display:grid}.stack>*{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .4s ease,visibility 0s .4s}
 .stack>.on{opacity:1;visibility:visible;transition:opacity .4s ease}
 .wrap{width:min(100% - 40px,1180px);margin-inline:auto}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+.still *,.still *::before,.still *::after{transition:none!important;animation:none!important}.still{scroll-behavior:auto}
+.moves .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.mo{display:block;min-height:44px;padding:0;background:none;border:0;text-decoration:underline;text-underline-offset:.2em}
+canvas{display:block}.still canvas{display:none}
+.moves h1 .w{display:inline-block;overflow:clip;overflow-clip-margin:.18em;vertical-align:top}.moves h1 .w i{display:inline-block;font-style:normal;animation:rise .95s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i)*70ms + var(--wait,0ms))}
+@keyframes rise{from{transform:translateY(115%) rotate(5deg)}}
 .sample{padding:8px 20px;text-align:center;font-size:14px;font-weight:500;line-height:1.4;background:#17181b;color:#fff}
 
-:root{--bg:#000;--panel:#121316;--text:#f1f2f4;--mute:#a9adb5;--line:#33363c;--red:#ff4b42}
+.pop{perspective:2600px;min-width:0}.sway,.lean{position:relative;transform-style:preserve-3d}.sway{animation:sway 9s ease-in-out infinite alternate}.lean{will-change:transform}
+.slab{position:absolute;inset:0}.cast{box-shadow:0 10px 18px -4px rgb(var(--sh)/.35),0 34px 50px -10px rgb(var(--sh)/.42),0 80px 110px -24px rgb(var(--sh)/.5)}
+@keyframes sway{from{transform:rotateY(-3.5deg) translateY(5px)}to{transform:rotateY(3.5deg) translateY(-5px)}}
+.pk{display:flex;flex-wrap:wrap;align-items:center;gap:0 2px}.pk>span{width:100%;font-weight:600}.pk button{background:none;border:0;padding:0;min-height:44px;color:inherit;transition:scale .35s cubic-bezier(.3,1.6,.5,1)}.pk button:active{scale:.88}
+.pk .dot{width:44px;display:grid;place-items:center}.pk .dot::before{content:"";width:28px;height:28px;border-radius:50%;background:var(--c);box-shadow:inset 0 -5px 8px rgb(0 0 0/.28),inset 0 4px 6px rgb(255 255 255/.35),0 4px 8px rgb(var(--sh)/.35);transition:scale .4s cubic-bezier(.3,1.6,.5,1),outline-color .2s;outline:2px solid transparent;outline-offset:3px}
+.pk .dot:hover::before{scale:1.16}.pk .dot[aria-pressed=true]::before{scale:1.08;outline-color:currentColor}.pk .word{padding-right:18px;font-weight:600;opacity:.75}.pk .word:hover,.pk .word[aria-pressed=true]{opacity:1}.pk .word[aria-pressed=true]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.35em}
+.moves .btn{transition:background .25s,color .25s,scale .3s cubic-bezier(.3,1.6,.5,1),rotate .4s cubic-bezier(.3,1.6,.5,1),background-size .45s cubic-bezier(.16,1,.3,1),background-position .7s cubic-bezier(.16,1,.3,1),outline-offset .3s,box-shadow .4s}.moves .btn:active{scale:.95}
+
+:root{--sh:0 0 0;--bg:#000;--panel:#121316;--text:#f1f2f4;--mute:#a9adb5;--line:#33363c;--red:#ff4b42}
 body{background:var(--bg);color:var(--text);font:500 17px/1.6 Saira,sans-serif}
 ::selection{background:var(--red);color:#000}
 :focus-visible{outline:3px solid var(--red);outline-offset:3px}
@@ -30,41 +44,101 @@ h1,h2{font-weight:700;font-stretch:125%;line-height:1.05;letter-spacing:-.02em}
 h1{font-size:clamp(2.1rem,5.4vw,4.6rem);max-width:14ch}h2{font-size:clamp(1.7rem,3.6vw,3rem);max-width:17ch}
 header{display:flex;justify-content:space-between;align-items:center;min-height:76px;gap:16px;position:relative;z-index:2}
 header b{font-size:1.2rem;font-stretch:115%;font-weight:700;line-height:1.2}header a{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap}
-.hero{position:relative;margin-top:-76px;overflow:hidden}
-.car img{width:100%;height:min(100svh,860px);object-fit:cover;object-position:50% 60%;filter:brightness(calc(.25 + var(--l,.55)*1.75))}
-.car::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgb(0 0 0/.88),rgb(0 0 0/.74) 25%,rgb(0 0 0/.4) 45%,rgb(0 0 0/.12) 60%,transparent 70%)}
+.moves .hero{position:sticky;top:0;margin-top:-76px;height:100vh;height:100svh}.still .hero{position:relative;margin-top:-76px}.hero{overflow:hidden}
+.car{height:100%;touch-action:pan-y;background:#000}.still .car{height:min(100svh,860px)}
+.car canvas,.still .car canvas{display:block;width:100%;height:100%;opacity:0;transition:opacity .5s}.car.on canvas{opacity:1}.car img{height:100%;object-fit:cover}
+.car :focus-visible{outline-offset:-6px}.over{pointer-events:none}.sample~main .over{padding-bottom:76px}.over a,.shop{pointer-events:auto}.shop{flex:0 0 auto;width:282px}
+.rest{position:relative;z-index:1;background:var(--bg)}
 .over{position:absolute;z-index:1;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(104px,13vh,150px) 0 32px}
 .over .row{display:flex;gap:24px;justify-content:space-between;align-items:end;flex-wrap:wrap}
 .over p{max-width:36ch;margin-top:16px;color:#d5d7db}
 .btn{background:var(--red);color:#000;border-radius:3px;font-weight:700;transition:background .2s}.btn:hover{background:#ff7a73}
-.light{flex:0 1 320px}.light label{display:block;font-weight:600}
-input[type=range]{appearance:none;width:100%;height:44px;background:none;cursor:pointer}
-input[type=range]::-webkit-slider-runnable-track{height:4px;background:linear-gradient(90deg,#5a5e66,#fff)}
-input[type=range]::-moz-range-track{height:4px;background:linear-gradient(90deg,#5a5e66,#fff)}
-input[type=range]::-webkit-slider-thumb{appearance:none;width:28px;height:28px;margin-top:-12px;border-radius:50%;background:#fff;border:0}
-input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:#fff;border:0}
 .work{display:grid;grid-template-columns:7fr 5fr;gap:24px;align-items:center;padding:clamp(40px,5vw,72px) 0}
-.work.r{grid-template-columns:5fr 7fr}.work.r img{order:1}
-.work img{aspect-ratio:3/2;object-fit:cover;border-radius:3px}
-.work p{color:var(--mute);margin-top:14px;max-width:42ch}
-.works{padding:clamp(48px,6vw,88px) 0}
+.work img{aspect-ratio:3/2;object-fit:cover;border-radius:3px}.work p{color:var(--mute);margin-top:14px;max-width:42ch}
+.still .works{width:min(100% - 40px,1180px);margin-inline:auto;padding:clamp(48px,6vw,88px) 0}.still .edge{display:none}
+.moves .works{height:430vh}.moves .work{position:absolute;inset:0;display:block;padding:0}.moves .work .ph{position:absolute;inset:0;overflow:hidden;will-change:clip-path}.moves .work:not(:first-child) .ph{clip-path:polygon(0 0,0 0,0 100%,0 100%)}
+.moves .work img{height:100%;aspect-ratio:auto;border-radius:0;will-change:transform}
+.moves .work .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgb(0 0 0/.94),rgb(0 0 0/.8) 22%,rgb(0 0 0/.42) 42%,rgb(0 0 0/.08) 64%,transparent)}
+.moves .work .tx{position:absolute;z-index:2;left:max(20px,calc((100% - 1180px)/2));right:20px;bottom:clamp(36px,8svh,84px);opacity:0;translate:0 26px;transition:opacity .35s,translate .6s cubic-bezier(.16,1,.3,1)}.moves .work .tx.on{opacity:1;translate:0 0}
+.moves .work h2{font-size:clamp(2.1rem,6vw,5rem);max-width:none}.moves .work p{color:#d5d7db;font-size:1.15rem}
+.edge{position:absolute;z-index:1;top:0;bottom:0;left:0;width:22vw;opacity:0;pointer-events:none;background:linear-gradient(90deg,transparent,rgb(255 255 255/.07) 35%,rgb(255 255 255/.3) 88%,rgb(255 255 255/.95) 99%,transparent)}
 .sale{background:var(--panel)}.sale .wrap{display:grid;grid-template-columns:5fr 7fr;gap:24px;align-items:center;padding:clamp(48px,6vw,88px) 0}
-.sale p{color:var(--mute);margin:14px 0 24px;max-width:40ch}.sale img{aspect-ratio:16/9;object-fit:cover;border-radius:3px}
+.sale p{color:var(--mute);margin:14px 0 24px;max-width:40ch}.sale{overflow:clip}.sale .ph{position:relative}.sale img{aspect-ratio:16/9;object-fit:cover;border-radius:3px}.moves .sale .ph{overflow:hidden;border-radius:3px;box-shadow:0 0 0 1px #2b2e35,0 30px 60px -20px #000}.moves .sale .ph::after{content:"";position:absolute;inset:-1px;background:linear-gradient(transparent calc(100% - 14px),#0b0c0e 0),repeating-linear-gradient(#5b6069 0 2px,#3a3e45 3px 20px,#24272c 25px 27px);box-shadow:0 14px 26px rgb(0 0 0/.8);transform:translateY(calc(var(--up,0)*-101%))}
 #visit{display:grid;grid-template-columns:7fr 5fr;gap:24px;padding:clamp(64px,8vw,112px) 0}#visit p+p{margin-top:16px}.proof{color:var(--mute);margin-top:14px}
-.phone{font-size:clamp(1.55rem,3vw,2.3rem);font-weight:700;line-height:1.2;white-space:nowrap}
+.phone{display:inline-flex;align-items:center;gap:14px;background:#f2f2ee;color:#0a0a0a;border:3px solid #0a0a0a;border-radius:9px;box-shadow:0 0 0 3px #f2f2ee,0 18px 30px -8px rgb(0 0 0);padding:9px 20px 9px 9px;font-size:clamp(1.35rem,3vw,2.2rem);font-weight:700;font-stretch:112%;line-height:1.2;white-space:nowrap;text-decoration:none}.phone::before{content:"IND";align-self:stretch;display:grid;align-items:end;padding:22px 7px 5px;border-radius:4px;background:#1746a2;color:#fff;font-size:14px;line-height:1}
+.btn{background:linear-gradient(105deg,transparent 40%,rgb(255 255 255/.75) 50%,transparent 60%) 130% 0/260% 100% no-repeat var(--red)}.btn:hover{background-color:var(--red);background-position:-60% 0}
 footer{padding:20px 0 32px;font-size:15px;color:var(--mute);border-top:1px solid var(--line)}
-@media(max-width:800px){.work,.work.r,.sale .wrap,#visit{grid-template-columns:1fr}.work.r img{order:0}.light{flex-basis:100%}.car::after{background:linear-gradient(rgb(0 0 0/.86),rgb(0 0 0/.7) 28%,rgb(0 0 0/.2) 45%,transparent 60%)}}
+@media(max-width:800px){.over .row{gap:14px}.work,.sale .wrap,#visit{grid-template-columns:1fr}}
 </style></head><body>
 <header class="wrap"><b>Kaarigar Auto Studio</b><a href="#visit">Visit us</a></header>
 <main>
-<section class="hero"><div class="car"><img src="https://images.unsplash.com/photo-1722385640799-4ee84eb90038?w=960&h=600&fit=crop&q=72&auto=format" srcset="https://images.unsplash.com/photo-1722385640799-4ee84eb90038?w=480&h=300&fit=crop&q=72&auto=format 480w, https://images.unsplash.com/photo-1722385640799-4ee84eb90038?w=960&h=600&fit=crop&q=72&auto=format 960w, https://images.unsplash.com/photo-1722385640799-4ee84eb90038?w=1600&h=1000&fit=crop&q=72&auto=format 1600w" sizes="100vw" width="1600" height="1000" alt="Black luxury car in a dark studio" fetchpriority="high"></div>
-<div class="over wrap"><div><h1>Paint that looks wet when it is dry</h1><p>Paint protection film, ceramic coating and detailing in Pune.</p></div>
-<div class="row"><a class="btn" href="#visit">Call the studio</a><div class="light"><label for="l">Turn the lights on</label><input id="l" type="range" min="0" max="100" value="55"></div></div></div></section>
-<div class="wrap works">
-<section class="work"><img src="https://images.unsplash.com/photo-1632823469850-2f77dd9c7f93?w=960&h=640&fit=crop&q=72&auto=format" srcset="https://images.unsplash.com/photo-1632823469850-2f77dd9c7f93?w=480&h=320&fit=crop&q=72&auto=format 480w, https://images.unsplash.com/photo-1632823469850-2f77dd9c7f93?w=960&h=640&fit=crop&q=72&auto=format 960w, https://images.unsplash.com/photo-1632823469850-2f77dd9c7f93?w=1600&h=1067&fit=crop&q=72&auto=format 1600w" sizes="(max-width:800px) 100vw, 680px" width="1200" height="800" alt="Hands fitting clear film around a car headlight" loading="lazy"><div><h2>Paint protection film</h2><p>A clear film over the paint. Stone chips and scratches hit the film, not your car.</p></div></section>
-<section class="work r"><img src="https://images.unsplash.com/photo-1780558852670-3f49298ecc1f?w=960&h=640&fit=crop&q=72&auto=format" srcset="https://images.unsplash.com/photo-1780558852670-3f49298ecc1f?w=480&h=320&fit=crop&q=72&auto=format 480w, https://images.unsplash.com/photo-1780558852670-3f49298ecc1f?w=960&h=640&fit=crop&q=72&auto=format 960w, https://images.unsplash.com/photo-1780558852670-3f49298ecc1f?w=1600&h=1067&fit=crop&q=72&auto=format 1600w" sizes="(max-width:800px) 100vw, 680px" width="1200" height="800" alt="Machine polishing a dark blue bonnet" loading="lazy"><div><h2>Ceramic coating</h2><p>The paint is polished first, then sealed. Water and dust come off with less effort.</p></div></section>
-<section class="work"><img src="https://images.unsplash.com/photo-1633014041037-f5446fb4ce99?w=960&h=640&fit=crop&q=72&auto=format" srcset="https://images.unsplash.com/photo-1633014041037-f5446fb4ce99?w=480&h=320&fit=crop&q=72&auto=format 480w, https://images.unsplash.com/photo-1633014041037-f5446fb4ce99?w=960&h=640&fit=crop&q=72&auto=format 960w, https://images.unsplash.com/photo-1633014041037-f5446fb4ce99?w=1600&h=1067&fit=crop&q=72&auto=format 1600w" sizes="(max-width:800px) 100vw, 680px" width="1200" height="800" alt="Grey car covered in foam in a wash bay" loading="lazy"><div><h2>Wash and detailing</h2><p>Foam wash, wheels, glass and a full clean of the cabin.</p></div></section></div>
-<section class="sale"><div class="wrap"><div><h2>Pre-owned luxury cars</h2><p>We also sell luxury cars. Call to ask what is in the showroom this week.</p><a class="btn" href="#visit">Ask what is in stock</a></div><img src="https://images.unsplash.com/photo-1671155370435-89ff3c1c6b64?w=960&h=540&fit=crop&q=72&auto=format" srcset="https://images.unsplash.com/photo-1671155370435-89ff3c1c6b64?w=480&h=270&fit=crop&q=72&auto=format 480w, https://images.unsplash.com/photo-1671155370435-89ff3c1c6b64?w=960&h=540&fit=crop&q=72&auto=format 960w, https://images.unsplash.com/photo-1671155370435-89ff3c1c6b64?w=1600&h=900&fit=crop&q=72&auto=format 1600w" sizes="(max-width:800px) 100vw, 680px" width="1600" height="900" alt="Rear of a dark blue luxury car with red tail lights" loading="lazy"></div></section>
+<section class="hero"><div class="car"></div>
+<div class="over wrap"><div><h1 data-rise>Paint that looks wet when it is dry</h1><p>Paint protection film, ceramic coating and detailing in Pune.</p></div>
+<div class="row"><a class="btn" href="#visit">Call the studio</a><div class="shop"><div class="hue"></div><div class="fin"></div></div></div></div></section>
+<div class="rest"><div class="works"><div class="pin">
+<section class="work"><div class="ph"><img src="https://images.unsplash.com/photo-1632823469850-2f77dd9c7f93?w=960&h=640&fit=crop&q=72&auto=format" srcset="https://images.unsplash.com/photo-1632823469850-2f77dd9c7f93?w=480&h=320&fit=crop&q=72&auto=format 480w, https://images.unsplash.com/photo-1632823469850-2f77dd9c7f93?w=960&h=640&fit=crop&q=72&auto=format 960w, https://images.unsplash.com/photo-1632823469850-2f77dd9c7f93?w=1600&h=1067&fit=crop&q=72&auto=format 1600w" sizes="100vw" width="1600" height="1067" alt="Hands fitting clear film around a car headlight" loading="lazy"></div><div class="tx" data-step="0"><h2>Paint protection film</h2><p>A clear film over the paint. Stone chips and scratches hit the film, not your car.</p></div></section>
+<section class="work"><div class="ph"><img src="https://images.unsplash.com/photo-1780558852670-3f49298ecc1f?w=960&h=640&fit=crop&q=72&auto=format" srcset="https://images.unsplash.com/photo-1780558852670-3f49298ecc1f?w=480&h=320&fit=crop&q=72&auto=format 480w, https://images.unsplash.com/photo-1780558852670-3f49298ecc1f?w=960&h=640&fit=crop&q=72&auto=format 960w, https://images.unsplash.com/photo-1780558852670-3f49298ecc1f?w=1600&h=1067&fit=crop&q=72&auto=format 1600w" sizes="100vw" width="1600" height="1067" alt="Machine polishing a dark blue bonnet" loading="lazy"></div><div class="tx" data-step="1"><h2>Ceramic coating</h2><p>The paint is polished first, then sealed. Water and dust come off with less effort.</p></div></section>
+<section class="work"><div class="ph"><img src="https://images.unsplash.com/photo-1633014041037-f5446fb4ce99?w=960&h=640&fit=crop&q=72&auto=format" srcset="https://images.unsplash.com/photo-1633014041037-f5446fb4ce99?w=480&h=320&fit=crop&q=72&auto=format 480w, https://images.unsplash.com/photo-1633014041037-f5446fb4ce99?w=960&h=640&fit=crop&q=72&auto=format 960w, https://images.unsplash.com/photo-1633014041037-f5446fb4ce99?w=1600&h=1067&fit=crop&q=72&auto=format 1600w" sizes="100vw" width="1600" height="1067" alt="Grey car covered in foam in a wash bay" loading="lazy"></div><div class="tx" data-step="2"><h2>Wash and detailing</h2><p>Foam wash, wheels, glass and a full clean of the cabin.</p></div></section>
+<div class="edge" aria-hidden="true"></div></div></div>
+<section class="sale"><div class="wrap"><div><h2>Pre-owned luxury cars</h2><p>We also sell luxury cars. Call to ask what is in the showroom this week.</p><a class="btn" href="#visit">Ask what is in stock</a></div><div class="ph"><img src="https://images.unsplash.com/photo-1671155370435-89ff3c1c6b64?w=960&h=540&fit=crop&q=72&auto=format" srcset="https://images.unsplash.com/photo-1671155370435-89ff3c1c6b64?w=480&h=270&fit=crop&q=72&auto=format 480w, https://images.unsplash.com/photo-1671155370435-89ff3c1c6b64?w=960&h=540&fit=crop&q=72&auto=format 960w, https://images.unsplash.com/photo-1671155370435-89ff3c1c6b64?w=1600&h=900&fit=crop&q=72&auto=format 1600w" sizes="(max-width:800px) 100vw, 680px" width="1600" height="900" alt="Rear of a dark blue luxury car with red tail lights" loading="lazy"></div></div></section>
 <section class="wrap" id="visit"><div><h2>Bring the car in. We will look at the paint with you.</h2></div><div><p><a class="phone num" href="#visit">+91 98XXX XXXXX</a></p><p><a href="#visit">Baner Road<br>Baner, Pune, Maharashtra</a></p><p class="num">Every day, 10 am to 7 pm</p></div></section>
-</main><footer class="wrap">Sample project by <a href="https://builtbyayush.vercel.app/">Ayush</a>. The business, address and phone number are made up, and the photos are stock photos.</footer>
-<script>const c=document.querySelector('.car'),l=document.getElementById('l');l.oninput=()=>c.style.setProperty('--l',l.value/100)</script></body></html>
+<footer class="wrap">Sample project by <a href="https://builtbyayush.vercel.app/">Ayush</a>. The business, address and phone number are made up, and the photos are stock photos.</footer></div></main>
+<script>const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ease=t=>t*t*(3-2*t),seg=(p,a,b)=>ease(clamp((p-a)/(b-a))),mix=(a,b,t)=>a+(b-a)*t;
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const still=document.documentElement.classList.contains('still'),tracks=[];let raf=0,last=0;
+// fn gets 0 to 1: how far a pinned section has been scrolled, or how far an ordinary one has crossed the screen. Eased, so wheel steps feel smooth
+function scrub(sel,fn,pinned=true){if(!still)$$(sel).forEach(el=>tracks.push({el,fn,pinned,cur:-1}))}
+function frame(t){const dt=clamp((t-last)/1000,.001,.05),k=1-Math.exp(-dt*10),vh=innerHeight;last=t;raf=0;
+const at=tracks.map(s=>{const r=s.el.getBoundingClientRect(),view=s.pinned?s.el.firstElementChild.offsetHeight:vh;
+return{to:clamp(s.pinned?-r.top/Math.max(1,r.height-view):(vh-r.top)/(r.height+vh)),far:r.bottom<-vh||r.top>vh*2}});
+let busy=false;tracks.forEach((s,i)=>{const{to,far}=at[i];s.cur=far||s.cur<0?to:s.cur+(to-s.cur)*k;if(Math.abs(to-s.cur)<.0004)s.cur=to;else busy=true;
+if(s.cur!==s.done){s.fn(s.cur,s.el);s.done=s.cur}});if(busy)wake()}
+function wake(){if(!raf)raf=requestAnimationFrame(frame)}
+addEventListener('scroll',wake,{passive:true});addEventListener('resize',()=>{tracks.forEach(s=>s.done=NaN);wake()});addEventListener('load',wake);
+// a pinned section with n stops. move(t) runs from 0 to n-1 and rests at each stop; its [data-show] buttons jump to a stop
+function walk(sel,n,move){const el=$(sel),b=$$('[data-show]',el),span=n-.6;let now=-1;if(still)return;
+b.forEach((x,i)=>x.onclick=()=>{const r=el.getBoundingClientRect();scrollTo({top:scrollY+r.top+(r.height-el.firstElementChild.offsetHeight)*(i+.2)/span,behavior:'smooth'})});
+scrub(sel,p=>{const x=p*span-.2,i=clamp(Math.floor(x),0,n-2),t=clamp(i+seg(x-i,.18,.82),0,n-1),j=Math.round(t);
+if(j!==now){now=j;el.dataset.at=j;b.forEach((x,i)=>x.setAttribute('aria-pressed',i===j));$$('[data-step]',el).forEach(s=>s.classList.toggle('on',+s.dataset.step===j))}move(t,el)})}
+// draws only while the canvas is on screen
+function loop(cv,draw){if(still)return;let on=false,id=0,then=0;const go=t=>{id=on?requestAnimationFrame(go):0;draw(t/1000,clamp((t-then)/1000,.001,.034));then=t};
+new IntersectionObserver(e=>{on=e.at(-1).isIntersecting;if(on&&!id)id=requestAnimationFrame(go)}).observe(cv)}
+function shader(cv,vs,fs,src,ready){const g=cv.getContext('webgl',{premultipliedAlpha:true,antialias:true});if(!g)return cv.remove();
+const p=g.createProgram();for(const[t,s]of[[g.VERTEX_SHADER,vs],[g.FRAGMENT_SHADER,fs]]){const o=g.createShader(t);g.shaderSource(o,'precision highp float;'+s);g.compileShader(o);if(!g.getShaderParameter(o,g.COMPILE_STATUS))throw Error(g.getShaderInfoLog(o));g.attachShader(p,o)}
+g.linkProgram(p);g.useProgram(p);const u=n=>g.getUniformLocation(p,n),im=new Image();im.crossOrigin='anonymous';im.onload=()=>{g.bindTexture(g.TEXTURE_2D,g.createTexture());g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL,1);
+g.texImage2D(g.TEXTURE_2D,0,g.RGB,g.RGB,g.UNSIGNED_BYTE,im);for(const[a,b]of[[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE],[g.TEXTURE_MIN_FILTER,g.LINEAR]])g.texParameteri(g.TEXTURE_2D,a,b);
+ready(g,u,im,p)};im.src=src;
+return{fit(){const d=Math.min(devicePixelRatio,1.5),w=Math.round(cv.clientWidth*d),h=Math.round(cv.clientHeight*d);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;g.viewport(0,0,w,h)}return w/h}}}
+{const f=$('footer'),b=document.createElement('button');b.className='mo';b.textContent=still?'Play motion':'Pause motion';b.onclick=()=>{try{localStorage.motion=still?'on':'off'}catch{}location.reload()};f.append(b)}
+if(!still)$$('h1[data-rise]').forEach(h=>{let i=0;const cut=n=>[...n.childNodes].forEach(c=>{if(c.nodeType===3)c.replaceWith(...c.textContent.split(/(\s+)/).filter(Boolean).map(w=>{if(!w.trim())return w;const s=document.createElement('span'),e=document.createElement('i');s.className='w';e.style.setProperty('--i',i++);e.textContent=w;s.append(e);return s}));else cut(c)});cut(h)});
+// turns a picture into a thick slab that floats: stacked slices give real edges, and it leans with the cursor and the scroll
+const lean={x:0,y:0,tx:0,ty:0,all:[]};
+function pop(sel,{side,base=-9,thick=14,step=3.2}){if(still)return;$$(sel).forEach(el=>{const box=['pop','sway','lean'].map(c=>{const d=document.createElement('div');d.className=c;return d}),r=getComputedStyle(el).borderRadius;
+el.before(box[0]);box[0].append(box[1]);box[1].append(box[2]);for(let i=thick;i>0;i--){const s=document.createElement('div');s.className='slab'+(i===thick?' cast':'');s.style.cssText=`background:${side};border-radius:${r};transform:translateZ(${-i*step}px)`;box[2].append(s)}box[2].append(el);
+const o={in:box[2],base,p:.5};lean.all.push(o);tracks.push({el:box[0],pinned:false,cur:-1,fn:p=>{o.p=p;leanTo()}})})}
+let leanId=0;function leanTo(){if(!leanId)leanId=requestAnimationFrame(leanStep)}
+function leanStep(){leanId=0;lean.x+=(lean.tx-lean.x)*.09;lean.y+=(lean.ty-lean.y)*.09;for(const o of lean.all)if(o.p>0&&o.p<1)o.in.style.transform=`rotateX(${((.5-o.p)*-16-lean.y*7).toFixed(2)}deg) rotateY(${(o.base+lean.x*11).toFixed(2)}deg)`;if(Math.abs(lean.tx-lean.x)+Math.abs(lean.ty-lean.y)>.002)leanTo()}
+if(!still)addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&lean.all.length){lean.tx=e.clientX/innerWidth*2-1;lean.ty=e.clientY/innerHeight*2-1;leanTo()}},{passive:true});
+// a row of choices: colours as dots, everything else as words. The chosen name is written after the label
+function picker(host,label,items,fn){host.className+=' pk';host.setAttribute('role','group');host.setAttribute('aria-label',label);const s=document.createElement('span'),say=n=>s.textContent=label+(items[0].c?': '+n:'');host.append(s);
+items.forEach((it,i)=>{const b=document.createElement('button');b.type='button';b.className=it.c?'dot':'word';if(it.c){b.style.setProperty('--c',it.c);b.setAttribute('aria-label',it.n)}else b.textContent=it.n;b.setAttribute('aria-pressed',!i);b.onclick=()=>{$$('button',host).forEach(o=>o.setAttribute('aria-pressed',o===b));say(it.n);fn(it)};host.append(b)});say(items[0].n)}
+
+const box=$('.car');
+import('./car.js').then(({car})=>{const c=car(box),cv=c.r.domElement;const lamp=.8;let yaw=-.72,to=yaw,spin=.3,px=null,moved=-9,on=still?lamp:0,t0=0,up=0,upTo=0;cv.tabIndex=0;cv.setAttribute('role','img');cv.setAttribute('aria-label','Red sedan in a dark studio. Use the left and right arrow keys to turn it.');
+const view=()=>{c.size();const a=c.w/c.h,wide=a>1,z=clamp(scrollY/innerHeight),d=Math.max(wide?9.6:0,(wide?6.7:4.75)/(.4617*a));c.stage.position.x=wide?.12:0;c.stage.rotation.y=yaw+z*1.1;c.cam.position.set(0,(wide?1.25:2.6)+up+z*1.5,d*(1-z*.22));c.cam.lookAt(0,wide?.88:.62,0);c.light(on);c.draw()};
+picker($('.hue'),'Pick a paint',[{n:'Red',c:'#b5121b',p:'#9c0c10',m:.5},{n:'White',c:'#eceae6',p:'#dcdad6',m:.05},{n:'Black',c:'#17181b',p:'#08080a',m:.4},{n:'Silver',c:'#a4a8ae',p:'#8b8f95',m:.8},{n:'Blue',c:'#1f4f9e',p:'#0c2f74',m:.55},{n:'Green',c:'#2c6b4f',p:'#0d3a27',m:.5}],it=>{c.paint(it.p,it.m);to+=still?0:1.1;moved=t0;if(still){c.step(9);view()}});
+picker($('.fin'),'Finish',[{n:'Gloss'},{n:'Satin'},{n:'Matte'}],it=>{c.finish(it.n.toLowerCase());if(still){c.step(9);view()}});
+const again=()=>{if(still)view()};box.classList.add('on');view();
+addEventListener('resize',again);
+// moving the mouse turns the car, a full turn for one trip across the screen. On a phone a sideways swipe does the same
+const hero=$('.hero');hero.onpointermove=e=>{if(px!==null){to+=(e.clientX-px)/Math.min(innerWidth,1500)*Math.PI*2;moved=t0;if(e.pointerType==='mouse')upTo=(e.clientY/innerHeight-.5)*1.3;if(still){yaw=to;up=upTo;view()}}px=e.clientX};hero.onpointerleave=hero.onpointerup=hero.onpointercancel=()=>px=null;
+cv.onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();to+=d*.4;moved=t0;if(still){yaw=to;view()}}};
+// a tube light starting: two flickers, then steady. When the mouse rests, the car goes back to its slow turn
+loop(box,(t,dt)=>{t0+=dt;c.step(dt);const goal=t0<.25?0:t0<.34?lamp*.7:t0<.5?.05:t0<.6?lamp*.8:t0<.72?.2:lamp;on=t0<.8?goal:on+(lamp-on)*(1-Math.exp(-dt*8));spin+=((t0-moved>1.2?.3:0)-spin)*(1-Math.exp(-dt*2));to+=spin*dt;const k=1-Math.exp(-dt*7);yaw+=(to-yaw)*k;up+=(upTo-up)*k;view()})
+}).catch(()=>box.innerHTML='<img src="https://images.unsplash.com/photo-1722385640799-4ee84eb90038?w=1600&h=1000&fit=crop&q=72&auto=format" alt="Black luxury car in a dark studio">');
+// each service is pulled across the last like a sheet of film, with a bright edge
+{const ph=$$('.work .ph'),edge=$('.edge');walk('.works',3,t=>{let m=0;ph.forEach((f,i)=>{const k=clamp(t-i+1);if(i){const a=k*122;f.style.clipPath=`polygon(0 0,${a}% 0,${a-20}% 100%,0 100%)`;if(k>0&&k<1)m=k}$('img',f).style.transform=`scale(${1.16-.12*k+.05*clamp(t-i)})`});
+const w=innerWidth,h=innerHeight;edge.style.opacity=m?1:0;if(m){edge.style.transform=`translateX(${(m*1.22-.1)*w-edge.offsetWidth}px) skewX(${-Math.atan(.2*w/h)}rad)`}})}
+// the garage shutter rolls up on the cars for sale
+scrub('.sale',(p,el)=>$('.ph',el).style.setProperty('--up',seg(p,.24,.52).toFixed(4)),false);
+</script></body></html>

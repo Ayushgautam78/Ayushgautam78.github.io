@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script>{let m;try{m=localStorage.motion}catch{}document.documentElement.className=m==='off'?'still':'moves'}</script>
 <title>Raivanta, bridal and groom wear on rent in Lucknow</title><meta name="description" content="Bridal lehengas, sherwanis and jewellery on rent in Lucknow, fitted to you.">
 <meta property="og:type" content="website"><meta property="og:title" content="Raivanta, bridal and groom wear on rent in Lucknow"><meta property="og:description" content="Bridal lehengas, sherwanis and jewellery on rent in Lucknow, fitted to you.">
 <meta property="og:url" content="https://builtbyayush.vercel.app/demos/raivanta/"><meta property="og:image" content="https://builtbyayush.vercel.app/demos/raivanta/preview.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
@@ -19,10 +20,23 @@ button{cursor:pointer}
 .stack{display:grid}.stack>*{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .4s ease,visibility 0s .4s}
 .stack>.on{opacity:1;visibility:visible;transition:opacity .4s ease}
 .wrap{width:min(100% - 40px,1180px);margin-inline:auto}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+.still *,.still *::before,.still *::after{transition:none!important;animation:none!important}.still{scroll-behavior:auto}
+.moves .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.mo{display:block;min-height:44px;padding:0;background:none;border:0;text-decoration:underline;text-underline-offset:.2em}
+canvas{display:block}.still canvas{display:none}
+.moves h1 .w{display:inline-block;overflow:clip;overflow-clip-margin:.18em;vertical-align:top}.moves h1 .w i{display:inline-block;font-style:normal;animation:rise .95s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i)*70ms + var(--wait,0ms))}
+@keyframes rise{from{transform:translateY(115%) rotate(5deg)}}
 .sample{padding:8px 20px;text-align:center;font-size:14px;font-weight:500;line-height:1.4;background:#17181b;color:#fff}
 
-:root{--bg:#3d0a14;--deep:#2a060d;--text:#f7e6d6;--soft:#e0bfae;--sand:#e8bd84}
+.pop{perspective:2600px;min-width:0}.sway,.lean{position:relative;transform-style:preserve-3d}.sway{animation:sway 9s ease-in-out infinite alternate}.lean{will-change:transform}
+.slab{position:absolute;inset:0}.cast{box-shadow:0 10px 18px -4px rgb(var(--sh)/.35),0 34px 50px -10px rgb(var(--sh)/.42),0 80px 110px -24px rgb(var(--sh)/.5)}
+@keyframes sway{from{transform:rotateY(-3.5deg) translateY(5px)}to{transform:rotateY(3.5deg) translateY(-5px)}}
+.pk{display:flex;flex-wrap:wrap;align-items:center;gap:0 2px}.pk>span{width:100%;font-weight:600}.pk button{background:none;border:0;padding:0;min-height:44px;color:inherit;transition:scale .35s cubic-bezier(.3,1.6,.5,1)}.pk button:active{scale:.88}
+.pk .dot{width:44px;display:grid;place-items:center}.pk .dot::before{content:"";width:28px;height:28px;border-radius:50%;background:var(--c);box-shadow:inset 0 -5px 8px rgb(0 0 0/.28),inset 0 4px 6px rgb(255 255 255/.35),0 4px 8px rgb(var(--sh)/.35);transition:scale .4s cubic-bezier(.3,1.6,.5,1),outline-color .2s;outline:2px solid transparent;outline-offset:3px}
+.pk .dot:hover::before{scale:1.16}.pk .dot[aria-pressed=true]::before{scale:1.08;outline-color:currentColor}.pk .word{padding-right:18px;font-weight:600;opacity:.75}.pk .word:hover,.pk .word[aria-pressed=true]{opacity:1}.pk .word[aria-pressed=true]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.35em}
+.moves .btn{transition:background .25s,color .25s,scale .3s cubic-bezier(.3,1.6,.5,1),rotate .4s cubic-bezier(.3,1.6,.5,1),background-size .45s cubic-bezier(.16,1,.3,1),background-position .7s cubic-bezier(.16,1,.3,1),outline-offset .3s,box-shadow .4s}.moves .btn:active{scale:.95}
+
+:root{--sh:16 0 4;--bg:#3d0a14;--deep:#2a060d;--text:#f7e6d6;--soft:#e0bfae;--sand:#e8bd84}
 body{background:var(--bg);color:var(--text);font:500 18px/1.6 Mukta,sans-serif}
 ::selection{background:var(--sand);color:var(--deep)}
 :focus-visible{outline:3px solid var(--sand);outline-offset:3px}
@@ -31,7 +45,16 @@ h2{font-size:clamp(2.2rem,5vw,4rem)}
 header{display:flex;justify-content:space-between;align-items:center;min-height:80px;gap:16px}
 header b{font:400 1.6rem/1 'Rozha One',serif}
 header a{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap}
+.top{position:relative;z-index:3}.moves .top{margin-bottom:-80px}.moves .top::before{content:"";position:absolute;inset:0 0 -40px;z-index:-1;background:linear-gradient(rgb(42 6 13/.9),rgb(42 6 13/.6) 50%,transparent)}
+.moves .hero{height:270vh}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.moves .duo{position:absolute;inset:0;z-index:2;gap:0;pointer-events:none}.moves .duo a{pointer-events:auto;will-change:transform}
+.moves .duo a:first-child{animation:up 1.3s cubic-bezier(.16,1,.3,1) both}.moves .duo a:last-child{animation:down 1.3s cubic-bezier(.16,1,.3,1) both}
+@keyframes up{from{translate:0 100%}}@keyframes down{from{translate:0 -100%}}
+.moves .duo img{height:100vh;height:100svh}
+.couple{display:none}.moves .couple{display:block;position:absolute;inset:0}.moves .couple img{height:100%;object-fit:cover;object-position:50% 9%;transform-origin:50% 0;will-change:transform}
+.moves .couple::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgb(42 6 13/.95),rgb(42 6 13/.8) 24%,rgb(42 6 13/.45) 46%,rgb(42 6 13/.1) 68%,transparent)}
+.moves .lead{position:absolute;z-index:1;left:0;right:0;bottom:0;margin-inline:auto;align-items:end;padding:0 0 clamp(28px,5vw,64px)}.moves .lead div p{color:var(--text)}
 .duo a{position:relative;display:block;overflow:hidden;text-decoration:none;isolation:isolate}
 .duo img{height:min(74svh,760px);object-fit:cover;object-position:50% 25%;transition:transform .7s cubic-bezier(.16,1,.3,1)}
 .duo a:hover img{transform:scale(1.03)}
@@ -42,34 +65,99 @@ h1{font-size:clamp(1.9rem,3.6vw,3rem);line-height:1.15}
 .btn{background:var(--sand);color:var(--deep);font-weight:700;border-radius:2px;transition:background .2s}.btn:hover{background:var(--text)}
 .lead div p{color:var(--soft);max-width:46ch;margin-bottom:22px}
 .part{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;padding:clamp(40px,6vw,80px) 0}
-.part img{aspect-ratio:4/5;object-fit:cover;box-shadow:0 24px 50px -20px var(--deep)}
+.part .pic{overflow:hidden;aspect-ratio:4/5;max-height:80svh;width:100%;}.part img{height:100%;object-fit:cover}.moves .part img{height:118%;will-change:transform}
+.moves .part li{border:0;position:relative}.moves .part li::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:rgb(232 189 132/.5);transform-origin:0 50%;transform:scaleX(var(--d,0))}
 .part li{padding:14px 0;border-bottom:1px solid rgb(232 189 132/.3);font-size:1.15rem}
 .part ul{margin-top:22px}
-.cloth{position:relative;margin:clamp(40px,6vw,80px) 0 0}
-.cloth img{height:clamp(300px,52vw,620px);object-fit:cover}
+.cloth{position:relative;margin-top:clamp(40px,6vw,80px)}
+.moves .cloth{height:400vh}.moves .cloth .pin{display:grid;align-items:center;background:var(--deep)}
+.needle{display:none}.moves .needle{display:block;position:absolute;z-index:2;left:0;top:0;width:120px;height:120px;pointer-events:none;opacity:0;transition:opacity .25s;filter:drop-shadow(0 10px 8px rgb(16 0 4/.6))}.moves .needle.on{opacity:1}@media(hover:hover){.moves .cloth.sew .pin{cursor:none}}
+.cloth canvas{position:absolute;inset:-6% 0;width:100%;height:112%;pointer-events:none}
 .steps{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:clamp(64px,8vw,112px) 0}
 .steps li{padding-bottom:24px}.steps h3{font-size:1.6rem;margin-bottom:4px;color:var(--sand)}.steps li p{color:var(--soft)}
-#visit{background:var(--deep)}#visit>div{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:clamp(56px,7vw,96px) 0 40px}
-#visit p+p{margin-top:16px}.proof{color:var(--soft);margin-top:14px}
-.phone{font-size:clamp(1.7rem,3.4vw,2.6rem);font-weight:700;line-height:1.2;white-space:nowrap}
+#visit{background:var(--deep);padding-top:clamp(56px,7vw,96px)}#visit>div{max-width:720px;padding:clamp(36px,5vw,64px) clamp(20px,4vw,48px);margin-bottom:clamp(40px,5vw,72px);text-align:center;border:1px solid var(--sand);outline:4px double var(--sand);outline-offset:8px;width:min(100% - 64px,720px)}#visit>div>div+div{margin-top:24px}#visit p+p{margin-top:12px}.proof{color:var(--soft);margin-top:12px}
+.phone{font-size:clamp(1.6rem,4.4vw,3rem);font-weight:700;line-height:1.2;white-space:nowrap}
+.moves .btn{outline:2px dashed transparent;outline-offset:0}.moves .btn:hover{outline-color:var(--deep);outline-offset:-7px}.moves .btn:focus-visible{outline:3px solid var(--sand);outline-offset:3px}
 footer{padding:20px 0 32px;font-size:16px;color:var(--soft);border-top:1px solid rgb(232 189 132/.3)}
-@media(max-width:760px){.lead,.part,.steps,#visit>div{grid-template-columns:1fr}.duo img{height:62svh}.part.flip>img{order:-1}}
+@media(max-width:760px){.lead,.part,.steps{grid-template-columns:1fr}.still .duo img{height:62svh}.part.flip>.pic,.part.flip>.pop{order:-1}.moves .lead{gap:12px}.moves .part .pic{aspect-ratio:1}}
 </style></head><body>
-<div class="wrap"><header><b>Raivanta <span lang="hi">रैवंता</span></b><a href="#visit">Visit us</a></header></div>
+<div class="top"><div class="wrap"><header><b>Raivanta <span lang="hi">रैवंता</span></b><a href="#visit">Visit us</a></header></div></div>
 <main>
+<section class="hero"><div class="pin"><div class="couple"><img src="https://images.unsplash.com/photo-1760080903792-874870c70902?w=960&h=1200&fit=crop&q=72&auto=format" srcset="https://images.unsplash.com/photo-1760080903792-874870c70902?w=480&h=600&fit=crop&q=72&auto=format 480w, https://images.unsplash.com/photo-1760080903792-874870c70902?w=960&h=1200&fit=crop&q=72&auto=format 960w, https://images.unsplash.com/photo-1760080903792-874870c70902?w=1600&h=2000&fit=crop&q=72&auto=format 1600w" sizes="100vw" width="1600" height="2000" alt="Bride and groom facing each other in red and white" fetchpriority="high"></div>
 <nav class="duo" aria-label="Bride or groom">
 <a href="#bride"><img src="https://images.unsplash.com/photo-1787831082777-69934137bda7?w=960&h=1200&fit=crop&q=72&auto=format" srcset="https://images.unsplash.com/photo-1787831082777-69934137bda7?w=480&h=600&fit=crop&q=72&auto=format 480w, https://images.unsplash.com/photo-1787831082777-69934137bda7?w=960&h=1200&fit=crop&q=72&auto=format 960w, https://images.unsplash.com/photo-1787831082777-69934137bda7?w=1600&h=2000&fit=crop&q=72&auto=format 1600w" sizes="50vw" width="960" height="1200" alt="Bride in a red embroidered lehenga with henna and gold jewellery" fetchpriority="high"><span>Bride</span></a>
 <a href="#groom"><img src="https://images.unsplash.com/photo-1760080838961-4208536db385?w=960&h=1200&fit=crop&q=72&auto=format" srcset="https://images.unsplash.com/photo-1760080838961-4208536db385?w=480&h=600&fit=crop&q=72&auto=format 480w, https://images.unsplash.com/photo-1760080838961-4208536db385?w=960&h=1200&fit=crop&q=72&auto=format 960w, https://images.unsplash.com/photo-1760080838961-4208536db385?w=1600&h=2000&fit=crop&q=72&auto=format 1600w" sizes="50vw" width="960" height="1200" alt="White embroidered sherwani with a red turban and stole" fetchpriority="high"><span>Groom</span></a></nav>
+<div class="lead wrap"><h1>Lehengas, sherwanis and jewellery for the whole wedding, on rent in Lucknow.</h1><div><p>Try the outfit on in the showroom. We alter it to fit you, and you take it for your dates.</p><a class="btn" href="#visit">Call the showroom</a></div></div></div></section>
 <div class="wrap">
-<section class="lead"><h1>Lehengas, sherwanis and jewellery for the whole wedding, on rent in Lucknow.</h1><div><p>Try the outfit on in the showroom. We alter it to fit you, and you take it for your dates.</p><a class="btn" href="#visit">Call the showroom</a></div></section>
-<section class="part" id="bride"><img src="https://images.unsplash.com/photo-1760080903792-874870c70902?w=960&h=1200&fit=crop&q=72&auto=format" srcset="https://images.unsplash.com/photo-1760080903792-874870c70902?w=480&h=600&fit=crop&q=72&auto=format 480w, https://images.unsplash.com/photo-1760080903792-874870c70902?w=960&h=1200&fit=crop&q=72&auto=format 960w, https://images.unsplash.com/photo-1760080903792-874870c70902?w=1600&h=2000&fit=crop&q=72&auto=format 1600w" sizes="(max-width:760px) 100vw, 580px" width="960" height="1200" alt="Bride and groom facing each other in red and white" loading="lazy"><div><h2>For the bride</h2><ul><li>Bridal lehengas in red and other colours</li><li>Lehengas for the other functions and for family</li><li>Bridal jewellery and accessories</li><li>Fitting and alterations</li></ul></div></section>
-<section class="part flip" id="groom"><div><h2>For the groom</h2><ul><li>Sherwanis for the wedding day</li><li>Indo-western suits</li><li>Turbans, stoles and necklaces</li><li>Fitting and alterations</li></ul></div><img src="https://images.unsplash.com/photo-1783188223691-8a233ee51cd8?w=960&h=1200&fit=crop&q=72&auto=format" srcset="https://images.unsplash.com/photo-1783188223691-8a233ee51cd8?w=480&h=600&fit=crop&q=72&auto=format 480w, https://images.unsplash.com/photo-1783188223691-8a233ee51cd8?w=960&h=1200&fit=crop&q=72&auto=format 960w, https://images.unsplash.com/photo-1783188223691-8a233ee51cd8?w=1600&h=2000&fit=crop&q=72&auto=format 1600w" sizes="(max-width:760px) 100vw, 580px" width="960" height="1200" alt="Ivory embroidered sherwani with a green bead necklace" loading="lazy"></section>
+<section class="part" id="bride"><div class="pic"><img src="https://images.unsplash.com/photo-1787831082777-69934137bda7?w=960&h=1200&fit=crop&q=72&auto=format" srcset="https://images.unsplash.com/photo-1787831082777-69934137bda7?w=480&h=600&fit=crop&q=72&auto=format 480w, https://images.unsplash.com/photo-1787831082777-69934137bda7?w=960&h=1200&fit=crop&q=72&auto=format 960w, https://images.unsplash.com/photo-1787831082777-69934137bda7?w=1600&h=2000&fit=crop&q=72&auto=format 1600w" sizes="(max-width:760px) 100vw, 580px" width="960" height="1200" alt="Bride in a red embroidered lehenga with henna and gold jewellery" loading="lazy"></div><div><h2>For the bride</h2><ul><li>Bridal lehengas in red and other colours</li><li>Lehengas for the other functions and for family</li><li>Bridal jewellery and accessories</li><li>Fitting and alterations</li></ul></div></section>
+<section class="part flip" id="groom"><div><h2>For the groom</h2><ul><li>Sherwanis for the wedding day</li><li>Indo-western suits</li><li>Turbans, stoles and necklaces</li><li>Fitting and alterations</li></ul></div><div class="pic"><img src="https://images.unsplash.com/photo-1783188223691-8a233ee51cd8?w=960&h=1200&fit=crop&q=72&auto=format" srcset="https://images.unsplash.com/photo-1783188223691-8a233ee51cd8?w=480&h=600&fit=crop&q=72&auto=format 480w, https://images.unsplash.com/photo-1783188223691-8a233ee51cd8?w=960&h=1200&fit=crop&q=72&auto=format 960w, https://images.unsplash.com/photo-1783188223691-8a233ee51cd8?w=1600&h=2000&fit=crop&q=72&auto=format 1600w" sizes="(max-width:760px) 100vw, 580px" width="960" height="1200" alt="Ivory embroidered sherwani with a green bead necklace" loading="lazy"></div></section>
 </div>
-<div class="cloth"><img src="https://images.unsplash.com/photo-1724856605022-106d6dd6e842?w=960&h=480&fit=crop&q=72&auto=format" srcset="https://images.unsplash.com/photo-1724856605022-106d6dd6e842?w=480&h=240&fit=crop&q=72&auto=format 480w, https://images.unsplash.com/photo-1724856605022-106d6dd6e842?w=960&h=480&fit=crop&q=72&auto=format 960w, https://images.unsplash.com/photo-1724856605022-106d6dd6e842?w=1600&h=800&fit=crop&q=72&auto=format 1600w" sizes="100vw" width="1600" height="800" alt="Close view of gold embroidery on dark red cloth" loading="lazy"></div>
-<div class="wrap"><section class="steps"><h2>How renting works</h2><ol>
+<div class="cloth"><div class="pin"><div class="wrap"><section class="steps"><h2>How renting works</h2><ol>
 <li><h3>Choose</h3><p>Come with your date and your family. Try as many as you like.</p></li>
 <li><h3>Fit</h3><p>We mark the changes and alter the outfit for you.</p></li>
-<li><h3>Collect and return</h3><p>Pick it up ready to wear, and bring it back after the function.</p></li></ol></section></div>
+<li><h3>Collect and return</h3><p>Pick it up ready to wear, and bring it back after the function.</p></li></ol></section></div><canvas aria-hidden="true"></canvas><svg class="needle" viewBox="0 0 120 120" aria-hidden="true"><path d="M97 20c14 10 18 34 4 48s-34 8-32 26 20 16 30 24" fill="none" stroke="#f0c26a" stroke-width="2.5"/><path d="M4 116 90 21c4-4 9-8 13-6s1 9-3 13Z" fill="#e9e4dc"/><path d="M4 116 96 22l4 4Z" fill="#9d978f"/><path d="m91 28 7-8" stroke="#3d0a14" stroke-width="3" stroke-linecap="round"/></svg></div></div>
 <section id="visit"><div class="wrap"><div><h2>See the clothes in person</h2></div><div><p><a class="phone num" href="#visit">+91 98XXX XXXXX</a></p><p><a href="#visit">First floor, Latouche Road<br>Aminabad, Lucknow, Uttar Pradesh</a></p><p class="num">Monday to Saturday, 11 am to 8 pm<br>Closed on Sunday</p></div></div>
 <footer class="wrap">Sample project by <a href="https://builtbyayush.vercel.app/">Ayush</a>. The business, address and phone number are made up, and the photos are stock photos.</footer></section>
-</main></body></html>
+</main>
+<script>const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ease=t=>t*t*(3-2*t),seg=(p,a,b)=>ease(clamp((p-a)/(b-a))),mix=(a,b,t)=>a+(b-a)*t;
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const still=document.documentElement.classList.contains('still'),tracks=[];let raf=0,last=0;
+// fn gets 0 to 1: how far a pinned section has been scrolled, or how far an ordinary one has crossed the screen. Eased, so wheel steps feel smooth
+function scrub(sel,fn,pinned=true){if(!still)$$(sel).forEach(el=>tracks.push({el,fn,pinned,cur:-1}))}
+function frame(t){const dt=clamp((t-last)/1000,.001,.05),k=1-Math.exp(-dt*10),vh=innerHeight;last=t;raf=0;
+const at=tracks.map(s=>{const r=s.el.getBoundingClientRect(),view=s.pinned?s.el.firstElementChild.offsetHeight:vh;
+return{to:clamp(s.pinned?-r.top/Math.max(1,r.height-view):(vh-r.top)/(r.height+vh)),far:r.bottom<-vh||r.top>vh*2}});
+let busy=false;tracks.forEach((s,i)=>{const{to,far}=at[i];s.cur=far||s.cur<0?to:s.cur+(to-s.cur)*k;if(Math.abs(to-s.cur)<.0004)s.cur=to;else busy=true;
+if(s.cur!==s.done){s.fn(s.cur,s.el);s.done=s.cur}});if(busy)wake()}
+function wake(){if(!raf)raf=requestAnimationFrame(frame)}
+addEventListener('scroll',wake,{passive:true});addEventListener('resize',()=>{tracks.forEach(s=>s.done=NaN);wake()});addEventListener('load',wake);
+// a pinned section with n stops. move(t) runs from 0 to n-1 and rests at each stop; its [data-show] buttons jump to a stop
+function walk(sel,n,move){const el=$(sel),b=$$('[data-show]',el),span=n-.6;let now=-1;if(still)return;
+b.forEach((x,i)=>x.onclick=()=>{const r=el.getBoundingClientRect();scrollTo({top:scrollY+r.top+(r.height-el.firstElementChild.offsetHeight)*(i+.2)/span,behavior:'smooth'})});
+scrub(sel,p=>{const x=p*span-.2,i=clamp(Math.floor(x),0,n-2),t=clamp(i+seg(x-i,.18,.82),0,n-1),j=Math.round(t);
+if(j!==now){now=j;el.dataset.at=j;b.forEach((x,i)=>x.setAttribute('aria-pressed',i===j));$$('[data-step]',el).forEach(s=>s.classList.toggle('on',+s.dataset.step===j))}move(t,el)})}
+// draws only while the canvas is on screen
+function loop(cv,draw){if(still)return;let on=false,id=0,then=0;const go=t=>{id=on?requestAnimationFrame(go):0;draw(t/1000,clamp((t-then)/1000,.001,.034));then=t};
+new IntersectionObserver(e=>{on=e.at(-1).isIntersecting;if(on&&!id)id=requestAnimationFrame(go)}).observe(cv)}
+function shader(cv,vs,fs,src,ready){const g=cv.getContext('webgl',{premultipliedAlpha:true,antialias:true});if(!g)return cv.remove();
+const p=g.createProgram();for(const[t,s]of[[g.VERTEX_SHADER,vs],[g.FRAGMENT_SHADER,fs]]){const o=g.createShader(t);g.shaderSource(o,'precision highp float;'+s);g.compileShader(o);if(!g.getShaderParameter(o,g.COMPILE_STATUS))throw Error(g.getShaderInfoLog(o));g.attachShader(p,o)}
+g.linkProgram(p);g.useProgram(p);const u=n=>g.getUniformLocation(p,n),im=new Image();im.crossOrigin='anonymous';im.onload=()=>{g.bindTexture(g.TEXTURE_2D,g.createTexture());g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL,1);
+g.texImage2D(g.TEXTURE_2D,0,g.RGB,g.RGB,g.UNSIGNED_BYTE,im);for(const[a,b]of[[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE],[g.TEXTURE_MIN_FILTER,g.LINEAR]])g.texParameteri(g.TEXTURE_2D,a,b);
+ready(g,u,im,p)};im.src=src;
+return{fit(){const d=Math.min(devicePixelRatio,1.5),w=Math.round(cv.clientWidth*d),h=Math.round(cv.clientHeight*d);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;g.viewport(0,0,w,h)}return w/h}}}
+{const f=$('footer'),b=document.createElement('button');b.className='mo';b.textContent=still?'Play motion':'Pause motion';b.onclick=()=>{try{localStorage.motion=still?'on':'off'}catch{}location.reload()};f.append(b)}
+if(!still)$$('h1[data-rise]').forEach(h=>{let i=0;const cut=n=>[...n.childNodes].forEach(c=>{if(c.nodeType===3)c.replaceWith(...c.textContent.split(/(\s+)/).filter(Boolean).map(w=>{if(!w.trim())return w;const s=document.createElement('span'),e=document.createElement('i');s.className='w';e.style.setProperty('--i',i++);e.textContent=w;s.append(e);return s}));else cut(c)});cut(h)});
+// turns a picture into a thick slab that floats: stacked slices give real edges, and it leans with the cursor and the scroll
+const lean={x:0,y:0,tx:0,ty:0,all:[]};
+function pop(sel,{side,base=-9,thick=14,step=3.2}){if(still)return;$$(sel).forEach(el=>{const box=['pop','sway','lean'].map(c=>{const d=document.createElement('div');d.className=c;return d}),r=getComputedStyle(el).borderRadius;
+el.before(box[0]);box[0].append(box[1]);box[1].append(box[2]);for(let i=thick;i>0;i--){const s=document.createElement('div');s.className='slab'+(i===thick?' cast':'');s.style.cssText=`background:${side};border-radius:${r};transform:translateZ(${-i*step}px)`;box[2].append(s)}box[2].append(el);
+const o={in:box[2],base,p:.5};lean.all.push(o);tracks.push({el:box[0],pinned:false,cur:-1,fn:p=>{o.p=p;leanTo()}})})}
+let leanId=0;function leanTo(){if(!leanId)leanId=requestAnimationFrame(leanStep)}
+function leanStep(){leanId=0;lean.x+=(lean.tx-lean.x)*.09;lean.y+=(lean.ty-lean.y)*.09;for(const o of lean.all)if(o.p>0&&o.p<1)o.in.style.transform=`rotateX(${((.5-o.p)*-16-lean.y*7).toFixed(2)}deg) rotateY(${(o.base+lean.x*11).toFixed(2)}deg)`;if(Math.abs(lean.tx-lean.x)+Math.abs(lean.ty-lean.y)>.002)leanTo()}
+if(!still)addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&lean.all.length){lean.tx=e.clientX/innerWidth*2-1;lean.ty=e.clientY/innerHeight*2-1;leanTo()}},{passive:true});
+// a row of choices: colours as dots, everything else as words. The chosen name is written after the label
+function picker(host,label,items,fn){host.className+=' pk';host.setAttribute('role','group');host.setAttribute('aria-label',label);const s=document.createElement('span'),say=n=>s.textContent=label+(items[0].c?': '+n:'');host.append(s);
+items.forEach((it,i)=>{const b=document.createElement('button');b.type='button';b.className=it.c?'dot':'word';if(it.c){b.style.setProperty('--c',it.c);b.setAttribute('aria-label',it.n)}else b.textContent=it.n;b.setAttribute('aria-pressed',!i);b.onclick=()=>{$$('button',host).forEach(o=>o.setAttribute('aria-pressed',o===b));say(it.n);fn(it)};host.append(b)});say(items[0].n)}
+
+scrub('.hero',p=>{const o=seg(p,.06,.72),[a,b]=$$('.duo a');a.style.transform=`translateX(${-101*o}%)`;b.style.transform=`translateX(${101*o}%)`;$('.couple img').style.transform=`scale(${1.22-.22*seg(p,0,.9)})`;const l=$('.lead'),q=seg(p,.4,.75);l.style.opacity=q;l.style.transform=`translateY(${(1-q)*60}px)`;l.inert=q<.5});
+pop('#bride .pic',{side:'#b98a4e',base:17});pop('.flip .pic',{side:'#b98a4e',base:-17});
+scrub('.part',(p,el)=>{$('img',el).style.transform=`translateY(${-15*clamp((p-.1)/.8)}%)`;$$('li',el).forEach((l,i)=>l.style.setProperty('--d',seg(p,.24+i*.05,.42+i*.05)))},false);
+// real cloth: a fine mesh with folds that catch the light. It moves by itself, dents under the cursor, and scrolling pulls it up out of the way
+if(!still){const cv=$('.cloth canvas');let L=0,sw=0,mx=9,my=9,tx=9,ty=9,G,fresh=1;const box=$('.cloth'),nd=$('.needle'),mk=document.createElement('canvas'),mc=mk.getContext('2d');mk.width=320;mk.height=180;mc.fillRect(0,0,320,180);
+scrub('.cloth',p=>{sw=clamp((p-.02)/.36);L=seg(p,.44,.94);box.classList.toggle('sew',L<.05);if(L>=.05)nd.classList.remove('on')});
+// the needle: wherever it goes, the pattern gets stitched in
+const sew=(x,y)=>{const X=x*320,Y=y*180,g=mc.createRadialGradient(X,Y,2,X,Y,30);g.addColorStop(0,'rgb(255 255 255/.5)');g.addColorStop(1,'rgb(255 255 255/0)');mc.fillStyle=g;mc.fillRect(X-30,Y-30,60,60);fresh=1};let lx=0,ly=0;
+$('.cloth .pin').addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height,n=clamp(Math.ceil(Math.hypot(x-lx,(y-ly)*.6)*40),1,24);for(let i=1;i<=n;i++)sew(mix(lx,x,i/n),mix(ly,y,i/n));lx=x;ly=y;if(e.pointerType==='mouse'){const q=box.getBoundingClientRect(),v=$('.cloth .pin').getBoundingClientRect();nd.style.transform=`translate(${e.clientX-v.left-4}px,${e.clientY-v.top-116}px) rotate(${clamp(e.movementX*.5,-14,14)}deg)`;nd.classList.toggle('on',L<.05)}},{passive:true});
+$('.cloth .pin').addEventListener('pointerenter',e=>{const r=cv.getBoundingClientRect();lx=(e.clientX-r.left)/r.width;ly=(e.clientY-r.top)/r.height});$('.cloth .pin').addEventListener('pointerleave',()=>nd.classList.remove('on'));
+addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();tx=(e.clientX-r.left)/r.width*2-1;ty=1-(e.clientY-r.top)/r.height*2});
+const H=`uniform float t,L,ar;uniform vec2 m;float hgt(vec2 p){vec2 d=(p-m)*vec2(ar,1.);float f=1.+L*1.6;
+return .050*sin(p.x*4.2*f+p.y*1.7+t*.9)+.026*sin(p.x*9.5-p.y*3.1-t*1.35)+.013*sin(p.x*21.+p.y*2.+t*1.1+2.*sin(p.y*2.+t*.4))+L*.05*sin(p.x*17.+p.y*1.5)-.085*exp(-dot(d,d)*7.);}`;
+const api=shader(cv,H+`attribute vec2 a;varying vec2 p;void main(){p=a;float z=hgt(a);float up=L*(2.55+.45*sin(a.x*2.6+.8)+.3*a.x);float w=1.+z*.35;gl_Position=vec4(a.x*1.12+z*.10,a.y*(1.03-.12*L)+up+.05*sin(a.x*6.+t)*(1.-a.y)*.5,0.,w);}`,
+H+`varying vec2 p;uniform sampler2D s;uniform vec2 k;uniform sampler2D q;uniform float sw,ar2;void main(){float e=.006;float h=hgt(p);vec3 n=normalize(vec3((h-hgt(p+vec2(e,0.)))/e*.9,(h-hgt(p+vec2(0.,e)))/e*.9,1.));vec2 u=(p*.5)*k+.5+n.xy*.012;vec3 c=texture2D(s,u).rgb;{vec2 w=p*.5+.5;float rv=max(texture2D(q,w).r,smoothstep(0.,.22,sw*1.42-w.x-.05*sin(w.y*11.)-.03*sin(w.y*29.)));vec2 cl=floor(p*vec2(ar2,1.)*62.);float rn=fract(sin(dot(cl,vec2(12.99,78.23)))*43758.5);float on=smoothstep(rn*.86,rn*.86+.12,rv);
+float red=smoothstep(.45,.72,(c.r-c.g)/(c.r+.02));vec3 bare=vec3(.60,.035,.065)*(.95+.08*rn);bare=mix(bare,bare*1.28+vec3(.05,.03,.02),(1.-red)*.55);c=mix(bare,c,on)+vec3(1.,.78,.42)*on*(1.-on)*1.5;}
+float d=dot(n,normalize(vec3(-.45,.5,.75)));float sh=smoothstep(.05,1.,d);float sp=pow(max(dot(n,normalize(vec3(-.25,.35,1.))),0.),26.);float lum=dot(c,vec3(.3,.6,.1));c=c*(.22+1.15*sh)+vec3(.91,.74,.52)*sp*(.10+lum*.55);
+float y=(p.y+1.)*.5;float hem=step(y,.045);c=mix(c,vec3(.91,.74,.52)*(.35+.8*sh),hem*(.75+.25*step(.5,fract(p.x*60.))));gl_FragColor=vec4(c,1.);}`,
+'https://images.unsplash.com/photo-1724856605022-106d6dd6e842?w=1600&h=900&fit=crop&q=75&auto=format',(g,u,im,pr)=>{const X=110,Y=64,v=[],id=[];for(let y=0;y<=Y;y++)for(let x=0;x<=X;x++)v.push(x/X*2-1,y/Y*2-1);for(let y=0;y<Y;y++)for(let x=0;x<X;x++){const i=y*(X+1)+x;id.push(i,i+1,i+X+1,i+1,i+X+2,i+X+1)}
+g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array(v),g.STATIC_DRAW);g.bindBuffer(g.ELEMENT_ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ELEMENT_ARRAY_BUFFER,new Uint16Array(id),g.STATIC_DRAW);const a=g.getAttribLocation(pr,'a');g.enableVertexAttribArray(a);g.vertexAttribPointer(a,2,g.FLOAT,false,0,0);g.activeTexture(g.TEXTURE1);g.bindTexture(g.TEXTURE_2D,g.createTexture());for(const[a,b]of[[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE],[g.TEXTURE_MIN_FILTER,g.LINEAR]])g.texParameteri(g.TEXTURE_2D,a,b);g.activeTexture(g.TEXTURE0);g.uniform1i(u('q'),1);G={g,u,n:id.length,r:im.width/im.height}});
+loop(cv,(t,dt)=>{if(!G)return;const ar=api.fit(),{g,u}=G,k=1-Math.exp(-dt*5);if(tx<8&&mx>8){mx=tx;my=ty}mx+=(tx-mx)*k;my+=(ty-my)*k;g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT);g.uniform1f(u('t'),t%1e3);g.uniform1f(u('L'),L);g.uniform1f(u('sw'),sw);g.uniform1f(u('ar2'),ar);if(fresh){fresh=0;g.activeTexture(g.TEXTURE1);g.texImage2D(g.TEXTURE_2D,0,g.RGB,g.RGB,g.UNSIGNED_BYTE,mk);g.activeTexture(g.TEXTURE0)}g.uniform1f(u('ar'),ar);g.uniform2f(u('m'),mx,my);g.uniform2f(u('k'),Math.min(1,ar/G.r),Math.min(1,G.r/ar));if(L<.999)g.drawElements(g.TRIANGLES,G.n,g.UNSIGNED_SHORT,0)})}
+</script></body></html>

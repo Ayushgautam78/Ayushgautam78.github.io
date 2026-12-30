@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script>{let m;try{m=localStorage.motion}catch{}document.documentElement.className=m==='off'?'still':'moves'}</script>
 <title>Neelkothi Interiors, Jaipur</title><meta name="description" content="Interior design for homes, kitchens, offices and restaurants in Jaipur.">
 <meta property="og:type" content="website"><meta property="og:title" content="Neelkothi Interiors, Jaipur"><meta property="og:description" content="Interior design for homes, kitchens, offices and restaurants in Jaipur.">
 <meta property="og:url" content="https://builtbyayush.vercel.app/demos/neelkothi/"><meta property="og:image" content="https://builtbyayush.vercel.app/demos/neelkothi/preview.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
@@ -19,10 +20,23 @@ button{cursor:pointer}
 .stack{display:grid}.stack>*{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .4s ease,visibility 0s .4s}
 .stack>.on{opacity:1;visibility:visible;transition:opacity .4s ease}
 .wrap{width:min(100% - 40px,1180px);margin-inline:auto}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+.still *,.still *::before,.still *::after{transition:none!important;animation:none!important}.still{scroll-behavior:auto}
+.moves .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.mo{display:block;min-height:44px;padding:0;background:none;border:0;text-decoration:underline;text-underline-offset:.2em}
+canvas{display:block}.still canvas{display:none}
+.moves h1 .w{display:inline-block;overflow:clip;overflow-clip-margin:.18em;vertical-align:top}.moves h1 .w i{display:inline-block;font-style:normal;animation:rise .95s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i)*70ms + var(--wait,0ms))}
+@keyframes rise{from{transform:translateY(115%) rotate(5deg)}}
 .sample{padding:8px 20px;text-align:center;font-size:14px;font-weight:500;line-height:1.4;background:#17181b;color:#fff}
 
-:root{--bg:#f1f5f5;--ink:#17292c;--mute:#48595c;--line:#c5d1d2;--teal:#2b5a60;--clay:#a8462a}
+.pop{perspective:2600px;min-width:0}.sway,.lean{position:relative;transform-style:preserve-3d}.sway{animation:sway 9s ease-in-out infinite alternate}.lean{will-change:transform}
+.slab{position:absolute;inset:0}.cast{box-shadow:0 10px 18px -4px rgb(var(--sh)/.35),0 34px 50px -10px rgb(var(--sh)/.42),0 80px 110px -24px rgb(var(--sh)/.5)}
+@keyframes sway{from{transform:rotateY(-3.5deg) translateY(5px)}to{transform:rotateY(3.5deg) translateY(-5px)}}
+.pk{display:flex;flex-wrap:wrap;align-items:center;gap:0 2px}.pk>span{width:100%;font-weight:600}.pk button{background:none;border:0;padding:0;min-height:44px;color:inherit;transition:scale .35s cubic-bezier(.3,1.6,.5,1)}.pk button:active{scale:.88}
+.pk .dot{width:44px;display:grid;place-items:center}.pk .dot::before{content:"";width:28px;height:28px;border-radius:50%;background:var(--c);box-shadow:inset 0 -5px 8px rgb(0 0 0/.28),inset 0 4px 6px rgb(255 255 255/.35),0 4px 8px rgb(var(--sh)/.35);transition:scale .4s cubic-bezier(.3,1.6,.5,1),outline-color .2s;outline:2px solid transparent;outline-offset:3px}
+.pk .dot:hover::before{scale:1.16}.pk .dot[aria-pressed=true]::before{scale:1.08;outline-color:currentColor}.pk .word{padding-right:18px;font-weight:600;opacity:.75}.pk .word:hover,.pk .word[aria-pressed=true]{opacity:1}.pk .word[aria-pressed=true]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.35em}
+.moves .btn{transition:background .25s,color .25s,scale .3s cubic-bezier(.3,1.6,.5,1),rotate .4s cubic-bezier(.3,1.6,.5,1),background-size .45s cubic-bezier(.16,1,.3,1),background-position .7s cubic-bezier(.16,1,.3,1),outline-offset .3s,box-shadow .4s}.moves .btn:active{scale:.95}
+
+:root{--sh:18 44 50;--side:max(20px,calc((100vw - 1180px)/2));--bg:#f1f5f5;--ink:#17292c;--mute:#48595c;--line:#c5d1d2;--teal:#2b5a60;--clay:#a8462a}
 body{background:var(--bg);color:var(--ink);font:500 17px/1.6 'Familjen Grotesk',sans-serif}
 ::selection{background:var(--teal);color:var(--bg)}
 :focus-visible{outline:3px solid var(--clay);outline-offset:3px}
@@ -36,48 +50,117 @@ header a{display:inline-flex;align-items:center;min-height:44px;white-space:nowr
 .btn:hover{background:var(--ink)}
 .intro{display:grid;grid-template-columns:7fr 5fr;gap:24px;align-items:end;padding:clamp(28px,5vw,64px) 0 clamp(28px,4vw,48px)}
 .intro p{max-width:38ch;color:var(--mute)}.intro .btn{margin-top:20px}
-.rooms{display:grid;grid-template-columns:7fr 5fr;gap:24px;align-items:end}
-.stack img{aspect-ratio:4/3;object-fit:cover;border-radius:4px}
-.pick{border-top:1px solid var(--line)}
-.pick button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:14px 0;color:var(--mute)}
-.pick strong{display:block;font-size:clamp(1.3rem,2.2vw,1.75rem);line-height:1.2;letter-spacing:-.02em;font-weight:600}
-.pick button[aria-pressed=true]{color:var(--ink)}.pick button[aria-pressed=true] strong{color:var(--clay)}
-.pick button:hover strong{color:var(--clay)}
-.how{display:grid;grid-template-columns:7fr 5fr;gap:24px;padding:clamp(72px,10vw,136px) 0}
-.how li{padding:0 0 26px}.how h3{font-size:1.25rem;line-height:1.3;font-weight:700}.how li p{color:var(--mute);max-width:44ch}
-.wide img{aspect-ratio:21/10;object-fit:cover;border-radius:4px}
-#visit{display:grid;grid-template-columns:7fr 5fr;gap:24px;padding:clamp(64px,8vw,112px) 0}
-#visit p+p{margin-top:16px}.proof{margin-top:18px;color:var(--mute)}
-.phone{display:inline-block;font-size:clamp(1.6rem,3vw,2.25rem);font-weight:600;letter-spacing:-.02em;white-space:nowrap}
-footer{border-top:1px solid var(--line);padding:22px 0 32px;font-size:15px;color:var(--mute)}
-@media(max-width:800px){.intro,.rooms,.how,#visit{grid-template-columns:1fr}.wide img{aspect-ratio:4/3}.pick button p{display:none}}
+.door{position:relative;height:min(86svh,860px);overflow:hidden}
+.door img{height:100%;object-fit:cover;object-position:50% 60%}
+.moves .door{clip-path:inset(0 calc(var(--side)*(1 - var(--o,0))) round calc(4px*(1 - var(--o,0))))}
+.moves .door img{scale:calc(1.14 - .14*var(--o,0))}
+.leaf{display:none}
+.moves .leaf{display:block;position:absolute;top:0;bottom:0;width:calc(50% - var(--side) + 1px);background:var(--teal);animation:open 1.9s .35s cubic-bezier(.7,0,.15,1) both}
+.leaf.l{left:var(--side);transform-origin:0 50%;--to:-108deg}.leaf.r{right:var(--side);transform-origin:100% 50%;--to:108deg}
+.leaf::before,.leaf::after{content:"";position:absolute;left:12%;right:12%;border:2px solid #1d4248;box-shadow:inset 0 0 0 10px #30636a,inset 0 0 0 12px #1d4248;background:#264f55}
+.leaf::before{top:7%;height:52%}.leaf::after{bottom:7%;height:28%}
+.leaf i{position:absolute;top:50%;width:12px;height:84px;border-radius:6px;background:#d9b98a}.leaf.l i{right:14px}.leaf.r i{left:14px}
+@keyframes open{from{transform:perspective(1700px) rotateY(0)}to{transform:perspective(1700px) rotateY(var(--to));visibility:hidden}}
+.rooms{padding-top:clamp(56px,7vw,104px)}
+.moves .rooms{height:430vh;padding:0}
+.rooms figcaption strong{display:block;font-size:clamp(1.6rem,3vw,2.5rem);line-height:1.15;letter-spacing:-.03em;font-weight:600}
+.rooms figcaption{padding-top:14px;color:var(--mute)}.rooms figcaption strong{color:var(--ink)}
+.rooms img{aspect-ratio:4/3;object-fit:cover;border-radius:4px}
+.still .track{display:grid;grid-template-columns:1fr 1fr;gap:40px 24px;width:min(100% - 40px,1180px);margin-inline:auto}
+.moves .rooms .pin{display:flex;flex-direction:column;justify-content:center;gap:26px;perspective:1500px}
+.moves .track{display:flex;gap:5vw;width:max-content;padding-left:var(--side,20px);will-change:transform;transform-style:preserve-3d}
+.moves .track figure{width:min(78vw,108svh);will-change:transform}
+.moves .track .win{overflow:hidden;border-radius:4px;height:min(62svh,58.5vw)}.moves .track img{width:122%;max-width:none;height:100%;aspect-ratio:auto;will-change:transform}
+.how{padding:clamp(72px,10vw,136px) 0}.moves .how{height:980vh;padding:0}
+.plan{display:grid;grid-template-columns:4fr 8fr;gap:clamp(24px,4vw,64px);align-items:center}
+.moves .plan{height:100%}
+.how ol{margin-top:clamp(20px,3vw,40px)}.how li{padding-bottom:20px;color:var(--mute);transition:color .4s}.how li p{max-width:36ch}
+.how h3{font-size:1.4rem;line-height:1.3;font-weight:700;transition:color .4s}.how li.on{color:var(--ink)}.how li.on h3{color:var(--clay)}
+.room3{position:relative;height:min(84svh,820px);margin-right:calc(-1*var(--side))}.room3 canvas{mask:linear-gradient(#000 90%,transparent)}.room3 canvas,.still .room3 canvas{display:block;width:100%;height:100%}.room3 img{height:100%;object-fit:cover}
+.still .decor{margin-top:24px}.moves .two{display:grid}.moves .two>*{grid-area:1/1;transition:opacity .45s,visibility 0s}.moves .two>.off{opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
+.decor{margin-top:clamp(20px,3vw,40px)}.decor h3{font-size:clamp(1.7rem,2.6vw,2.3rem)}.decor p{color:var(--mute);max-width:32ch}.decor .shade{margin-top:18px;color:var(--ink);font-weight:600}
+.fan{--len:176px;position:relative;width:min(100%,330px);height:calc(var(--len) + 34px)}.fan button{position:absolute;left:calc(50% - 27px);bottom:8px;width:54px;height:var(--len);padding:0;border:0;border-radius:5px;transform-origin:50% calc(100% - 13px);rotate:var(--a);background:linear-gradient(color-mix(in srgb,var(--c),#fff 32%) 26%,#fff 26% 27.5%,var(--c) 27.5% 62%,#fff 62% 63.5%,color-mix(in srgb,var(--c),#000 26%) 63.5%);box-shadow:0 1px 1px rgb(var(--sh)/.3),0 8px 16px -3px rgb(var(--sh)/.45),inset 0 0 0 2px #fff}
+.moves .fan button{transition:transform .45s cubic-bezier(.2,1.5,.4,1)}.fan button:hover{transform:translateY(-10px)}.fan button[aria-pressed=true]{transform:translateY(-24px)}.fan::after{content:"";position:absolute;left:calc(50% - 7px);bottom:14px;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#aeb9ba 45%,#5d6a6c);box-shadow:0 2px 3px rgb(var(--sh)/.5)}
+#visit{display:grid;grid-template-columns:7fr 5fr;margin:clamp(64px,8vw,112px) 0;border:2px solid var(--ink)}#visit>div:first-child{padding:clamp(22px,3.4vw,44px)}#visit>div+div{border-left:2px solid var(--ink);display:grid}#visit>div+div p{display:grid;align-content:center;padding:16px clamp(18px,2.4vw,30px)}#visit>div+div p+p{border-top:2px solid var(--ink)}.proof{color:var(--mute);margin-top:12px}.phone{font-size:clamp(1.5rem,2.8vw,2.2rem);font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+.btn{background:linear-gradient(var(--ink),var(--ink)) 0 0/0 100% no-repeat var(--teal)}.btn:hover{background-color:var(--teal);background-size:100% 100%}
+@media(max-width:800px){.intro,.plan,#visit,.still .track{grid-template-columns:1fr}.moves .track{gap:20px}.moves .track figure{width:84vw}.moves .track .win{height:56svh}.moves .door{height:58svh}
+.moves .plan{align-content:center;gap:28px}.how h2{font-size:1.9rem}.moves .how ol{display:grid;margin-top:16px}.moves .how li{grid-area:1/1;opacity:0;transition:opacity .35s}.moves .how li.on{opacity:1}.plan>div{min-width:0}.room3{height:52svh;margin-inline:-20px}.fan{--len:124px}.decor{margin-top:14px}.decor .shade{margin-top:8px}#visit>div+div{border-left:0;border-top:2px solid var(--ink)}}
 </style></head><body><div class="wrap">
 <header><b>Neelkothi Interiors</b><a href="#visit">Visit us</a></header>
 <main>
-<section class="intro"><h1>Rooms planned around how you live</h1>
+<section class="intro"><h1 data-rise>Rooms planned around how you live</h1>
 <div><p>We design homes, kitchens, offices and restaurants in Jaipur. One team takes the room from the first drawing to the last light fitting.</p><a class="btn" href="#visit">Call the studio</a></div></section>
-<section class="rooms" aria-label="Rooms we design">
-<div class="stack">
-<figure class="on" id="r0"><img src="https://images.unsplash.com/photo-1639059790587-95625e6b764c?w=960&h=720&fit=crop&q=72&auto=format" srcset="https://images.unsplash.com/photo-1639059790587-95625e6b764c?w=480&h=360&fit=crop&q=72&auto=format 480w, https://images.unsplash.com/photo-1639059790587-95625e6b764c?w=960&h=720&fit=crop&q=72&auto=format 960w, https://images.unsplash.com/photo-1639059790587-95625e6b764c?w=1600&h=1200&fit=crop&q=72&auto=format 1600w" sizes="(max-width:800px) 100vw, 680px" width="960" height="720" alt="Living room with a blue-green wall, cane chairs and a patterned rug" fetchpriority="high"></figure>
-<figure id="r1"><img src="https://images.unsplash.com/photo-1688647063090-36f36f692d95?w=960&h=720&fit=crop&q=72&auto=format" srcset="https://images.unsplash.com/photo-1688647063090-36f36f692d95?w=480&h=360&fit=crop&q=72&auto=format 480w, https://images.unsplash.com/photo-1688647063090-36f36f692d95?w=960&h=720&fit=crop&q=72&auto=format 960w, https://images.unsplash.com/photo-1688647063090-36f36f692d95?w=1600&h=1200&fit=crop&q=72&auto=format 1600w" sizes="(max-width:800px) 100vw, 680px" width="960" height="720" alt="Open kitchen with a stone counter behind a grey velvet sofa" loading="lazy"></figure>
-<figure id="r2"><img src="https://images.unsplash.com/photo-1745301558339-44eb3217d5da?w=960&h=720&fit=crop&q=72&auto=format" srcset="https://images.unsplash.com/photo-1745301558339-44eb3217d5da?w=480&h=360&fit=crop&q=72&auto=format 480w, https://images.unsplash.com/photo-1745301558339-44eb3217d5da?w=960&h=720&fit=crop&q=72&auto=format 960w, https://images.unsplash.com/photo-1745301558339-44eb3217d5da?w=1600&h=1200&fit=crop&q=72&auto=format 1600w" sizes="(max-width:800px) 100vw, 680px" width="960" height="720" alt="Formal sitting room with a marble wall and carved screen" loading="lazy"></figure>
-<figure id="r3"><img src="https://images.unsplash.com/photo-1720247520881-672bc136da8a?w=960&h=720&fit=crop&q=72&auto=format" srcset="https://images.unsplash.com/photo-1720247520881-672bc136da8a?w=480&h=360&fit=crop&q=72&auto=format 480w, https://images.unsplash.com/photo-1720247520881-672bc136da8a?w=960&h=720&fit=crop&q=72&auto=format 960w, https://images.unsplash.com/photo-1720247520881-672bc136da8a?w=1600&h=1200&fit=crop&q=72&auto=format 1600w" sizes="(max-width:800px) 100vw, 680px" width="960" height="720" alt="Television wall in white stone with hidden lighting" loading="lazy"></figure>
 </div>
-<div class="pick">
-<button aria-pressed="true" data-show="r0"><strong>Living room</strong><p>Seating first, then light, then colour.</p></button>
-<button aria-pressed="false" data-show="r1"><strong>Kitchen</strong><p>Counters, storage and ventilation planned before finishes.</p></button>
-<button aria-pressed="false" data-show="r2"><strong>Drawing room</strong><p>For guests and festivals, with stone and carved screens.</p></button>
-<button aria-pressed="false" data-show="r3"><strong>Television wall</strong><p>Wiring hidden, lighting built in.</p></button>
-</div></section>
-<section class="how"><h2>From your floor plan to the finished room</h2>
-<ol><li><h3>We visit and measure</h3><p>You tell us how the room is used and what you want to spend.</p></li>
+<section class="door" aria-label="A finished living room"><img src="https://images.unsplash.com/photo-1639059790587-95625e6b764c?w=960&h=600&fit=crop&q=72&auto=format" srcset="https://images.unsplash.com/photo-1639059790587-95625e6b764c?w=480&h=300&fit=crop&q=72&auto=format 480w, https://images.unsplash.com/photo-1639059790587-95625e6b764c?w=960&h=600&fit=crop&q=72&auto=format 960w, https://images.unsplash.com/photo-1639059790587-95625e6b764c?w=1600&h=1000&fit=crop&q=72&auto=format 1600w" sizes="100vw" width="1600" height="1000" alt="Living room with a blue-green wall, cane chairs and a patterned rug" fetchpriority="high"><div class="leaf l" aria-hidden="true"><i></i></div><div class="leaf r" aria-hidden="true"><i></i></div></section>
+<section class="rooms" aria-label="Rooms we design"><div class="pin"><div class="track">
+<figure id="r0"><div class="win"><img src="https://images.unsplash.com/photo-1639059790587-95625e6b764c?w=960&h=720&fit=crop&q=72&auto=format" srcset="https://images.unsplash.com/photo-1639059790587-95625e6b764c?w=480&h=360&fit=crop&q=72&auto=format 480w, https://images.unsplash.com/photo-1639059790587-95625e6b764c?w=960&h=720&fit=crop&q=72&auto=format 960w, https://images.unsplash.com/photo-1639059790587-95625e6b764c?w=1600&h=1200&fit=crop&q=72&auto=format 1600w" sizes="(max-width:800px) 100vw, 1100px" width="1200" height="900" alt="Living room with a blue-green wall, cane chairs and a patterned rug" loading="lazy"></div><figcaption><strong>Living room</strong>Seating first, then light, then colour.</figcaption></figure>
+<figure id="r1"><div class="win"><img src="https://images.unsplash.com/photo-1688647063090-36f36f692d95?w=960&h=720&fit=crop&q=72&auto=format" srcset="https://images.unsplash.com/photo-1688647063090-36f36f692d95?w=480&h=360&fit=crop&q=72&auto=format 480w, https://images.unsplash.com/photo-1688647063090-36f36f692d95?w=960&h=720&fit=crop&q=72&auto=format 960w, https://images.unsplash.com/photo-1688647063090-36f36f692d95?w=1600&h=1200&fit=crop&q=72&auto=format 1600w" sizes="(max-width:800px) 100vw, 1100px" width="1200" height="900" alt="Open kitchen with a stone counter behind a grey velvet sofa" loading="lazy"></div><figcaption><strong>Kitchen</strong>Counters, storage and ventilation planned before finishes.</figcaption></figure>
+<figure id="r2"><div class="win"><img src="https://images.unsplash.com/photo-1745301558339-44eb3217d5da?w=960&h=720&fit=crop&q=72&auto=format" srcset="https://images.unsplash.com/photo-1745301558339-44eb3217d5da?w=480&h=360&fit=crop&q=72&auto=format 480w, https://images.unsplash.com/photo-1745301558339-44eb3217d5da?w=960&h=720&fit=crop&q=72&auto=format 960w, https://images.unsplash.com/photo-1745301558339-44eb3217d5da?w=1600&h=1200&fit=crop&q=72&auto=format 1600w" sizes="(max-width:800px) 100vw, 1100px" width="1200" height="900" alt="Formal sitting room with a marble wall and carved screen" loading="lazy"></div><figcaption><strong>Drawing room</strong>For guests and festivals, with stone and carved screens.</figcaption></figure>
+<figure id="r3"><div class="win"><img src="https://images.unsplash.com/photo-1720247520881-672bc136da8a?w=960&h=720&fit=crop&q=72&auto=format" srcset="https://images.unsplash.com/photo-1720247520881-672bc136da8a?w=480&h=360&fit=crop&q=72&auto=format 480w, https://images.unsplash.com/photo-1720247520881-672bc136da8a?w=960&h=720&fit=crop&q=72&auto=format 960w, https://images.unsplash.com/photo-1720247520881-672bc136da8a?w=1600&h=1200&fit=crop&q=72&auto=format 1600w" sizes="(max-width:800px) 100vw, 1100px" width="1200" height="900" alt="Television wall in white stone with hidden lighting" loading="lazy"></div><figcaption><strong>Television wall</strong>Wiring hidden, lighting built in.</figcaption></figure>
+</div></div></section>
+<section class="how"><div class="pin"><div class="wrap plan"><div><h2>From your floor plan to the finished room</h2>
+<div class="two"><ol><li><h3>We visit and measure</h3><p>You tell us how the room is used and what you want to spend.</p></li>
 <li><h3>You see it drawn</h3><p>Layouts, materials and colours, changed until you agree.</p></li>
-<li><h3>We build it</h3><p>Carpentry, electrical work, painting and furniture, run by one team.</p></li></ol></section>
-<section class="wide"><img src="https://images.unsplash.com/photo-1768144092684-c1a5dd6c7aad?w=960&h=457&fit=crop&q=72&auto=format" srcset="https://images.unsplash.com/photo-1768144092684-c1a5dd6c7aad?w=480&h=229&fit=crop&q=72&auto=format 480w, https://images.unsplash.com/photo-1768144092684-c1a5dd6c7aad?w=960&h=457&fit=crop&q=72&auto=format 960w, https://images.unsplash.com/photo-1768144092684-c1a5dd6c7aad?w=1600&h=762&fit=crop&q=72&auto=format 1600w" sizes="(max-width:1220px) 100vw, 1180px" width="1600" height="762" alt="Wood-panelled wall with a curved sofa and round brass tables" loading="lazy"></section>
+<li><h3>We build it</h3><p>Carpentry, electrical work, painting and furniture, run by one team.</p></li></ol><div class="decor off"><h3>Living room</h3><p>Sofa, rug and lamps around one table.</p><p class="shade" id="shade">Pick a wall colour</p><div class="fan" role="group" aria-labelledby="shade"></div></div></div></div>
+<div class="room3" role="img" aria-label="A 3D living room that is drawn as a plan, built and then decorated as you scroll"></div></div></div></section>
+<div class="wrap">
 <section id="visit"><div><h2>Bring your floor plan. We will start from there.</h2></div>
 <div><p><a class="phone num" href="#visit">+91 98XXX XXXXX</a></p><p><a href="#visit">Second floor, Ashok Marg<br>C-Scheme, Jaipur, Rajasthan</a></p><p class="num">Every day, 11 am to 7 pm</p></div></section>
 </main><footer>Sample project by <a href="https://builtbyayush.vercel.app/">Ayush</a>. The business, address and phone number are made up, and the photos are stock photos.</footer></div>
-<script>document.querySelectorAll('[data-show]').forEach(b=>b.onclick=()=>{
-b.parentElement.querySelectorAll('[data-show]').forEach(o=>o.setAttribute('aria-pressed',o===b));
-const t=document.getElementById(b.dataset.show);[...t.parentElement.children].forEach(f=>f.classList.toggle('on',f===t))});
+<script>const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ease=t=>t*t*(3-2*t),seg=(p,a,b)=>ease(clamp((p-a)/(b-a))),mix=(a,b,t)=>a+(b-a)*t;
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const still=document.documentElement.classList.contains('still'),tracks=[];let raf=0,last=0;
+// fn gets 0 to 1: how far a pinned section has been scrolled, or how far an ordinary one has crossed the screen. Eased, so wheel steps feel smooth
+function scrub(sel,fn,pinned=true){if(!still)$$(sel).forEach(el=>tracks.push({el,fn,pinned,cur:-1}))}
+function frame(t){const dt=clamp((t-last)/1000,.001,.05),k=1-Math.exp(-dt*10),vh=innerHeight;last=t;raf=0;
+const at=tracks.map(s=>{const r=s.el.getBoundingClientRect(),view=s.pinned?s.el.firstElementChild.offsetHeight:vh;
+return{to:clamp(s.pinned?-r.top/Math.max(1,r.height-view):(vh-r.top)/(r.height+vh)),far:r.bottom<-vh||r.top>vh*2}});
+let busy=false;tracks.forEach((s,i)=>{const{to,far}=at[i];s.cur=far||s.cur<0?to:s.cur+(to-s.cur)*k;if(Math.abs(to-s.cur)<.0004)s.cur=to;else busy=true;
+if(s.cur!==s.done){s.fn(s.cur,s.el);s.done=s.cur}});if(busy)wake()}
+function wake(){if(!raf)raf=requestAnimationFrame(frame)}
+addEventListener('scroll',wake,{passive:true});addEventListener('resize',()=>{tracks.forEach(s=>s.done=NaN);wake()});addEventListener('load',wake);
+// a pinned section with n stops. move(t) runs from 0 to n-1 and rests at each stop; its [data-show] buttons jump to a stop
+function walk(sel,n,move){const el=$(sel),b=$$('[data-show]',el),span=n-.6;let now=-1;if(still)return;
+b.forEach((x,i)=>x.onclick=()=>{const r=el.getBoundingClientRect();scrollTo({top:scrollY+r.top+(r.height-el.firstElementChild.offsetHeight)*(i+.2)/span,behavior:'smooth'})});
+scrub(sel,p=>{const x=p*span-.2,i=clamp(Math.floor(x),0,n-2),t=clamp(i+seg(x-i,.18,.82),0,n-1),j=Math.round(t);
+if(j!==now){now=j;el.dataset.at=j;b.forEach((x,i)=>x.setAttribute('aria-pressed',i===j));$$('[data-step]',el).forEach(s=>s.classList.toggle('on',+s.dataset.step===j))}move(t,el)})}
+// draws only while the canvas is on screen
+function loop(cv,draw){if(still)return;let on=false,id=0,then=0;const go=t=>{id=on?requestAnimationFrame(go):0;draw(t/1000,clamp((t-then)/1000,.001,.034));then=t};
+new IntersectionObserver(e=>{on=e.at(-1).isIntersecting;if(on&&!id)id=requestAnimationFrame(go)}).observe(cv)}
+function shader(cv,vs,fs,src,ready){const g=cv.getContext('webgl',{premultipliedAlpha:true,antialias:true});if(!g)return cv.remove();
+const p=g.createProgram();for(const[t,s]of[[g.VERTEX_SHADER,vs],[g.FRAGMENT_SHADER,fs]]){const o=g.createShader(t);g.shaderSource(o,'precision highp float;'+s);g.compileShader(o);if(!g.getShaderParameter(o,g.COMPILE_STATUS))throw Error(g.getShaderInfoLog(o));g.attachShader(p,o)}
+g.linkProgram(p);g.useProgram(p);const u=n=>g.getUniformLocation(p,n),im=new Image();im.crossOrigin='anonymous';im.onload=()=>{g.bindTexture(g.TEXTURE_2D,g.createTexture());g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL,1);
+g.texImage2D(g.TEXTURE_2D,0,g.RGB,g.RGB,g.UNSIGNED_BYTE,im);for(const[a,b]of[[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE],[g.TEXTURE_MIN_FILTER,g.LINEAR]])g.texParameteri(g.TEXTURE_2D,a,b);
+ready(g,u,im,p)};im.src=src;
+return{fit(){const d=Math.min(devicePixelRatio,1.5),w=Math.round(cv.clientWidth*d),h=Math.round(cv.clientHeight*d);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;g.viewport(0,0,w,h)}return w/h}}}
+{const f=$('footer'),b=document.createElement('button');b.className='mo';b.textContent=still?'Play motion':'Pause motion';b.onclick=()=>{try{localStorage.motion=still?'on':'off'}catch{}location.reload()};f.append(b)}
+if(!still)$$('h1[data-rise]').forEach(h=>{let i=0;const cut=n=>[...n.childNodes].forEach(c=>{if(c.nodeType===3)c.replaceWith(...c.textContent.split(/(\s+)/).filter(Boolean).map(w=>{if(!w.trim())return w;const s=document.createElement('span'),e=document.createElement('i');s.className='w';e.style.setProperty('--i',i++);e.textContent=w;s.append(e);return s}));else cut(c)});cut(h)});
+// turns a picture into a thick slab that floats: stacked slices give real edges, and it leans with the cursor and the scroll
+const lean={x:0,y:0,tx:0,ty:0,all:[]};
+function pop(sel,{side,base=-9,thick=14,step=3.2}){if(still)return;$$(sel).forEach(el=>{const box=['pop','sway','lean'].map(c=>{const d=document.createElement('div');d.className=c;return d}),r=getComputedStyle(el).borderRadius;
+el.before(box[0]);box[0].append(box[1]);box[1].append(box[2]);for(let i=thick;i>0;i--){const s=document.createElement('div');s.className='slab'+(i===thick?' cast':'');s.style.cssText=`background:${side};border-radius:${r};transform:translateZ(${-i*step}px)`;box[2].append(s)}box[2].append(el);
+const o={in:box[2],base,p:.5};lean.all.push(o);tracks.push({el:box[0],pinned:false,cur:-1,fn:p=>{o.p=p;leanTo()}})})}
+let leanId=0;function leanTo(){if(!leanId)leanId=requestAnimationFrame(leanStep)}
+function leanStep(){leanId=0;lean.x+=(lean.tx-lean.x)*.09;lean.y+=(lean.ty-lean.y)*.09;for(const o of lean.all)if(o.p>0&&o.p<1)o.in.style.transform=`rotateX(${((.5-o.p)*-16-lean.y*7).toFixed(2)}deg) rotateY(${(o.base+lean.x*11).toFixed(2)}deg)`;if(Math.abs(lean.tx-lean.x)+Math.abs(lean.ty-lean.y)>.002)leanTo()}
+if(!still)addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&lean.all.length){lean.tx=e.clientX/innerWidth*2-1;lean.ty=e.clientY/innerHeight*2-1;leanTo()}},{passive:true});
+// a row of choices: colours as dots, everything else as words. The chosen name is written after the label
+function picker(host,label,items,fn){host.className+=' pk';host.setAttribute('role','group');host.setAttribute('aria-label',label);const s=document.createElement('span'),say=n=>s.textContent=label+(items[0].c?': '+n:'');host.append(s);
+items.forEach((it,i)=>{const b=document.createElement('button');b.type='button';b.className=it.c?'dot':'word';if(it.c){b.style.setProperty('--c',it.c);b.setAttribute('aria-label',it.n)}else b.textContent=it.n;b.setAttribute('aria-pressed',!i);b.onclick=()=>{$$('button',host).forEach(o=>o.setAttribute('aria-pressed',o===b));say(it.n);fn(it)};host.append(b)});say(items[0].n)}
+
+scrub('.door',(p,el)=>el.style.setProperty('--o',seg(p,.3,.62).toFixed(4)),false);
+walk('.rooms',4,(t,el)=>{const tr=$('.track',el),f=[...tr.children],w=f[1].offsetLeft-f[0].offsetLeft,end=innerWidth-f[0].offsetWidth-f[0].offsetLeft;
+tr.style.transform=`translateX(${-t*w+Math.max(0,end)*t/3}px)`;f.forEach((x,i)=>{const d=clamp(i-t,-1.2,1.2);x.style.transform=`translateZ(${-Math.abs(d)*150}px) rotateY(${-d*20}deg)`;$('img',x).style.transform=`translateX(${-9+d*8}%)`})});
+{const L=$$('.how li'),box=$('.room3'),steps=$('.how ol'),decor=$('.decor');let at=0,now=0,R,dirty=1,mx=0,my=0,x=0,y=0;if(still){L.forEach(l=>l.className='on');decor.classList.remove('off');at=1}
+// a paint shop's shade cards: seven strips on one rivet. Each room remembers its own colour
+const cards=[['Lagoon','#5f8f92'],['Sage','#8d9f83'],['Terracotta','#c0714e'],['Mustard','#c99f55'],['Midnight','#34506b'],['Rose clay','#c79a90'],['Chalk','#e4ded2']],fan=$('.fan'),pick=[0,2,1],
+rooms=[['Living room','Sofa, rug and lamps around one table.'],['Bedroom','Drawers and soft light by the bed.'],['Dining room','Six seats, low lamps and a sideboard.']];
+const mark=()=>[...fan.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===pick[now])),coat=()=>{mark();$('#shade').textContent='Wall colour: '+cards[pick[now]][0];if(R){R.paint(cards[pick[now]][1]);if(still){R.step(9);R.draw()}}};
+cards.forEach(([n,c],i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',n);b.style.cssText=`--c:${c};--a:${(i-3)*17}deg`;b.onclick=()=>{pick[now]=i;coat()};fan.append(b)});mark();
+scrub('.how',p=>{at=p<.5?p*2:1+(p-.5)*4;dirty=1;const n=at<.15?0:at<.33?1:2,d=at>.86,q=at<1.27?0:at<2.27?1:2;L.forEach((l,i)=>l.classList.toggle('on',i===n));steps.classList.toggle('off',d);decor.classList.toggle('off',!d);
+if(q!==now){now=q;$('h3',decor).textContent=rooms[q][0];$('p',decor).textContent=rooms[q][1];coat()}});
+const build=()=>import('./room.js').then(m=>m.room(box)).then(a=>{R=a;if(now)coat();R.set(at);R.draw();
+if(still)addEventListener('resize',()=>R.draw());else loop(box,(t,dt)=>{const k=1-Math.exp(-dt*5);if(Math.abs(mx-x)+Math.abs(my-y)>.0005){x+=(mx-x)*k;y+=(my-y)*k;R.look(x,y);dirty=1}if(R.step(dt))dirty=1;if(dirty||box.clientWidth!==box.w||box.clientHeight!==box.h){box.w=box.clientWidth;box.h=box.clientHeight;dirty=0;R.set(at);R.draw()}})})
+.catch(()=>box.innerHTML='<img src="https://images.unsplash.com/photo-1768144092684-c1a5dd6c7aad?w=1000&h=700&fit=crop&q=72&auto=format" alt="Wood-panelled wall with a curved sofa and round brass tables">');
+if(document.readyState==='complete')build();else addEventListener('load',build);
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mx=(e.clientX/innerWidth-.5)*.5;my=(e.clientY/innerHeight-.5)*.22}},{passive:true})}
 </script></body></html>
