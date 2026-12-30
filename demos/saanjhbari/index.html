@@ -35,6 +35,9 @@ canvas{display:block}.still canvas{display:none}
 .pk .dot{width:44px;display:grid;place-items:center}.pk .dot::before{content:"";width:28px;height:28px;border-radius:50%;background:var(--c);box-shadow:inset 0 -5px 8px rgb(0 0 0/.28),inset 0 4px 6px rgb(255 255 255/.35),0 4px 8px rgb(var(--sh)/.35);transition:scale .4s cubic-bezier(.3,1.6,.5,1),outline-color .2s;outline:2px solid transparent;outline-offset:3px}
 .pk .dot:hover::before{scale:1.16}.pk .dot[aria-pressed=true]::before{scale:1.08;outline-color:currentColor}.pk .word{padding-right:18px;font-weight:600;opacity:.75}.pk .word:hover,.pk .word[aria-pressed=true]{opacity:1}.pk .word[aria-pressed=true]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.35em}
 .moves .btn{transition:background .25s,color .25s,scale .3s cubic-bezier(.3,1.6,.5,1),rotate .4s cubic-bezier(.3,1.6,.5,1),background-size .45s cubic-bezier(.16,1,.3,1),background-position .7s cubic-bezier(.16,1,.3,1),outline-offset .3s,box-shadow .4s}.moves .btn:active{scale:.95}
+.mon{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.mon strong{font-size:1.25rem}.mon button{width:46px;height:46px;padding:0;border:0;background:none;border-radius:50%;display:grid;place-items:center}.mon svg{width:10px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.mon button:disabled{opacity:.3;cursor:default}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}.days span{font-size:16px;font-weight:600;padding:4px 0}.days button{min-width:0;min-height:44px;padding:0;border:0;background:none;font-weight:600;transition:scale .3s cubic-bezier(.3,1.6,.5,1)}.days button:active{scale:.88}.days button:disabled{opacity:.38;cursor:default;scale:1}
+fieldset{border:0;padding:0;margin:0;min-width:0}legend{padding:0;font-weight:600}.opts input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}.opts label{position:relative;margin:0;cursor:pointer}
 
 :root{--sh:40 8 32;--bg:#fbeceb;--ink:#35102e;--mute:#6b4360;--line:#dfc0c6;--pink:#a11d55;--err:#b3261e}
 body{background:var(--bg);color:var(--ink);font:500 18px/1.6 Hind,sans-serif}
@@ -57,18 +60,20 @@ h1{font-size:clamp(3rem,13vw,9.5rem);line-height:.95;white-space:nowrap}h2{font-
 .has dl{display:grid;grid-template-columns:1fr 1fr;gap:28px 24px}.has dt{font-weight:600;font-size:1.3rem;line-height:1.3}.has dd{color:var(--mute);max-width:34ch}
 .ask{background:var(--ink);color:var(--bg)}.ask :focus-visible{outline-color:#fff}
 .ask>div{display:grid;grid-template-columns:4fr 8fr;gap:24px;padding:clamp(56px,7vw,104px) 0;align-items:start}
-form{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px}form .full{grid-column:1/-1}
+form{display:grid;grid-template-columns:1fr 1fr;gap:32px 24px}form .full{grid-column:1/-1}
 label{display:block;font-weight:600}
-input,select{width:100%;min-height:52px;font-size:18px;border:0;border-radius:6px;padding:0 14px;background:var(--bg);color:var(--ink);appearance:none}
-select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%2335102e' stroke-width='2.5'%3E%3Cpath d='M1 1l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:44px}
+input{width:100%;min-height:52px;font-size:18px;border:0;border-radius:6px;padding:0 14px;background:var(--bg);color:var(--ink);appearance:none}
 .err{color:#ff9d94;font-weight:600;min-height:1.6em}
 input[aria-invalid=true]{outline:3px solid #ff9d94}
+.lab{font-weight:600}#d{margin-top:6px;padding:14px 16px 18px;background:var(--bg);color:var(--ink);border-radius:8px}#d[aria-invalid=true]{outline:3px solid #ff9d94}.mon button:hover:not(:disabled),.days button:hover:not(:disabled){background:#f2d3da}.days button{border-radius:50vw 50vw 4px 4px}.days button[aria-pressed=true]{background:var(--pink)!important;color:#fff}#d :focus-visible{outline-color:var(--ink);outline-offset:1px}
+.opts>div{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:10px}.opts span{display:grid;align-items:end;justify-items:center;height:148px;padding:44px 12px 16px;border-radius:50vw 50vw 6px 6px;box-shadow:inset 0 0 0 2px #b98aa0;font:500 1.2rem/1.2 Kalnia,serif;text-align:center;transition:background .3s,box-shadow .3s,translate .5s cubic-bezier(.16,1,.3,1)}.opts label:hover span{translate:0 -4px;box-shadow:inset 0 0 0 2px var(--bg)}.opts input:checked+span{background:var(--pink);color:#fff;box-shadow:inset 0 0 0 2px var(--pink),inset 0 0 0 7px var(--ink),inset 0 0 0 8px #f0b9cb}.opts input:focus-visible+span{outline:3px solid #fff;outline-offset:4px}
 #done{margin-top:12px;min-height:1.6em}
 #visit{width:min(100% - 40px,620px);margin:clamp(64px,8vw,112px) auto;padding:clamp(150px,24vw,210px) clamp(20px,5vw,56px) 56px;text-align:center;background:#fff8f6;border-radius:50vw 50vw 8px 8px;box-shadow:inset 0 0 0 10px #fff8f6,inset 0 0 0 12px #c98a9f,0 30px 60px -18px rgb(var(--sh)/.4)}#visit h2{font-size:clamp(1.9rem,4vw,2.9rem)}#visit>div+div{margin-top:22px}#visit p+p{margin-top:12px}.proof{color:var(--mute);margin-top:12px}
 .phone{font:500 clamp(1.6rem,4vw,2.5rem)/1.1 Hind,sans-serif;white-space:nowrap}
 .btn{background:radial-gradient(circle at 50% 120%,var(--ink) 50%,transparent 51%) 50% 100%/0 0 no-repeat var(--pink)}.btn:hover{background-color:var(--pink);background-size:260% 260%}
 footer{padding:20px 0 32px;font-size:16px;color:var(--mute);border-top:1px solid var(--line)}
 @media(max-width:800px){.name,.has,.ask>div{grid-template-columns:1fr}.pic img,.moves .pic img{height:56svh}}
+@media(max-width:640px){.opts>div{grid-template-columns:1fr 1fr}form{grid-template-columns:1fr}#d{padding:10px 8px 12px}}
 @media(max-width:520px){.has dl,form{grid-template-columns:1fr}}
 </style></head><body>
 <div class="pic"><img src="https://images.unsplash.com/photo-1708606811579-23b18fc48007?w=960&h=540&fit=crop&q=72&auto=format" srcset="https://images.unsplash.com/photo-1708606811579-23b18fc48007?w=480&h=270&fit=crop&q=72&auto=format 480w, https://images.unsplash.com/photo-1708606811579-23b18fc48007?w=960&h=540&fit=crop&q=72&auto=format 960w, https://images.unsplash.com/photo-1708606811579-23b18fc48007?w=1600&h=900&fit=crop&q=72&auto=format 1600w" sizes="100vw" width="1600" height="900" alt="Hall set for a wedding with red drapes, a flower mandap and a chandelier" fetchpriority="high"><canvas aria-hidden="true"></canvas></div>
@@ -81,11 +86,11 @@ footer{padding:20px 0 32px;font-size:16px;color:var(--mute);border-top:1px solid
 <section class="wrap has"><h2>All in one place</h2><dl><div><dt>The hall</dt><dd>Set up for your function and your guest list.</dd></div><div><dt>Food</dt><dd>A menu planned with your family.</dd></div><div><dt>Decoration</dt><dd>Stage, flowers and lighting to suit each function.</dd></div><div><dt>Rooms</dt><dd>Rooms for family and guests who are staying.</dd></div></dl></section>
 <section class="ask" id="dates"><div class="wrap"><h2>Is your date free?</h2>
 <form id="f" novalidate data-wa="">
-<div><label for="n">Your name</label><input id="n" autocomplete="name" aria-describedby="ne"><p class="err" id="ne" role="alert"></p></div>
-<div><label for="d">Date</label><input id="d" type="date" class="num" aria-describedby="de"><p class="err" id="de" role="alert"></p></div>
-<div><label for="w">Function</label><select id="w"><option>Full wedding</option><option>Mehendi or sangeet</option><option>Reception</option><option>Birthday or company event</option></select><p class="err"></p></div>
-<div><label for="g">Guests, roughly</label><input id="g" class="num" inputmode="numeric" aria-describedby="ge"><p class="err" id="ge" role="alert"></p></div>
-<div class="full"><button class="btn">Ask on WhatsApp</button><p id="done" role="status"></p></div></form></div></section>
+<fieldset class="opts full"><legend>What are you planning?</legend><div><label><input type="radio" name="w" value="full wedding" checked><span>Full wedding</span></label><label><input type="radio" name="w" value="mehendi or sangeet"><span>Mehendi or sangeet</span></label><label><input type="radio" name="w" value="reception"><span>Reception</span></label><label><input type="radio" name="w" value="birthday or company event"><span>Birthday or company event</span></label></div></fieldset>
+<div class="date"><p class="lab" id="dl">Date</p><div id="d" role="group" aria-labelledby="dl" aria-describedby="de"></div><p class="err" id="de" role="alert"></p></div>
+<div class="who"><label for="n">Your name</label><input id="n" autocomplete="name" aria-describedby="ne"><p class="err" id="ne" role="alert"></p>
+<label for="g">Guests, roughly</label><input id="g" class="num" inputmode="numeric" aria-describedby="ge"><p class="err" id="ge" role="alert"></p>
+<button class="btn">Ask on WhatsApp</button><p id="done" role="status"></p></div></form></div></section>
 <section class="wrap" id="visit"><div><h2>Come and see it</h2></div><div><p><a class="phone num" href="#visit">+91 98XXX XXXXX</a></p><p><a href="#visit">Kolar Road<br>Bhopal, Madhya Pradesh</a></p><p class="num">Visits every day, 10 am to 8 pm</p></div></section>
 </main><footer class="wrap">Sample project by <a href="https://builtbyayush.vercel.app/">Ayush</a>. The business, address and phone number are made up, and the photos are stock photos.</footer>
 <script>const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ease=t=>t*t*(3-2*t),seg=(p,a,b)=>ease(clamp((p-a)/(b-a))),mix=(a,b,t)=>a+(b-a)*t;
@@ -159,6 +164,19 @@ for(const [i,m,test] of rules){const t=test(val(i));el(m).textContent=t;el(i).se
 if(bad){el('done').textContent='';return bad.focus()}
 if(f.dataset.wa){window.open('https://wa.me/'+f.dataset.wa+'?text='+encodeURIComponent(text()),'_blank','noopener');el('done').textContent='WhatsApp is opening with your message.'}
 else el('done').textContent='This is a sample site, so nothing was sent.'}}
+// a month calendar. On a button it opens as a card; on a plain element it is always open. The chosen day sits in el.value as yyyy-mm-dd
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,day=(v,o={day:'numeric',month:'long',year:'numeric'})=>new Date(v+'T12:00').toLocaleDateString('en-IN',o);
+function calendar(id,err){const at=el(id),pop=at.tagName==='BUTTON',box=pop?document.createElement('div'):at,now=today();let cur=now,view=now.slice(0,7);at.value='';box.classList.add('cal');
+if(pop){at.after(box);box.hidden=true;box.setAttribute('role','dialog');box.setAttribute('aria-label','Choose a date');at.setAttribute('aria-expanded',false)}
+const show=o=>{box.hidden=!o;at.setAttribute('aria-expanded',o);if(o){draw();focus()}},focus=()=>$('[tabindex="0"]',box).focus(),
+go=(v,f)=>{cur=v<now?now:v;view=cur.slice(0,7);draw();if(f)focus()},month=n=>{const d=new Date(view+'-01T12:00');d.setMonth(d.getMonth()+n);view=iso(d).slice(0,7);cur=view===now.slice(0,7)?now:iso(d);draw()};
+const pick=v=>{at.value=cur=v;at.setAttribute('aria-invalid',false);el(err).textContent='';if(pop){at.textContent=day(v,{weekday:'long',day:'numeric',month:'long',year:'numeric'});show(false);at.focus()}else go(v,true)};
+function draw(){const a=new Date(view+'-01T12:00'),lead=(a.getDay()+6)%7,n=new Date(a.getFullYear(),a.getMonth()+1,0).getDate();
+box.innerHTML=`<div class="mon"><button type="button" data-m="-1" aria-label="Previous month"${view===now.slice(0,7)?' disabled':''}><svg viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2 2 10l8 8"/></svg></button><strong aria-live="polite">${day(view+'-01',{month:'long',year:'numeric'})}</strong><button type="button" data-m="1" aria-label="Next month"><svg viewBox="0 0 12 20" aria-hidden="true"><path d="m2 2 8 8-8 8"/></svg></button></div><div class="days num">${['Mo','Tu','We','Th','Fr','Sa','Su'].map(x=>`<span aria-hidden="true">${x}</span>`).join('')}${Array.from({length:n},(_,i)=>{const v=`${view}-${String(i+1).padStart(2,'0')}`;return`<button type="button" data-d="${v}" tabindex="${v===cur?0:-1}" aria-label="${day(v,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}" aria-pressed="${v===at.value}"${v<now?' disabled':''}${i?'':` style="grid-column:${lead+1}"`}>${i+1}</button>`}).join('')}</div>`}
+box.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.m){month(+b.dataset.m);const s=$(`[data-m="${b.dataset.m}"]`,box);s.disabled?focus():s.focus()}else pick(b.dataset.d)};
+box.onkeydown=e=>{const k={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[e.key];if(e.key==='Escape'&&pop){show(false);at.focus()}else if(e.target.dataset.d&&(k||/^Page/.test(e.key))){e.preventDefault();const d=new Date(cur+'T12:00');k?d.setDate(d.getDate()+k):d.setMonth(d.getMonth()+(e.key==='PageUp'?-1:1));go(iso(d),true)}};
+if(pop){at.onclick=()=>show(box.hidden);document.addEventListener('pointerdown',e=>{if(!box.hidden&&!box.contains(e.target)&&e.target!==at)show(false)});box.addEventListener('focusout',e=>{if(e.relatedTarget&&!box.contains(e.relatedTarget)&&e.relatedTarget!==at)show(false)})}else{at.focus=focus;draw()}}
 
-ask([['n','ne',v=>v?'':'Please write your name.'],['d','de',v=>!v?'Please choose a date.':v<today()?'That date has passed. Please choose a later one.':''],['g','ge',v=>/^[1-9]\d{0,4}$/.test(v)?'':'Please write a number, such as 300.']],
-()=>`Hello, I am ${val('n')}. Is ${val('d')} free? Function: ${val('w').toLowerCase()}, about ${val('g')} guests.`)</script></body></html>
+calendar('d','de');
+ask([['d','de',v=>!v?'Please choose a date.':v<today()?'That date has passed. Please choose a later one.':''],['n','ne',v=>v?'':'Please write your name.'],['g','ge',v=>/^[1-9]\d{0,4}$/.test(v)?'':'Please write a number, such as 300.']],
+()=>`Hello, I am ${val('n')}. Is ${day(val('d'))} free? Function: ${el('f').elements.w.value}, about ${val('g')} guests.`)</script></body></html>
