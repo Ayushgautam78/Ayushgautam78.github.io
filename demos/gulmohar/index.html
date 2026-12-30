@@ -40,6 +40,7 @@ canvas{display:block}.still canvas{display:none}
 fieldset{border:0;padding:0;margin:0;min-width:0}legend{padding:0;font-weight:600}.opts input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}.opts label{position:relative;margin:0;cursor:pointer}
 
 :root{--sh:60 30 10;--green:#0e4636;--deep:#083126;--sun:#f5a32a;--maroon:#5a1024;--paper:#fffaf1;--ink:#2a1510;--mute:#674f43;--err:#b3261e}
+html{scrollbar-color:var(--sun) var(--deep)}
 body{background:var(--paper);color:var(--ink);font:500 18px/1.55 'Baloo 2',sans-serif}
 ::selection{background:var(--sun);color:var(--ink)}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
@@ -90,7 +91,7 @@ footer{padding:20px 0 32px;font-size:16px;color:var(--mute);}
 <img src="https://images.unsplash.com/photo-1767955694884-d4bf352c23c2?w=960&h=1440&fit=crop&q=72&auto=format" srcset="https://images.unsplash.com/photo-1767955694884-d4bf352c23c2?w=480&h=720&fit=crop&q=72&auto=format 480w, https://images.unsplash.com/photo-1767955694884-d4bf352c23c2?w=960&h=1440&fit=crop&q=72&auto=format 960w, https://images.unsplash.com/photo-1767955694884-d4bf352c23c2?w=1600&h=2400&fit=crop&q=72&auto=format 1600w" sizes="(max-width:760px) 100vw, 540px" width="960" height="1440" alt="Bride in an orange lehenga with maroon mango patterns and a maroon dupatta" fetchpriority="high"></div></div></div>
 <div class="hem" aria-hidden="true"></div>
 <main>
-<section class="colour"><div class="pin"><div class="wrap head"><h2>Start with the colour</h2><p><span class="spin">Spin the stand and stop at the one you have in mind. </span>We will show you what we have in it when you come in.</p></div><div class="ring"><div class="turn">
+<section class="colour"><div class="pin"><div class="wrap head"><h2>Start with the colour</h2><p><span class="spin">Spin the stand and stop at the one you have in mind. </span>We will show you what we have in it when you come in.</p></div><div class="ring" data-pan><div class="turn">
 <figure data-n="Deep red"><img src="https://images.unsplash.com/photo-1668371679302-a8ec781e876e?w=960&h=1440&fit=crop&q=72&auto=format" srcset="https://images.unsplash.com/photo-1668371679302-a8ec781e876e?w=480&h=720&fit=crop&q=72&auto=format 480w, https://images.unsplash.com/photo-1668371679302-a8ec781e876e?w=960&h=1440&fit=crop&q=72&auto=format 960w, https://images.unsplash.com/photo-1668371679302-a8ec781e876e?w=1600&h=2400&fit=crop&q=72&auto=format 1600w" sizes="300px" width="960" height="1440" alt="Woman in a deep red lehenga outdoors" loading="lazy" decoding="async"></figure>
 <figure data-n="Rose pink"><img src="https://images.unsplash.com/photo-1794893552686-6dcb717f20df?w=960&h=1440&fit=crop&q=72&auto=format" srcset="https://images.unsplash.com/photo-1794893552686-6dcb717f20df?w=480&h=720&fit=crop&q=72&auto=format 480w, https://images.unsplash.com/photo-1794893552686-6dcb717f20df?w=960&h=1440&fit=crop&q=72&auto=format 960w, https://images.unsplash.com/photo-1794893552686-6dcb717f20df?w=1600&h=2400&fit=crop&q=72&auto=format 1600w" sizes="300px" width="960" height="1440" alt="Pink embroidered lehenga with a matching veil" loading="lazy" decoding="async"></figure>
 <figure data-n="Orange"><img src="https://images.unsplash.com/photo-1767955694884-d4bf352c23c2?w=960&h=1440&fit=crop&q=72&auto=format" srcset="https://images.unsplash.com/photo-1767955694884-d4bf352c23c2?w=480&h=720&fit=crop&q=72&auto=format 480w, https://images.unsplash.com/photo-1767955694884-d4bf352c23c2?w=960&h=1440&fit=crop&q=72&auto=format 960w, https://images.unsplash.com/photo-1767955694884-d4bf352c23c2?w=1600&h=2400&fit=crop&q=72&auto=format 1600w" sizes="300px" width="960" height="1440" alt="Orange and maroon lehenga with heavy embroidery" loading="lazy" decoding="async"></figure>
@@ -143,6 +144,16 @@ if(!still)addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&lean.al
 function picker(host,label,items,fn){host.className+=' pk';host.setAttribute('role','group');host.setAttribute('aria-label',label);const s=document.createElement('span'),say=n=>s.textContent=label+(items[0].c?': '+n:'');host.append(s);
 items.forEach((it,i)=>{const b=document.createElement('button');b.type='button';b.className=it.c?'dot':'word';if(it.c){b.style.setProperty('--c',it.c);b.setAttribute('aria-label',it.n)}else b.textContent=it.n;b.setAttribute('aria-pressed',!i);b.onclick=()=>{$$('button',host).forEach(o=>o.setAttribute('aria-pressed',o===b));say(it.n);fn(it)};host.append(b)});say(items[0].n)}
 
+// the mouse wheel glides instead of jumping, and dragging up or down on a [data-pan] part (one that also turns sideways) scrolls the page. Phones keep their own scrolling
+function glide(){if(!matchMedia('(pointer:fine)').matches)return;let cur=0,to=0,id=0,then=0;
+const stop=()=>{cancelAnimationFrame(id);id=0},room=(n,d)=>{for(;n&&n!==document.body;n=n.parentElement)if(n.scrollHeight>n.clientHeight+1&&/auto|scroll/.test(getComputedStyle(n).overflowY)&&(d<0?n.scrollTop>0:n.scrollTop+n.clientHeight<n.scrollHeight-1))return true};
+const step=t=>{const dt=Math.min(.05,Math.max(.001,(t-then)/1000));then=t;cur+=(to-cur)*(1-Math.exp(-dt*9));if(Math.abs(to-cur)<.4)cur=to;scrollTo({top:cur,behavior:'instant'});id=cur===to?0:requestAnimationFrame(step)};
+addEventListener('wheel',e=>{if(e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)||room(e.target,e.deltaY))return;e.preventDefault();if(!id)cur=to=scrollY;
+to=Math.max(0,Math.min(document.documentElement.scrollHeight-innerHeight,to+e.deltaY*(e.deltaMode===1?36:1)));if(!id){then=performance.now();id=requestAnimationFrame(step)}},{passive:false});
+addEventListener('scroll',()=>{if(id&&Math.abs(scrollY-cur)>3)stop()},{passive:true});['keydown','pointerdown','click'].forEach(n=>addEventListener(n,stop));
+let y=null,x=0,way=0;addEventListener('pointerdown',e=>{x=e.clientX;way=0;y=e.pointerType==='mouse'&&e.button===0&&e.target.closest('[data-pan]')&&!e.target.closest('a,button,input')?e.clientY:null});
+addEventListener('pointermove',e=>{if(y===null)return;if(!e.buttons){y=null;return}const a=Math.abs(e.clientX-x),b=Math.abs(e.clientY-y);if(!way){if(a+b<6)return;way=b>a?1:-1}if(way<0)return;scrollTo({top:scrollY+y-e.clientY,behavior:'instant'});y=e.clientY})}
+if(!still)glide();
 let liked='';
 if(!still){
 // eight cards on a turning stand. Drag to spin it; it always settles with one card facing you
@@ -150,6 +161,7 @@ if(!still){
 const floor=document.createElement('div');floor.className='floor';turn.prepend(floor);
 let off=0,cur=0,vel=0,down=null,from=0,sc=0,face=-1,hand=false,moved=0;scrub('.colour',p=>sc=-p*180);
 ring.onpointerdown=e=>{down=e.clientX;from=e.clientX;moved=0;hand=true;ring.setPointerCapture(e.pointerId)};ring.onpointermove=e=>{if(down===null)return;const d=(e.clientX-down)/ring.clientWidth*(innerWidth<760?230:300);down=e.clientX;off+=d;vel=mix(vel,d*60,.4);moved+=Math.abs(d)};
+ring.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();hand=true;vel=clamp(vel-e.deltaX*1.5,-260,260)},{passive:false});
 ring.onpointerup=ring.onpointercancel=e=>{if(down===null)return;down=null;if(moved<2&&e.type==='pointerup'){const x=(e.clientX-innerWidth/2)/turn.offsetWidth;if(Math.abs(x)>.6)off-=45*Math.sign(x)}};
 loop(ring,(t,dt)=>{if(down===null){off+=vel*dt;vel*=Math.exp(-dt*2.2)}const raw=sc+off,free=down!==null||Math.abs(vel)>50,to=free?raw:Math.round(raw/45)*45;cur+=(to-cur)*(1-Math.exp(-dt*(free?16:5)));
 const R=turn.offsetWidth*1.42,sp=clamp((to-cur)*.35+vel*.02,-12,12);turn.style.transform=`translateZ(${-R}px) rotateX(-9deg) rotateY(${cur}deg)`;

@@ -12,7 +12,7 @@
 <style>
   :root{--bg:#f1efe9;--card:#fff;--ink:#15203d;--mut:#56607a;--line:#e7e3dc;--sea:#1f766e;--seaL:#dcefeb;--blush:#f6e4dd;--porc:#f3efe6;--r:26px;--pad:clamp(20px,4.2vw,64px);--ease:cubic-bezier(.2,.7,.2,1);--spring:cubic-bezier(.34,1.4,.5,1)}
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth;scroll-padding-top:90px}
+  html{scrollbar-color:var(--sea) var(--bg);scroll-behavior:smooth;scroll-padding-top:90px}
   body{background:var(--bg);color:var(--ink);font:400 17px/1.6 "Libre Franklin",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
   ::selection{background:var(--seaL);color:var(--ink)}
   img{display:block;max-width:100%}
@@ -493,7 +493,7 @@
     <p class="status" id="status" data-r style="--d:540ms"><i></i><span>Open six days a week</span></p>
   </div>
   <div class="deckw" data-r style="--d:200ms">
-    <div class="deck" id="deck" tabindex="0" role="region" aria-roledescription="carousel" aria-label="What we do. Drag a card away, or use the arrow keys.">
+    <div class="deck" id="deck" data-pan tabindex="0" role="region" aria-roledescription="carousel" aria-label="What we do. Drag a card away, or use the arrow keys.">
         <article class="dk" style="--c:#ffffff" aria-roledescription="card" aria-label="1 of 5: Check-up and clean">
           <div class="face">
             <div class="dk-img"><img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=800&q=75&auto=format&fit=crop" alt="A bright treatment room" width="800" height="600" draggable="false"></div>
@@ -704,7 +704,7 @@
 
 <footer>
   <span>Linden Dental, 14 Linden Road</span>
-  <span>Demo site by <a href="../../">Ayush</a>. Photos from Unsplash.</span>
+  <span>Demo site by <a href="../../3d.html">Ayush</a>. Photos from Unsplash.</span>
 </footer>
 
 <div class="bar" id="bar"><a class="btn" href="#book">Book a visit</a><a class="btn line" href="tel:+15550142290"><svg><use href="#phone"/></svg>Call</a></div>
@@ -831,6 +831,7 @@ const endDrag = e => {
   if (Math.abs(dx) > 110 || (fast && Math.abs(dx) > 30)) flyNext(Math.sign(dx), dy * .35 + 'px');
   else { c.classList.remove('drag'); c.style.transform = ''; } // spring back
 };
+let slide = 0; deckEl.addEventListener('wheel', e => { if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; e.preventDefault(); if (busy) return; slide += e.deltaX; if (Math.abs(slide) > 90) { flyNext(-Math.sign(slide)); slide = 0; } }, { passive: false });
 deckEl.addEventListener('pointerup', endDrag);
 deckEl.addEventListener('pointercancel', endDrag);
 deckEl.addEventListener('pointerleave', () => dks.forEach(c => { const f = c.querySelector('.face'); f.style.setProperty('--rx', '0deg'); f.style.setProperty('--ry', '0deg'); }));
@@ -1056,6 +1057,17 @@ if (finePointer && !reduce) $$('[data-tilt]').forEach(el => {
   el.addEventListener('pointerleave', () => { el.style.transform = ''; out = setTimeout(() => el.classList.remove('tilting'), 400); });
 });
 })();
+// same as demos/_src/glide.js
+// the mouse wheel glides instead of jumping, and dragging up or down on a [data-pan] part (one that also turns sideways) scrolls the page. Phones keep their own scrolling
+function glide(){if(!matchMedia('(pointer:fine)').matches)return;let cur=0,to=0,id=0,then=0;
+const stop=()=>{cancelAnimationFrame(id);id=0},room=(n,d)=>{for(;n&&n!==document.body;n=n.parentElement)if(n.scrollHeight>n.clientHeight+1&&/auto|scroll/.test(getComputedStyle(n).overflowY)&&(d<0?n.scrollTop>0:n.scrollTop+n.clientHeight<n.scrollHeight-1))return true};
+const step=t=>{const dt=Math.min(.05,Math.max(.001,(t-then)/1000));then=t;cur+=(to-cur)*(1-Math.exp(-dt*9));if(Math.abs(to-cur)<.4)cur=to;scrollTo({top:cur,behavior:'instant'});id=cur===to?0:requestAnimationFrame(step)};
+addEventListener('wheel',e=>{if(e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)||room(e.target,e.deltaY))return;e.preventDefault();if(!id)cur=to=scrollY;
+to=Math.max(0,Math.min(document.documentElement.scrollHeight-innerHeight,to+e.deltaY*(e.deltaMode===1?36:1)));if(!id){then=performance.now();id=requestAnimationFrame(step)}},{passive:false});
+addEventListener('scroll',()=>{if(id&&Math.abs(scrollY-cur)>3)stop()},{passive:true});['keydown','pointerdown','click'].forEach(n=>addEventListener(n,stop));
+let y=null,x=0,way=0;addEventListener('pointerdown',e=>{x=e.clientX;way=0;y=e.pointerType==='mouse'&&e.button===0&&e.target.closest('[data-pan]')&&!e.target.closest('a,button,input')?e.clientY:null});
+addEventListener('pointermove',e=>{if(y===null)return;if(!e.buttons){y=null;return}const a=Math.abs(e.clientX-x),b=Math.abs(e.clientY-y);if(!way){if(a+b<6)return;way=b>a?1:-1}if(way<0)return;scrollTo({top:scrollY+y-e.clientY,behavior:'instant'});y=e.clientY})}
+glide();
 </script>
 </body>
 </html>

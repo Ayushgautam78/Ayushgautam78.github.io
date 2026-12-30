@@ -40,6 +40,7 @@ canvas{display:block}.still canvas{display:none}
 fieldset{border:0;padding:0;margin:0;min-width:0}legend{padding:0;font-weight:600}.opts input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}.opts label{position:relative;margin:0;cursor:pointer}
 
 :root{--sh:40 8 32;--bg:#fbeceb;--ink:#35102e;--mute:#6b4360;--line:#dfc0c6;--pink:#a11d55;--err:#b3261e}
+html{scrollbar-color:var(--pink) var(--bg)}
 body{background:var(--bg);color:var(--ink);font:500 18px/1.6 Hind,sans-serif}
 ::selection{background:var(--pink);color:#fff}
 :focus-visible{outline:3px solid var(--pink);outline-offset:3px}
@@ -135,6 +136,16 @@ if(!still)addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&lean.al
 function picker(host,label,items,fn){host.className+=' pk';host.setAttribute('role','group');host.setAttribute('aria-label',label);const s=document.createElement('span'),say=n=>s.textContent=label+(items[0].c?': '+n:'');host.append(s);
 items.forEach((it,i)=>{const b=document.createElement('button');b.type='button';b.className=it.c?'dot':'word';if(it.c){b.style.setProperty('--c',it.c);b.setAttribute('aria-label',it.n)}else b.textContent=it.n;b.setAttribute('aria-pressed',!i);b.onclick=()=>{$$('button',host).forEach(o=>o.setAttribute('aria-pressed',o===b));say(it.n);fn(it)};host.append(b)});say(items[0].n)}
 
+// the mouse wheel glides instead of jumping, and dragging up or down on a [data-pan] part (one that also turns sideways) scrolls the page. Phones keep their own scrolling
+function glide(){if(!matchMedia('(pointer:fine)').matches)return;let cur=0,to=0,id=0,then=0;
+const stop=()=>{cancelAnimationFrame(id);id=0},room=(n,d)=>{for(;n&&n!==document.body;n=n.parentElement)if(n.scrollHeight>n.clientHeight+1&&/auto|scroll/.test(getComputedStyle(n).overflowY)&&(d<0?n.scrollTop>0:n.scrollTop+n.clientHeight<n.scrollHeight-1))return true};
+const step=t=>{const dt=Math.min(.05,Math.max(.001,(t-then)/1000));then=t;cur+=(to-cur)*(1-Math.exp(-dt*9));if(Math.abs(to-cur)<.4)cur=to;scrollTo({top:cur,behavior:'instant'});id=cur===to?0:requestAnimationFrame(step)};
+addEventListener('wheel',e=>{if(e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)||room(e.target,e.deltaY))return;e.preventDefault();if(!id)cur=to=scrollY;
+to=Math.max(0,Math.min(document.documentElement.scrollHeight-innerHeight,to+e.deltaY*(e.deltaMode===1?36:1)));if(!id){then=performance.now();id=requestAnimationFrame(step)}},{passive:false});
+addEventListener('scroll',()=>{if(id&&Math.abs(scrollY-cur)>3)stop()},{passive:true});['keydown','pointerdown','click'].forEach(n=>addEventListener(n,stop));
+let y=null,x=0,way=0;addEventListener('pointerdown',e=>{x=e.clientX;way=0;y=e.pointerType==='mouse'&&e.button===0&&e.target.closest('[data-pan]')&&!e.target.closest('a,button,input')?e.clientY:null});
+addEventListener('pointermove',e=>{if(y===null)return;if(!e.buttons){y=null;return}const a=Math.abs(e.clientX-x),b=Math.abs(e.clientY-y);if(!way){if(a+b<6)return;way=b>a?1:-1}if(way<0)return;scrollTo({top:scrollY+y-e.clientY,behavior:'instant'});y=e.clientY})}
+if(!still)glide();
 scrub('.pic',p=>$('.pic img').style.transform=`scale(${1+.16*clamp((p-.5)*2)}) translateY(${7*clamp((p-.5)*2)}%)`,false);
 if(!still){const bloom=(h,s,l)=>{const o=document.createElement('canvas');o.width=o.height=96;const g=o.getContext('2d');g.translate(48,48);for(let r=5;r>=0;r--){const n=8+r*4,R=10+r*6.6;for(let i=0;i<n;i++){g.save();g.rotate(i/n*6.283+r*.7);g.translate(R*.62,0);g.fillStyle=`hsl(${h+(5-r)*-1.5} ${s}% ${l-14+r*-1+((i*7+r*5)%5)*3+(5-r)*2.2}%)`;g.beginPath();g.ellipse(R*.18,0,R*.42+2,4.4+R*.13,0,0,7);g.fill();g.restore()}}return o};
 const shade=document.createElement('canvas');shade.width=shade.height=64;{const g=shade.getContext('2d'),q=g.createRadialGradient(32,32,4,32,32,32);q.addColorStop(0,'rgb(40 4 16/.5)');q.addColorStop(1,'rgb(40 4 16/0)');g.fillStyle=q;g.fillRect(0,0,64,64)}
